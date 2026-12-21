@@ -70,6 +70,23 @@ final class ClientAPITests: XCTestCase {
         XCTAssertEqual(header.authAPIVersion, 4)
     }
     
+    func testGenerateUserAPIKeyURL() throws {
+        let request = UserAPINewRequest(
+            applicationName: "Forumate",
+            clientID: "client",
+            nonce: "nonce",
+            scopes: [.read, .sessionInfo],
+            publicKey: "key",
+            padding: .oaep
+        )
+        let url = try XCTUnwrap(client.generateUserAPIKey(from: request))
+        let components = try XCTUnwrap(URLComponents(url: url, resolvingAgainstBaseURL: false))
+        XCTAssertEqual(components.path, "/user-api-key/new")
+        let items = Dictionary(uniqueKeysWithValues: (components.queryItems ?? []).map { ($0.name, $0.value) })
+        XCTAssertEqual(items["scopes"], "read,session_info")
+        XCTAssertEqual(items["padding"], "oaep")
+    }
+    
     // MARK: - Request handling
     
     func testBaseURLPathIsPreserved() async throws {
