@@ -9,16 +9,17 @@ import Foundation
 
 public struct PostStream: Codable, Hashable {
     public let posts: [Post]
-    public let streams: [Int]
+    /// IDs of all posts in the topic, including those not loaded in `posts`
+    public let stream: [Int]
     
     enum CodingKeys: String, CodingKey {
         case posts
-        case streams
+        case stream
     }
     
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         posts = try container.decodeIfPresent([Post].self, forKey: .posts) ?? []
-        streams = try container.decodeIfPresent([Int].self, forKey: .streams) ?? []
+        stream = try container.decodeIfPresent([Int].self, forKey: .stream) ?? []
     }
 }

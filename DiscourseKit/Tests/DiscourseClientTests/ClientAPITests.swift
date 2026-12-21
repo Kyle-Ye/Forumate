@@ -44,7 +44,9 @@ final class ClientAPITests: XCTestCase {
 
     func testLatestAPI() async throws {
         try registerMock(endpoint: Endpoint.latest)
-        _ = try await client.fetchLatest()
+        let listing = try await client.fetchLatest()
+        XCTAssertFalse(listing.topicList.topics.isEmpty)
+        XCTAssertFalse(listing.users.isEmpty)
     }
     
     // MARK: - Topic API
@@ -52,7 +54,11 @@ final class ClientAPITests: XCTestCase {
     func testTopicAPI() async throws {
         let id = 8
         try registerMock(endpoint: Endpoint.topicDetail(id: id))
-        _ = try await client.fetchTopicDetail(id: id)
+        let topic = try await client.fetchTopicDetail(id: id)
+        XCTAssertEqual(topic.id, id)
+        let postStream = try XCTUnwrap(topic.postStream)
+        XCTAssertFalse(postStream.posts.isEmpty)
+        XCTAssertTrue(Set(postStream.posts.map(\.id)).isSubset(of: postStream.stream))
     }
 
     // MARK: - User API key API

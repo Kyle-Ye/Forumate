@@ -124,8 +124,9 @@ class CommunityDetailState: ObservableObject {
         return user.username
     }
     
-    func category(appState: AppState, for categoryID: Int) -> Category? {
-        appState.fetchCategory(communityID: community.id, categoryID: categoryID)
+    func category(appState: AppState, for categoryID: Int?) -> Category? {
+        guard let categoryID else { return nil }
+        return appState.fetchCategory(communityID: community.id, categoryID: categoryID)
     }
     
     enum ViewByType: String, Hashable, CaseIterable, Unspecifiable {
