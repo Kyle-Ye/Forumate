@@ -14,10 +14,13 @@ struct CommunityLabel: View {
     var body: some View {
         EqualHeightHStackLayout {
             // Use WebImage for svg image support
-            WebImage(url: community.icon)
-                .placeholder(Image(systemName: "rectangle.3.group.bubble.left"))
-                .resizable()
-                .aspectRatio(/*1, */contentMode: .fit) // SDWebImageSwiftUI Bug
+            WebImage(url: community.icon) { image in
+                image.resizable()
+            } placeholder: {
+                Image(systemName: "rectangle.3.group.bubble.left")
+                    .resizable()
+            }
+            .aspectRatio(/*1, */contentMode: .fit) // SDWebImageSwiftUI Bug
             VStack(alignment: .leading) {
                 Text(community.title)
                     .font(.system(.body, design: .rounded))

@@ -12,18 +12,18 @@ A native client to access Discourse server for Apple Platforms.
 
 ### Platform Compatibility
 
--   [x] iOS 17+
--   [x] iPadOS 17+
--   [x] watchOS 10+
--   [x] tvOS 17+
--   [x] macOS 14+
--   [x] visionOS 1+
+-   [x] iOS 27+
+-   [x] iPadOS 27+
+-   [x] watchOS 27+
+-   [x] tvOS 27+
+-   [x] macOS 27+
+-   [x] visionOS 27+
 
 ### Version Compatibility
 
-| Forumate | Xcode  | iOS & iPadOS | watchOS | tvOS  | macOS |
-| :------: | :----: | :----------: | :-----: | :---: | :---: |
-|  0.8.0   | 15.0.1 |    17.0+     |  10.0+  | 17.0+ | 14.0+ |
+| Forumate | Xcode | iOS & iPadOS | watchOS | tvOS  | macOS | visionOS |
+| :------: | :---: | :----------: | :-----: | :---: | :---: | :------: |
+|  0.8.0   | 27.3  |    27.0+     |  27.0+  | 27.0+ | 27.0+ |  27.0+   |
 
 |  Forumate  |   Xcode   |  iOS & iPadOS  |   watchOS   | macOS(Catalyst) | visionOS |
 | :--------: | :-------: | :------------: | :---------: | :-------------: | :------: |
