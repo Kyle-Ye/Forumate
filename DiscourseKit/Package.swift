@@ -36,12 +36,12 @@ let package = Package(
                 "DiscourseClient",
                 .product(name: "Mocker", package: "Mocker"),
             ],
-            resources: [.copy("Resources")]
+            resources: [.copy("Fixtures")]
         ),
         .testTarget(
             name: "DiscourseModelTests",
             dependencies: ["DiscourseModel"],
-            resources: [.copy("Resources")]
+            resources: [.copy("Fixtures")]
         ),
     ],
     swiftLanguageModes: [.v5]

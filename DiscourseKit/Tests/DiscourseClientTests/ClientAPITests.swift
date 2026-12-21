@@ -11,7 +11,7 @@ final class ClientAPITests: XCTestCase {
 
     private func registerMock(endpoint: Endpoint<some Codable>) throws {
         let baseResourceURL = try XCTUnwrap(Bundle.module.resourceURL)
-        let resourceURL = baseResourceURL.appending(path: "Resources/swift-forums").appending(path: endpoint.rawValue)
+        let resourceURL = baseResourceURL.appending(path: "Fixtures/swift-forums").appending(path: endpoint.rawValue)
         let mockedData = try Data(contentsOf: resourceURL)
         let url = baseURL.appending(path: endpoint.rawValue)
         let mock = Mock(

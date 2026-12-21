@@ -11,7 +11,7 @@ import XCTest
 final class SiteBasicInfoTests: XCTestCase {
     private func jsonData(for name: String) throws -> Data {
         let baseResourceURL = try XCTUnwrap(Bundle.module.resourceURL)
-        let resourceURL = baseResourceURL.appending(path: "Resources/SiteBasicInfo").appending(path: name)
+        let resourceURL = baseResourceURL.appending(path: "Fixtures/SiteBasicInfo").appending(path: name)
         return try Data(contentsOf: resourceURL)
     }
     
