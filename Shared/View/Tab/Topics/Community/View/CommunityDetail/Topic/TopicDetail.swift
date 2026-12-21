@@ -117,7 +117,7 @@ struct TopicDetail: View {
     var tagInfo: some View {
         HFlow(spacing: 2) {
             ForEach(topic.tags, id: \.self) { tag in
-                TagView(tag)
+                TagView(tag.name)
             }
         }
     }

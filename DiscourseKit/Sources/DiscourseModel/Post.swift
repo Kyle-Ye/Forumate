@@ -9,7 +9,7 @@ import Foundation
 
 public struct Post: Codable, Hashable {
     public let id: Int
-    public let name: String
+    public let name: String?
     public let username: String
     public let avatarTemplate: String
     public let createdAt: Date
@@ -32,7 +32,7 @@ public struct Post: Codable, Hashable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         
         self.id = try container.decode(Int.self, forKey: .id)
-        self.name = try container.decode(String.self, forKey: .name)
+        self.name = try container.decodeIfPresent(String.self, forKey: .name)
         self.username = try container.decode(String.self, forKey: .username)
         self.avatarTemplate = try container.decode(String.self, forKey: .avatarTemplate)
         self.createdAt = try container.decode(Date.self, forKey: .createdAt)

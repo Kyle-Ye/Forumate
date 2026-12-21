@@ -9,7 +9,8 @@ import Foundation
 
 public struct Topic: Codable, Hashable {
     public let id: Int
-    public let categoryID: Int
+    /// `nil` for private messages
+    public let categoryID: Int?
     public let createdAt: Date
     public let title: String
     public let fancyTitle: String
@@ -17,7 +18,7 @@ public struct Topic: Codable, Hashable {
     public let postsCount: Int
     /// New posts count
     public let newPosts: Int
-    public let tags: [String]
+    public let tags: [Tag]
     public let imageURL: URL?
     public let posters: [Poster]
     public let closed: Bool
@@ -66,19 +67,19 @@ public struct Topic: Codable, Hashable {
         let container: KeyedDecodingContainer = try decoder.container(keyedBy: CodingKeys.self)
         
         id = try container.decode(Int.self, forKey: .id)
-        categoryID = try container.decode(Int.self, forKey: .categoryID)
+        categoryID = try container.decodeIfPresent(Int.self, forKey: .categoryID)
         createdAt = try container.decode(Date.self, forKey: .createdAt)
         title = try container.decode(String.self, forKey: .title)
         fancyTitle = try container.decode(String.self, forKey: .fancyTitle)
         postsCount = try container.decode(Int.self, forKey: .postsCount)
         newPosts = try container.decodeIfPresent(Int.self, forKey: .newPosts) ?? 0
-        tags = try container.decodeIfPresent([String].self, forKey: .tags) ?? []
+        tags = try container.decodeIfPresent([Tag].self, forKey: .tags) ?? []
         imageURL = try container.decodeIfPresent(URL.self, forKey: .imageURL)
         posters = try container.decodeIfPresent([Poster].self, forKey: .posters) ?? []
         closed = try container.decodeIfPresent(Bool.self, forKey: .closed) ?? false
         pinned = try container.decodeIfPresent(Bool.self, forKey: .pinned) ?? false
         pinnedGlobally = try container.decodeIfPresent(Bool.self, forKey: .pinnedGlobally) ?? false
-        lastPostedAt = try container.decode(Date.self, forKey: .lastPostedAt)
+        lastPostedAt = try container.decodeIfPresent(Date.self, forKey: .lastPostedAt) ?? createdAt
         let lastPosterUsername = try container.decodeIfPresent(String.self, forKey: .lastPosterUsername)
         postStream = try container.decodeIfPresent(PostStream.self, forKey: .postStream)
         details = try container.decodeIfPresent(TopicDetails.self, forKey: .details)

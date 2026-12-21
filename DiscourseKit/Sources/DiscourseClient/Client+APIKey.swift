@@ -33,6 +33,9 @@ extension Client {
         if let url = request.authRedirect {
             items.append(.init(name: "auth_redirect", value: url.absoluteString))
         }
+        if let padding = request.padding {
+            items.append(.init(name: "padding", value: padding.rawValue))
+        }
         components.percentEncodedQueryItems = items.map {
             URLQueryItem(
                 name: $0.name,

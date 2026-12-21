@@ -62,7 +62,7 @@ struct PostView: View {
                 .clipShape(Circle())
                     
                 VStack(alignment: .leading) {
-                    Text(post.username) + Text(" ") + Text(post.name).foregroundStyle(.secondary)
+                    Text(post.username) + Text(" ") + Text(post.name ?? "").foregroundStyle(.secondary)
                     post.createdAt.formattedText
                         .foregroundStyle(.secondary)
                 }
