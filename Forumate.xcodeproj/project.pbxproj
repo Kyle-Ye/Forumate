@@ -889,7 +889,7 @@
 				8FCDDA3F49290BF253C377F9 /* DiscourseKit */,
 				27C00A2A2A2CC0FE00CA9ACD /* HtmlText */,
 			);
-			name = Packages;
+			path = Packages;
 			sourceTree = "<group>";
 		};
 		27403B4B2AB6A0F800EF2008 /* MenuButton */ = {
