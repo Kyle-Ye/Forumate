@@ -12,10 +12,12 @@ public final class Client {
     // MARK: - Public Interface
     
     /// Init a discourse client with a baseURL
-    /// - Parameter baseURL: The base URL of the Discourse Server
-    public init(baseURL: URL) {
+    /// - Parameters:
+    ///   - baseURL: The base URL of the Discourse Server
+    ///   - session: The URLSession used to perform requests
+    public init(baseURL: URL, session: URLSession = .shared) {
         self.baseURL = baseURL
-        self._apiCollection = APICollectioin(baseURL: baseURL)
+        self._apiCollection = APICollectioin(baseURL: baseURL, session: session)
     }
     
     /// Check if the url is a discourse server

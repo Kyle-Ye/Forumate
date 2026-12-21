@@ -11,7 +11,7 @@ let package = Package(
         .library(name: "DiscourseModel", targets: ["DiscourseModel"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/Kyle-Ye/swift-http.git", from: "1.0.0"),
+        .package(url: "https://github.com/apple/swift-http-types.git", from: "1.9.0"),
         .package(url: "https://github.com/WeTransfer/Mocker.git", from: "2.3.0"),
     ],
     targets: [
@@ -20,7 +20,8 @@ let package = Package(
             name: "DiscourseClient",
             dependencies: [
                 "DiscourseModel",
-                .product(name: "SwiftHttp", package: "swift-http"),
+                .product(name: "HTTPTypes", package: "swift-http-types"),
+                .product(name: "HTTPTypesFoundation", package: "swift-http-types"),
             ]
         ),
         .target(

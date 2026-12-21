@@ -33,12 +33,6 @@ public struct Endpoint<Value: Codable>: Hashable, RawRepresentable, ExpressibleB
 //    }
 }
 
-extension Endpoint {
-    var paths: [String] {
-        rawValue.split(separator: "/").map { String($0) }
-    }
-}
-
 // MARK: - Site
 
 extension Endpoint where Value == Site {

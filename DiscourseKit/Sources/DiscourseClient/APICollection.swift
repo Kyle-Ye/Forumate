@@ -7,107 +7,101 @@
 
 import DiscourseModel
 import Foundation
-@_implementationOnly import SwiftHttp
+internal import HTTPTypes
+internal import HTTPTypesFoundation
 
-class APICollectioin: HttpCodablePipelineCollection {
-    init(baseURL: URL) {
-        self.base = HttpUrl(host: baseURL.host() ?? "", trailingSlashEnabled: false)
+class APICollectioin {
+    init(baseURL: URL, session: URLSession) {
+        self.baseURL = baseURL
+        self.session = session
     }
     
-    let base: HttpUrl
-    let client: HttpClient = UrlSessionHttpClient(logLevel: .info)
-    
-    // MARK: - HttpCodablePipelineCollection
-
-    func decoder<T>() -> HttpResponseDecoder<T> where T: Decodable {
-        .json(.discourse)
-    }
+    let baseURL: URL
+    let session: URLSession
+    let decoder: JSONDecoder = .discourse
     
     // MARK: - Site API
     
     func site() async throws -> Site {
-        try await decodableRequest(
-            executor: client.dataTask,
-            url: base.path(Endpoint.site.paths),
-            method: .get
-        )
+        try await decodableRequest(.site)
     }
     
     func siteBasicInfo() async throws -> SiteBasicInfo {
-        try await decodableRequest(
-            executor: client.dataTask,
-            url: base.path(Endpoint.siteBasicInfo.paths),
-            method: .get
-        )
+        try await decodableRequest(.siteBasicInfo)
     }
     
     // MARK: - Category API
     
     func categories(includeSubcategories: Bool?) async throws -> CategoryList {
-        let url: HttpUrl
-        if let includeSubcategories {
-            url = base.query(["include_subcategories": includeSubcategories.description])
-        } else {
-            url = base
-        }
-        return try await decodableRequest(
-            executor: client.dataTask,
-            url: url.path(Endpoint.categories.paths),
-            method: .get
-        )
+        try await decodableRequest(.categories, query: [
+            "include_subcategories": includeSubcategories?.description,
+        ])
     }
     
     // MARK: - Listing API
 
     func latest(page: Int, order: Order? = nil, ascending: Bool? = nil) async throws -> Listing {
-        var url: HttpUrl = base
-        if page != 0 {
-            url = url.query("page", page.description)
-        }
-        if let order {
-            url = url.query("order", order.rawValue)
-        }
-        if let ascending {
-            url = url.query("ascending", ascending.description)
-        }
-        return try await decodableRequest(
-            executor: client.dataTask,
-            url: url.path(Endpoint.latest.paths),
-            method: .get
-        )
+        try await decodableRequest(.latest, query: [
+            "page": page != 0 ? page.description : nil,
+            "order": order?.rawValue,
+            "ascending": ascending?.description,
+        ])
     }
     
     func categoryDetail(slug: String, id: Int) async throws -> Listing {
-        try await decodableRequest(
-            executor: client.dataTask,
-            url: base.path(Endpoint.categoryDetail(slug: slug, id: id).paths),
-            method: .get
-        )
+        try await decodableRequest(.categoryDetail(slug: slug, id: id))
     }
     
     // MARK: - Topic API
     
     func topicDetail(id: Int) async throws -> Topic {
-        try await decodableRequest(
-            executor: client.dataTask,
-            url: base.path(Endpoint.topicDetail(id: id).paths),
-            method: .get
-        )
+        try await decodableRequest(.topicDetail(id: id))
     }
 
     // MARK: - User API Keys
 
     func userAPIKeyHead() async throws -> UserAPINewHeadResponse {
-        let headers = try await rawRequest(
-            executor: client.dataTask,
-            url: base.path(Endpoint.userAPIKeyHeader.paths),
-            method: .head
-        ).headers
-
-        guard let versionString = headers[.init("auth-api-version")],
+        let (_, response) = try await send(.userAPIKeyHeader, method: .head)
+        guard let versionString = response.headerFields[.authAPIVersion],
               let version = Int(versionString) else {
-            throw HttpError.invalidResponse
+            throw ClientError.invalidResponse
         }
         return UserAPINewHeadResponse(authAPIVersion: version)
     }
+    
+    // MARK: - Request
+    
+    private func decodableRequest<Value: Codable>(
+        _ endpoint: Endpoint<Value>,
+        query: KeyValuePairs<String, String?> = [:]
+    ) async throws -> Value {
+        let (data, response) = try await send(endpoint, query: query)
+        guard response.headerFields[.contentType]?.contains("application/json") == true else {
+            throw ClientError.invalidResponse
+        }
+        return try decoder.decode(Value.self, from: data)
+    }
+    
+    private func send(
+        _ endpoint: Endpoint<some Codable>,
+        method: HTTPRequest.Method = .get,
+        query: KeyValuePairs<String, String?> = [:]
+    ) async throws -> (Data, HTTPResponse) {
+        var url = baseURL.appending(path: endpoint.rawValue)
+        let queryItems = query.compactMap { name, value in
+            value.map { URLQueryItem(name: name, value: $0) }
+        }
+        if !queryItems.isEmpty {
+            url.append(queryItems: queryItems)
+        }
+        let (data, response) = try await session.data(for: HTTPRequest(method: method, url: url))
+        guard response.status.kind == .successful else {
+            throw ClientError.unexpectedStatusCode(response.status.code)
+        }
+        return (data, response)
+    }
+}
+
+extension HTTPField.Name {
+    fileprivate static let authAPIVersion = HTTPField.Name("Auth-Api-Version")!
 }

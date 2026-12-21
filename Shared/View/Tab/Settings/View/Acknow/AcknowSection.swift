@@ -26,8 +26,7 @@ struct AcknowSection: View {
     @State private var discourseKitLibrary = AcknowLibrary(
         items: [
             .Mocker,
-            .swift_http,
-            .swift_log,
+            .swift_http_types,
         ],
         header: "Open Source Library used by DiscourseKit"
     )
@@ -168,42 +167,10 @@ extension AcknowLibrary.Item {
         repository: URL(string: "https://github.com/WeTransfer/Mocker")
     )
     
-    static let swift_http: AcknowLibrary.Item = .init(
-        title: "swift-http",
+    static let swift_http_types: AcknowLibrary.Item = .init(
+        title: "swift-http-types",
         text: #"""
-        MIT License
 
-        Copyright (c) 2018-2022 Tibor Bödecs
-
-        Permission is hereby granted, free of charge, to any person
-        obtaining a copy of this software and associated documentation
-        files (the "Software"), to deal in the Software without
-        restriction, including without limitation the rights to use,
-        copy, modify, merge, publish, distribute, sublicense, and/or sell
-        copies of the Software, and to permit persons to whom the
-        Software is furnished to do so, subject to the following
-        conditions:
-
-        The above copyright notice and this permission notice shall be
-        included in all copies or substantial portions of the Software.
-
-        THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-        EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
-        OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
-        NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
-        HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-        WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-        FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-        OTHER DEALINGS IN THE SOFTWARE.
-        """#,
-        author: "Tibor Bödecs",
-        license: .mit,
-        repository: URL(string: "https://github.com/Kyle-Ye/swift-http")
-    )
-    
-    static let swift_log: AcknowLibrary.Item = .init(
-        title: "swift-log",
-        text: #"""
                                          Apache License
                                    Version 2.0, January 2004
                                 http://www.apache.org/licenses/
@@ -408,7 +375,7 @@ extension AcknowLibrary.Item {
         """#,
         author: "Apple Inc.",
         license: .apache,
-        repository: URL(string: "https://github.com/WeTransfer/Mocker")
+        repository: URL(string: "https://github.com/apple/swift-http-types")
     )
     
     static let HtmlText: AcknowLibrary.Item = .init(
