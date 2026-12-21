@@ -1,4 +1,5 @@
 {
+  "originHash" : "b7b1607fca94e2c7c568cfa04103208de2ab76722bb4a2e3ae217426b61851a1",
   "pins" : [
     {
       "identity" : "acknowkit",
@@ -7,15 +8,6 @@
       "state" : {
         "revision" : "3f4b012df7b8e5836f5b6e0714229ccca06aa78e",
         "version" : "0.0.6"
-      }
-    },
-    {
-      "identity" : "discoursekit",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/Kyle-Ye/DiscourseKit",
-      "state" : {
-        "revision" : "e53086314aba65054c64de3e6a4597466ba2613f",
-        "version" : "0.2.3"
       }
     },
     {
@@ -73,21 +65,12 @@
       }
     },
     {
-      "identity" : "swift-http",
+      "identity" : "swift-http-types",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/binarybirds/swift-http",
+      "location" : "https://github.com/apple/swift-http-types.git",
       "state" : {
-        "revision" : "ae927adafb4e65630cdd2e96c82ef0169e0b90d7",
-        "version" : "1.2.1"
-      }
-    },
-    {
-      "identity" : "swift-log",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/apple/swift-log",
-      "state" : {
-        "revision" : "a8e21d20ba39cdcbd148faf0ea78c7c28206449c",
-        "version" : "1.18.0"
+        "revision" : "622ede3abceeb0e842ff67f711a945042e6b911f",
+        "version" : "1.9.0"
       }
     },
     {
@@ -100,5 +83,5 @@
       }
     }
   ],
-  "version" : 2
+  "version" : 3
 }

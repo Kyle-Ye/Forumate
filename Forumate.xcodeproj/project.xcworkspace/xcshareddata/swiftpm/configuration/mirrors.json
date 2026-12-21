@@ -1,9 +1,0 @@
-{
-  "object" : [
-    {
-      "mirror" : "https://github.com/Kyle-Ye/swift-http.git",
-      "original" : "https://github.com/binarybirds/swift-http"
-    }
-  ],
-  "version" : 1
-}

@@ -1,0 +1,15 @@
+{
+  "originHash" : "30eadc1772771be8638de9fd89caf5b11549aeb6151a9b2a3787df1d7469344f",
+  "pins" : [
+    {
+      "identity" : "swift-http-types",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-http-types.git",
+      "state" : {
+        "revision" : "622ede3abceeb0e842ff67f711a945042e6b911f",
+        "version" : "1.9.0"
+      }
+    }
+  ],
+  "version" : 3
+}

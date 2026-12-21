@@ -599,6 +599,7 @@
 		27A960162B1200B000638032 /* SignInViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInViewModel.swift; sourceTree = "<group>"; };
 		27BC5EFE2B110D6900A64707 /* AcknowledgementsWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AcknowledgementsWindowView.swift; sourceTree = "<group>"; };
 		27C00A2A2A2CC0FE00CA9ACD /* HtmlText */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = HtmlText; sourceTree = "<group>"; };
+		8FCDDA3F49290BF253C377F9 /* DiscourseKit */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = DiscourseKit; sourceTree = "<group>"; };
 		27C00A312A2CC4F400CA9ACD /* OpenLinkType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenLinkType.swift; sourceTree = "<group>"; };
 		27C00A352A2CC51B00CA9ACD /* SplitViewStyleType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplitViewStyleType.swift; sourceTree = "<group>"; };
 		27C00A392A2CC6BF00CA9ACD /* PickerStyleType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickerStyleType.swift; sourceTree = "<group>"; };
@@ -885,6 +886,7 @@
 		273C10F12A2CBFDC001537E2 /* Packages */ = {
 			isa = PBXGroup;
 			children = (
+				8FCDDA3F49290BF253C377F9 /* DiscourseKit */,
 				27C00A2A2A2CC0FE00CA9ACD /* HtmlText */,
 			);
 			name = Packages;
@@ -1529,7 +1531,6 @@
 				273AFBC42A1A3DFD00DD08F5 /* XCRemoteSwiftPackageReference "SwiftUI-Flow" */,
 				273AFBDC2A1A8CF100DD08F5 /* XCRemoteSwiftPackageReference "AcknowKit" */,
 				27DFFCEB2A2B1EFF005661BD /* XCRemoteSwiftPackageReference "LookinServer" */,
-				27DFFCF32A2B3574005661BD /* XCRemoteSwiftPackageReference "DiscourseKit" */,
 				270CD6792AA228D5004DBD1D /* XCRemoteSwiftPackageReference "SimpleToast" */,
 				2754829D2AAD8D980050E65D /* XCRemoteSwiftPackageReference "SDWebImageSwiftUI" */,
 				27AFDC932AADB22A0040C4F1 /* XCRemoteSwiftPackageReference "SDWebImageSVGCoder" */,
@@ -2692,14 +2693,6 @@
 				minimumVersion = 1.0.0;
 			};
 		};
-		27DFFCF32A2B3574005661BD /* XCRemoteSwiftPackageReference "DiscourseKit" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/Kyle-Ye/DiscourseKit";
-			requirement = {
-				kind = upToNextMinorVersion;
-				minimumVersion = 0.2.0;
-			};
-		};
 		27FDBEA42AADE9B600A3448C /* XCRemoteSwiftPackageReference "LoremSwiftum" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/lukaskubanek/LoremSwiftum.git";
@@ -2762,7 +2755,6 @@
 		};
 		279284572B0D2BAD00094683 /* DiscourseKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 27DFFCF32A2B3574005661BD /* XCRemoteSwiftPackageReference "DiscourseKit" */;
 			productName = DiscourseKit;
 		};
 		2792845B2B0D2BAD00094683 /* SimpleToast */ = {
@@ -2801,7 +2793,6 @@
 		};
 		279284692B0D2C6600094683 /* DiscourseKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 27DFFCF32A2B3574005661BD /* XCRemoteSwiftPackageReference "DiscourseKit" */;
 			productName = DiscourseKit;
 		};
 		2792846B2B0D2C6600094683 /* SimpleToast */ = {
@@ -2840,7 +2831,6 @@
 		};
 		279284792B0D2C8500094683 /* DiscourseKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 27DFFCF32A2B3574005661BD /* XCRemoteSwiftPackageReference "DiscourseKit" */;
 			productName = DiscourseKit;
 		};
 		2792847B2B0D2C8500094683 /* SimpleToast */ = {
@@ -2888,12 +2878,10 @@
 		};
 		27DFFCF62A2B35AB005661BD /* DiscourseKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 27DFFCF32A2B3574005661BD /* XCRemoteSwiftPackageReference "DiscourseKit" */;
 			productName = DiscourseKit;
 		};
 		27DFFCF82A2B35B3005661BD /* DiscourseKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 27DFFCF32A2B3574005661BD /* XCRemoteSwiftPackageReference "DiscourseKit" */;
 			productName = DiscourseKit;
 		};
 		27FDBEA52AADE9B600A3448C /* LoremSwiftum */ = {
