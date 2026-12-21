@@ -10,15 +10,6 @@
       }
     },
     {
-      "identity" : "discoursekit",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/Kyle-Ye/DiscourseKit",
-      "state" : {
-        "revision" : "e53086314aba65054c64de3e6a4597466ba2613f",
-        "version" : "0.2.3"
-      }
-    },
-    {
       "identity" : "lookinserver",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/QMUI/LookinServer/",
@@ -34,6 +25,15 @@
       "state" : {
         "branch" : "master",
         "revision" : "4b26c1d946f8fbb76c2a8d4e701ba099cab7b79d"
+      }
+    },
+    {
+      "identity" : "mocker",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/WeTransfer/Mocker.git",
+      "state" : {
+        "revision" : "5d86f27a8f80d4ba388bc1a379a3c2289a1f3d18",
+        "version" : "2.6.0"
       }
     },
     {
@@ -75,7 +75,7 @@
     {
       "identity" : "swift-http",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/binarybirds/swift-http",
+      "location" : "https://github.com/Kyle-Ye/swift-http.git",
       "state" : {
         "revision" : "ae927adafb4e65630cdd2e96c82ef0169e0b90d7",
         "version" : "1.2.1"
