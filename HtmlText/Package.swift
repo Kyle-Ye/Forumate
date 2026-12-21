@@ -5,7 +5,7 @@ import PackageDescription
 
 let package = Package(
     name: "HtmlText",
-    platforms: [.iOS(.v17), .macOS(.v14), .tvOS(.v17), .watchOS(.v10), .visionOS(.v1)],
+    platforms: [.iOS("27.0"), .macOS("27.0"), .tvOS("27.0"), .watchOS("27.0"), .visionOS("27.0")],
     products: [
         .library(name: "HtmlText", targets: ["HtmlText"]),
     ],
