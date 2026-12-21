@@ -1,11 +1,11 @@
-// swift-tools-version: 5.8
+// swift-tools-version: 6.4
 // The swift-tools-version declares the minimum version of Swift required to build this package.
 
 import PackageDescription
 
 let package = Package(
     name: "DiscourseKit",
-    platforms: [.iOS(.v16), .macOS(.v13), .watchOS(.v9)],
+    platforms: [.iOS(.v27), .macOS(.v27), .tvOS(.v27), .watchOS(.v27), .visionOS(.v27)],
     products: [
         .library(name: "DiscourseKit", targets: ["DiscourseKit"]),
         .library(name: "DiscourseModel", targets: ["DiscourseModel"]),
@@ -43,5 +43,6 @@ let package = Package(
             dependencies: ["DiscourseModel"],
             resources: [.copy("Resources")]
         ),
-    ]
+    ],
+    swiftLanguageModes: [.v5]
 )
