@@ -1,15 +1,6 @@
 {
-  "originHash" : "6620291357185146642e051a53d79d43c1b98472310107eed00ce3a51fa78113",
+  "originHash" : "30eadc1772771be8638de9fd89caf5b11549aeb6151a9b2a3787df1d7469344f",
   "pins" : [
-    {
-      "identity" : "mocker",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/WeTransfer/Mocker.git",
-      "state" : {
-        "revision" : "5d86f27a8f80d4ba388bc1a379a3c2289a1f3d18",
-        "version" : "2.6.0"
-      }
-    },
     {
       "identity" : "swift-http-types",
       "kind" : "remoteSourceControl",

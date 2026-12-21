@@ -1,5 +1,5 @@
 {
-  "originHash" : "a821c2bb05db8aa6488ae0a956a58c0fde4aad38a13cf097d277d5a167a30b9c",
+  "originHash" : "b7b1607fca94e2c7c568cfa04103208de2ab76722bb4a2e3ae217426b61851a1",
   "pins" : [
     {
       "identity" : "acknowkit",
@@ -26,15 +26,6 @@
       "state" : {
         "branch" : "master",
         "revision" : "4b26c1d946f8fbb76c2a8d4e701ba099cab7b79d"
-      }
-    },
-    {
-      "identity" : "mocker",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/WeTransfer/Mocker.git",
-      "state" : {
-        "revision" : "5d86f27a8f80d4ba388bc1a379a3c2289a1f3d18",
-        "version" : "2.6.0"
       }
     },
     {

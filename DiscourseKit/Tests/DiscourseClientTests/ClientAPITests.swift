@@ -1,28 +1,24 @@
 import DiscourseClient
 import DiscourseModel
-import Mocker
 import XCTest
 
 final class ClientAPITests: XCTestCase {
     private let baseURL = URL(string: "https://forums.swift.org")!
-    private let client = Client(baseURL: URL(string: "https://forums.swift.org")!)
+    private lazy var client = Client(baseURL: baseURL, session: .stubbed)
+    
+    override func tearDown() {
+        StubURLProtocol.removeAll()
+        super.tearDown()
+    }
     
     // MARK: - Help functions
 
-    private func registerMock(endpoint: Endpoint<some Codable>) throws {
+    private func registerMock(endpoint: Endpoint<some Codable>, baseURL: URL? = nil) throws {
         let baseResourceURL = try XCTUnwrap(Bundle.module.resourceURL)
         let resourceURL = baseResourceURL.appending(path: "Fixtures/swift-forums").appending(path: endpoint.rawValue)
         let mockedData = try Data(contentsOf: resourceURL)
-        let url = baseURL.appending(path: endpoint.rawValue)
-        let mock = Mock(
-            url: url,
-            dataType: .json,
-            statusCode: 200,
-            data: [
-                .get: mockedData,
-            ]
-        )
-        mock.register()
+        let url = (baseURL ?? self.baseURL).appending(path: endpoint.rawValue)
+        StubURLProtocol.register(.init(data: mockedData), for: url)
     }
     
     // MARK: - Site API
@@ -63,17 +59,39 @@ final class ClientAPITests: XCTestCase {
 
     func testUserAPIKeyAPI() async throws {
         let url = baseURL.appending(path: Endpoint.userAPIKeyHeader.rawValue)
-        let mock = Mock(
-            url: url,
-            dataType: .json,
-            statusCode: 200,
-            data: [
-                .head: Data(),
-            ],
-            additionalHeaders: ["auth-api-version": "4"]
-        )
-        mock.register()
+        StubURLProtocol.register(.init(headers: ["auth-api-version": "4"]), method: "HEAD", for: url)
         let header = try await client.fetchUserAPIKeyHead()
         XCTAssertEqual(header.authAPIVersion, 4)
+    }
+    
+    // MARK: - Request handling
+    
+    func testBaseURLPathIsPreserved() async throws {
+        let baseURL = URL(string: "http://localhost:3000/forum")!
+        try registerMock(endpoint: Endpoint.siteBasicInfo, baseURL: baseURL)
+        let client = Client(baseURL: baseURL, session: .stubbed)
+        _ = try await client.fetchSiteBasicInfo()
+    }
+    
+    func testUnexpectedStatusCode() async throws {
+        let url = baseURL.appending(path: Endpoint.site.rawValue)
+        StubURLProtocol.register(.init(statusCode: 404), for: url)
+        do {
+            _ = try await client.fetchSite()
+            XCTFail("Expected an error")
+        } catch {
+            XCTAssertEqual(error as? ClientError, .unexpectedStatusCode(404))
+        }
+    }
+    
+    func testUnexpectedContentType() async throws {
+        let url = baseURL.appending(path: Endpoint.site.rawValue)
+        StubURLProtocol.register(.init(headers: ["Content-Type": "text/html"]), for: url)
+        do {
+            _ = try await client.fetchSite()
+            XCTFail("Expected an error")
+        } catch {
+            XCTAssertEqual(error as? ClientError, .invalidResponse)
+        }
     }
 }

@@ -12,7 +12,6 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/apple/swift-http-types.git", from: "1.9.0"),
-        .package(url: "https://github.com/WeTransfer/Mocker.git", from: "2.3.0"),
     ],
     targets: [
         .target(name: "DiscourseModel"),
@@ -33,10 +32,7 @@ let package = Package(
         ),
         .testTarget(
             name: "DiscourseClientTests",
-            dependencies: [
-                "DiscourseClient",
-                .product(name: "Mocker", package: "Mocker"),
-            ],
+            dependencies: ["DiscourseClient"],
             resources: [.copy("Fixtures")]
         ),
         .testTarget(
