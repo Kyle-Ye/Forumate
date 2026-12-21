@@ -198,7 +198,7 @@ extension AcknowLibrary.Item {
         """#,
         author: "Tibor Bödecs",
         license: .mit,
-        repository: URL(string: "https://github.com/binarybirds/swift-http")
+        repository: URL(string: "https://github.com/Kyle-Ye/swift-http")
     )
     
     static let swift_log: AcknowLibrary.Item = .init(
