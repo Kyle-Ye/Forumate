@@ -25,5 +25,7 @@
 	<array>
 		<string>remote-notification</string>
 	</array>
+	<key>UIUserInterfaceStyle</key>
+	<string>Automatic</string>
 </dict>
 </plist>

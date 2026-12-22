@@ -8,7 +8,7 @@
 
 A native client to access Discourse server for Apple Platforms.
 
-![Forumate](Shared/Other/Shared.xcassets/icon0.imageset/tvOS.png)
+![Forumate](Forumate/Shared/Other/Shared.xcassets/icon0.imageset/tvOS.png)
 
 ### Platform Compatibility
 
@@ -18,6 +18,12 @@ A native client to access Discourse server for Apple Platforms.
 -   [x] tvOS 27+
 -   [x] macOS 27+
 -   [x] visionOS 27+
+
+### Building in Xcode
+
+Open `Forumate.xcodeproj` and select the `Forumate` scheme for iOS, iPadOS, macOS, tvOS, or visionOS. For Apple Watch, select `ForumateWatch`. Only the iOS app embeds the watch app.
+
+Shared code and resources live in `Forumate/Shared`. When adding a platform-specific file to the main app, put it in the corresponding platform directory and set its platform filter in **Build Phases** under **Compile Sources** or **Copy Bundle Resources**.
 
 ### Version Compatibility
 
