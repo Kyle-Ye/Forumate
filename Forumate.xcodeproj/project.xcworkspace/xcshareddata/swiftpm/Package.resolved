@@ -1,5 +1,5 @@
 {
-  "originHash" : "b7b1607fca94e2c7c568cfa04103208de2ab76722bb4a2e3ae217426b61851a1",
+  "originHash" : "543893f5a5eefd67cafb2a05a077309cc3bb24820f9c47a0153568c2076deb12",
   "pins" : [
     {
       "identity" : "acknowkit",
@@ -11,12 +11,12 @@
       }
     },
     {
-      "identity" : "lookinserver",
+      "identity" : "lookinside-release",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/QMUI/LookinServer/",
+      "location" : "https://github.com/LookInsideApp/LookInside-Release.git",
       "state" : {
-        "revision" : "e553d1b689d147817dc54ad5c28fcff71e860101",
-        "version" : "1.2.8"
+        "revision" : "11167f6117ef01ea4a3d03e27d55f514403071e6",
+        "version" : "1.2.0"
       }
     },
     {

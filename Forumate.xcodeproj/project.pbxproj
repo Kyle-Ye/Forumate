@@ -444,6 +444,10 @@
 		27DFFCE92A2B13EB005661BD /* Setting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27DFFCE72A2B13EB005661BD /* Setting.swift */; };
 		27DFFCF02A2B2FD3005661BD /* TopicDetailWindowModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27DFFCEF2A2B2FD3005661BD /* TopicDetailWindowModel.swift */; };
 		27DFFCF12A2B2FD3005661BD /* TopicDetailWindowModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27DFFCEF2A2B2FD3005661BD /* TopicDetailWindowModel.swift */; };
+		27DFFCED2A2B1EFF005661BD /* LookInsideServer in Frameworks */ = {isa = PBXBuildFile; productRef = 27DFFCEC2A2B1EFF005661BD /* LookInsideServer */; };
+		27DFFCEF2A2B1EFF005661BD /* LookInsideServer in Frameworks */ = {isa = PBXBuildFile; productRef = 27DFFCEE2A2B1EFF005661BD /* LookInsideServer */; };
+		27DFFCF12A2B1EFF005661BD /* LookInsideServer in Frameworks */ = {isa = PBXBuildFile; productRef = 27DFFCF02A2B1EFF005661BD /* LookInsideServer */; };
+		27DFFCF32A2B1EFF005661BD /* LookInsideServer in Frameworks */ = {isa = PBXBuildFile; productRef = 27DFFCF22A2B1EFF005661BD /* LookInsideServer */; };
 		27DFFCF72A2B35AB005661BD /* DiscourseKit in Frameworks */ = {isa = PBXBuildFile; productRef = 27DFFCF62A2B35AB005661BD /* DiscourseKit */; };
 		27DFFCF92A2B35B3005661BD /* DiscourseKit in Frameworks */ = {isa = PBXBuildFile; productRef = 27DFFCF82A2B35B3005661BD /* DiscourseKit */; };
 		27E661262B0FC18000C8366C /* SettingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27E661252B0FC18000C8366C /* SettingView.swift */; };
@@ -638,6 +642,7 @@
 				2792847E2B0D2C8500094683 /* SDWebImageSwiftUI in Frameworks */,
 				279284782B0D2C8500094683 /* AcknowKit in Frameworks */,
 				279284822B0D2C8500094683 /* LoremSwiftum in Frameworks */,
+				27DFFCF12A2B1EFF005661BD /* LookInsideServer in Frameworks */,
 				2792847A2B0D2C8500094683 /* DiscourseKit in Frameworks */,
 				279284802B0D2C8500094683 /* SDWebImageSVGCoder in Frameworks */,
 				279284762B0D2C8500094683 /* Flow in Frameworks */,
@@ -653,6 +658,7 @@
 				2792846E2B0D2C6600094683 /* SDWebImageSwiftUI in Frameworks */,
 				279284682B0D2C6600094683 /* AcknowKit in Frameworks */,
 				279284722B0D2C6600094683 /* LoremSwiftum in Frameworks */,
+				27DFFCEF2A2B1EFF005661BD /* LookInsideServer in Frameworks */,
 				2792846A2B0D2C6600094683 /* DiscourseKit in Frameworks */,
 				279284702B0D2C6600094683 /* SDWebImageSVGCoder in Frameworks */,
 				279284662B0D2C6600094683 /* Flow in Frameworks */,
@@ -675,6 +681,7 @@
 				275482A12AAD8DA00050E65D /* SDWebImageSwiftUI in Frameworks */,
 				27CDD3832A1BAEAC003E3D00 /* Flow in Frameworks */,
 				27FDBEA82AADE9C400A3448C /* LoremSwiftum in Frameworks */,
+				27DFFCF32A2B1EFF005661BD /* LookInsideServer in Frameworks */,
 				27DFFCF92A2B35B3005661BD /* DiscourseKit in Frameworks */,
 				27AFDC972AADB23E0040C4F1 /* SDWebImageSVGCoder in Frameworks */,
 				27C00A302A2CC10F00CA9ACD /* HtmlText in Frameworks */,
@@ -705,6 +712,7 @@
 				2754829F2AAD8D980050E65D /* SDWebImageSwiftUI in Frameworks */,
 				273AFBDE2A1A8CF100DD08F5 /* AcknowKit in Frameworks */,
 				27FDBEA62AADE9B600A3448C /* LoremSwiftum in Frameworks */,
+				27DFFCED2A2B1EFF005661BD /* LookInsideServer in Frameworks */,
 				27DFFCF72A2B35AB005661BD /* DiscourseKit in Frameworks */,
 				27AFDC952AADB2380040C4F1 /* SDWebImageSVGCoder in Frameworks */,
 				27C00A2C2A2CC10700CA9ACD /* HtmlText in Frameworks */,
@@ -1353,6 +1361,7 @@
 				2792847D2B0D2C8500094683 /* SDWebImageSwiftUI */,
 				2792847F2B0D2C8500094683 /* SDWebImageSVGCoder */,
 				279284812B0D2C8500094683 /* LoremSwiftum */,
+				27DFFCF02A2B1EFF005661BD /* LookInsideServer */,
 			);
 			productName = ForumateTV;
 			productReference = 2722B9282B0C7A5E00D24617 /* Forumate.app */;
@@ -1380,6 +1389,7 @@
 				2792846D2B0D2C6600094683 /* SDWebImageSwiftUI */,
 				2792846F2B0D2C6600094683 /* SDWebImageSVGCoder */,
 				279284712B0D2C6600094683 /* LoremSwiftum */,
+				27DFFCEE2A2B1EFF005661BD /* LookInsideServer */,
 			);
 			productName = ForumateMac;
 			productReference = 2722B93A2B0C7A8B00D24617 /* Forumate.app */;
@@ -1425,6 +1435,7 @@
 				275482A02AAD8DA00050E65D /* SDWebImageSwiftUI */,
 				27AFDC962AADB23E0040C4F1 /* SDWebImageSVGCoder */,
 				27FDBEA72AADE9C400A3448C /* LoremSwiftum */,
+				27DFFCF22A2B1EFF005661BD /* LookInsideServer */,
 			);
 			productName = "ForumateWatch Watch App";
 			productReference = 273AFBE72A1A94E100DD08F5 /* ForumateWatch.app */;
@@ -1481,6 +1492,7 @@
 				2754829E2AAD8D980050E65D /* SDWebImageSwiftUI */,
 				27AFDC942AADB2380040C4F1 /* SDWebImageSVGCoder */,
 				27FDBEA52AADE9B600A3448C /* LoremSwiftum */,
+				27DFFCEC2A2B1EFF005661BD /* LookInsideServer */,
 			);
 			productName = Forumate;
 			productReference = 27EEA08629EFCD1B00ADA5BE /* Forumate.app */;
@@ -1530,7 +1542,7 @@
 			packageReferences = (
 				273AFBC42A1A3DFD00DD08F5 /* XCRemoteSwiftPackageReference "SwiftUI-Flow" */,
 				273AFBDC2A1A8CF100DD08F5 /* XCRemoteSwiftPackageReference "AcknowKit" */,
-				27DFFCEB2A2B1EFF005661BD /* XCRemoteSwiftPackageReference "LookinServer" */,
+				27DFFCEB2A2B1EFF005661BD /* XCRemoteSwiftPackageReference "LookInside-Release" */,
 				270CD6792AA228D5004DBD1D /* XCRemoteSwiftPackageReference "SimpleToast" */,
 				2754829D2AAD8D980050E65D /* XCRemoteSwiftPackageReference "SDWebImageSwiftUI" */,
 				27AFDC932AADB22A0040C4F1 /* XCRemoteSwiftPackageReference "SDWebImageSVGCoder" */,
@@ -2145,6 +2157,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = VB7MJ8R223;
 				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_INCOMING_NETWORK_CONNECTIONS = YES;
 				ENABLE_PREVIEWS = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -2685,12 +2698,12 @@
 				minimumVersion = 1.7.0;
 			};
 		};
-		27DFFCEB2A2B1EFF005661BD /* XCRemoteSwiftPackageReference "LookinServer" */ = {
+		27DFFCEB2A2B1EFF005661BD /* XCRemoteSwiftPackageReference "LookInside-Release" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/QMUI/LookinServer/";
+			repositoryURL = "https://github.com/LookInsideApp/LookInside-Release.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 1.0.0;
+				minimumVersion = 1.2.0;
 			};
 		};
 		27FDBEA42AADE9B600A3448C /* XCRemoteSwiftPackageReference "LoremSwiftum" */ = {
@@ -2875,6 +2888,26 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 273AFBC42A1A3DFD00DD08F5 /* XCRemoteSwiftPackageReference "SwiftUI-Flow" */;
 			productName = Flow;
+		};
+		27DFFCEC2A2B1EFF005661BD /* LookInsideServer */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 27DFFCEB2A2B1EFF005661BD /* XCRemoteSwiftPackageReference "LookInside-Release" */;
+			productName = LookInsideServer;
+		};
+		27DFFCEE2A2B1EFF005661BD /* LookInsideServer */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 27DFFCEB2A2B1EFF005661BD /* XCRemoteSwiftPackageReference "LookInside-Release" */;
+			productName = LookInsideServer;
+		};
+		27DFFCF02A2B1EFF005661BD /* LookInsideServer */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 27DFFCEB2A2B1EFF005661BD /* XCRemoteSwiftPackageReference "LookInside-Release" */;
+			productName = LookInsideServer;
+		};
+		27DFFCF22A2B1EFF005661BD /* LookInsideServer */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 27DFFCEB2A2B1EFF005661BD /* XCRemoteSwiftPackageReference "LookInside-Release" */;
+			productName = LookInsideServer;
 		};
 		27DFFCF62A2B35AB005661BD /* DiscourseKit */ = {
 			isa = XCSwiftPackageProductDependency;
