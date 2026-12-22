@@ -2,7 +2,7 @@
 
 ### Icon 1:
 
-![Forumate Icon 1](../Forumate/Shared/Other/Shared.xcassets/icon1.imageset/macOS.png)
+![Forumate Icon 1](../Sources/Forumate/Shared/Other/Shared.xcassets/icon1.imageset/macOS.png)
 
 version: 0.1.0 - 0.4.0
 
@@ -10,7 +10,7 @@ version: 0.1.0 - 0.4.0
 
 ### Icon 2: Latest
 
-![Forumate Latest Icon](../Forumate/Shared/Other/Shared.xcassets/icon0.imageset/macOS.png)
+![Forumate Latest Icon](../Sources/Forumate/Shared/Other/Shared.xcassets/icon0.imageset/macOS.png)
 
 version: 0.5.0+
 

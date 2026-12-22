@@ -956,9 +956,8 @@
 				2728E0282B0D343F0074CDAC /* Configs */,
 				27C8789E2A3F6E7E00AECD06 /* TestFlight */,
 				27C878982A3F45F800AECD06 /* README.md */,
-				273C10F12A2CBFDC001537E2 /* Packages */,
-				2722B94A2B0C7B1200D24617 /* Forumate */,
-				2726053D2A1A005C0018B908 /* ForumateTests */,
+				34880FD70A4D4FB1AFC38AD2 /* Sources */,
+				90176BF3C2624EA39234F452 /* Tests */,
 				27EEA08729EFCD1B00ADA5BE /* Products */,
 				2747FD2F2A18BDD0003CB67B /* Frameworks */,
 			);
@@ -980,6 +979,23 @@
 				27FDBE9D2AADDC3500A3448C /* styleSheet.css */,
 			);
 			path = Web;
+			sourceTree = "<group>";
+		};
+		34880FD70A4D4FB1AFC38AD2 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				2722B94A2B0C7B1200D24617 /* Forumate */,
+				273C10F12A2CBFDC001537E2 /* Packages */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		90176BF3C2624EA39234F452 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				2726053D2A1A005C0018B908 /* ForumateTests */,
+			);
+			path = Tests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -1425,7 +1441,7 @@
 				DEVELOPMENT_TEAM = VB7MJ8R223;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Forumate/Shared/Other/Info.plist;
+				INFOPLIST_FILE = Sources/Forumate/Shared/Other/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "$(FORUMATE_APP_NAME)";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = top.kyleye.Forumate;
@@ -1456,7 +1472,7 @@
 				DEVELOPMENT_TEAM = VB7MJ8R223;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Forumate/Shared/Other/Info.plist;
+				INFOPLIST_FILE = Sources/Forumate/Shared/Other/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "$(FORUMATE_APP_NAME)";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = top.kyleye.Forumate;
@@ -1629,9 +1645,9 @@
 				"GCC_C_LANGUAGE_STANDARD[sdk=macosx*]" = gnu17;
 				"GCC_C_LANGUAGE_STANDARD[sdk=xr*]" = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Forumate/Shared/Other/Info.plist;
-				"INFOPLIST_FILE[sdk=appletv*]" = Forumate/tvOS/Info.plist;
-				"INFOPLIST_FILE[sdk=iphone*]" = Forumate/iOS/Info.plist;
+				INFOPLIST_FILE = Sources/Forumate/Shared/Other/Info.plist;
+				"INFOPLIST_FILE[sdk=appletv*]" = Sources/Forumate/tvOS/Info.plist;
+				"INFOPLIST_FILE[sdk=iphone*]" = Sources/Forumate/iOS/Info.plist;
 				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=appletv*]" = "public.app-category.social-networking";
 				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=iphone*]" = "public.app-category.social-networking";
 				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=macosx*]" = "public.app-category.social-networking";
@@ -1676,9 +1692,9 @@
 				"GCC_C_LANGUAGE_STANDARD[sdk=macosx*]" = gnu17;
 				"GCC_C_LANGUAGE_STANDARD[sdk=xr*]" = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Forumate/Shared/Other/Info.plist;
-				"INFOPLIST_FILE[sdk=appletv*]" = Forumate/tvOS/Info.plist;
-				"INFOPLIST_FILE[sdk=iphone*]" = Forumate/iOS/Info.plist;
+				INFOPLIST_FILE = Sources/Forumate/Shared/Other/Info.plist;
+				"INFOPLIST_FILE[sdk=appletv*]" = Sources/Forumate/tvOS/Info.plist;
+				"INFOPLIST_FILE[sdk=iphone*]" = Sources/Forumate/iOS/Info.plist;
 				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=appletv*]" = "public.app-category.social-networking";
 				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=iphone*]" = "public.app-category.social-networking";
 				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=macosx*]" = "public.app-category.social-networking";
