@@ -22,18 +22,22 @@ class PlusManager {
 
     var subscriptionStatus: SubscriptionStatus = .notActive
     var lifeTimeEntitlement = false
+    private(set) var isLoadingEntitlements = true
     var plusEntitlement: Bool {
         subscriptionStatus == .active || lifeTimeEntitlement
     }
     
     init() {
         updateListenerTask = listenForTransactions()
+        Task { [weak self] in
+            await self?.refreshEntitlements()
+        }
     }
     
     func process(_ result: VerificationResult<Transaction>) async throws {
         do {
             let transaction = try self.checkVerified(result)
-            await self.updatePurchasedIdentifiers(transaction)
+            await self.refreshEntitlements(applying: transaction)
             await transaction.finish()
         } catch {
             print("Transaction failed verification")
@@ -58,6 +62,30 @@ class PlusManager {
         case let .verified(safe):
             safe
         }
+    }
+    
+    @MainActor
+    private func refreshEntitlements(applying newTransaction: Transaction? = nil) async {
+        var hasActiveSubscription = false
+        var hasLifeTimePurchase = false
+        for await result in Transaction.currentEntitlements {
+            guard let transaction = try? checkVerified(result) else { continue }
+            if transaction.subscriptionGroupID == PlusManager.groupID {
+                hasActiveSubscription = true
+            } else if transaction.subscriptionGroupID == nil {
+                hasLifeTimePurchase = true
+            }
+        }
+        if let newTransaction {
+            updatePurchasedIdentifiers(newTransaction)
+        }
+        if hasActiveSubscription {
+            subscriptionStatus = .active
+        }
+        if hasLifeTimePurchase {
+            lifeTimeEntitlement = true
+        }
+        isLoadingEntitlements = false
     }
     
     @MainActor
