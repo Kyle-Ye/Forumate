@@ -13,6 +13,7 @@ struct TopicDetail: View {
     #if os(iOS) || os(visionOS) || os(macOS)
     @Environment(\.supportsMultipleWindows) private var supportsMultipleWindows
     @Environment(\.openWindow) private var openWindow
+    @Environment(\.openURL) private var openURL
     #endif
     @State private var loadFailed = false
     let topicID: Topic.ID
@@ -59,8 +60,9 @@ struct TopicDetail: View {
                     }
                 }
                 ToolbarItem(id: "openLink", placement: .secondaryAction) {
-                    Link(destination: state.url(forTopic: topicID)) {
-                        Label("Open Topic's Link", systemImage: "link")
+                    // A `Link` is always tinted, unlike the other buttons in the toolbar.
+                    Button("Open Topic's Link", systemImage: "safari") {
+                        openURL(state.url(forTopic: topicID))
                     }
                 }
                 // TODO: Add more items later eg. Notification level, like, book mark, flag, see likes and so on.

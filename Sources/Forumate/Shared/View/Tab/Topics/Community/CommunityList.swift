@@ -43,8 +43,10 @@ struct CommunityList: View {
                 }
             }
         }
-        #if !os(tvOS)
+        #if os(watchOS)
         .searchable(text: $searchText)
+        #elseif !os(tvOS)
+        .searchable(text: $searchText, placement: .sidebar)
         #endif
         #if os(iOS) || os(visionOS)
         .toolbar {
