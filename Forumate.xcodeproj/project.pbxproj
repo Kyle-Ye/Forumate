@@ -7,6 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		AA3000012B99000100000001 /* OpenSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = AA2000012B99000100000001 /* OpenSwiftUI */; };
+		AA3000022B99000100000002 /* SDWebImage in Frameworks */ = {isa = PBXBuildFile; productRef = AA2000022B99000100000002 /* SDWebImage */; };
+		AA6000012B99000100000001 /* OSAppStorageAndStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA5000012B99000100000001 /* OSAppStorageAndStore.swift */; };
+		AA6000022B99000100000002 /* OSScrollView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA5000022B99000100000002 /* OSScrollView.swift */; };
+		AA6000032B99000100000003 /* OSListAndForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA5000032B99000100000003 /* OSListAndForm.swift */; };
+		AA6000042B99000100000004 /* OSNavigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA5000042B99000100000004 /* OSNavigation.swift */; };
+		AA6000052B99000100000005 /* OSPresentations.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA5000052B99000100000005 /* OSPresentations.swift */; };
+		AA6000062B99000100000006 /* OSControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA5000062B99000100000006 /* OSControls.swift */; };
 		270097CC2A19D66E00CA01B5 /* SettingsTabRoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 270097CB2A19D66E00CA01B5 /* SettingsTabRoot.swift */; };
 		270097CF2A19D68700CA01B5 /* SettingsTabState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 270097CE2A19D68700CA01B5 /* SettingsTabState.swift */; };
 		270097D12A19D7E300CA01B5 /* StarterIntro.swift in Sources */ = {isa = PBXBuildFile; fileRef = 270097D02A19D7E300CA01B5 /* StarterIntro.swift */; };
@@ -249,6 +257,12 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		AA5000012B99000100000001 /* OSAppStorageAndStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OSAppStorageAndStore.swift; sourceTree = "<group>"; };
+		AA5000022B99000100000002 /* OSScrollView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OSScrollView.swift; sourceTree = "<group>"; };
+		AA5000032B99000100000003 /* OSListAndForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OSListAndForm.swift; sourceTree = "<group>"; };
+		AA5000042B99000100000004 /* OSNavigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OSNavigation.swift; sourceTree = "<group>"; };
+		AA5000052B99000100000005 /* OSPresentations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OSPresentations.swift; sourceTree = "<group>"; };
+		AA5000062B99000100000006 /* OSControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OSControls.swift; sourceTree = "<group>"; };
 		270097CB2A19D66E00CA01B5 /* SettingsTabRoot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsTabRoot.swift; sourceTree = "<group>"; };
 		270097CE2A19D68700CA01B5 /* SettingsTabState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsTabState.swift; sourceTree = "<group>"; };
 		270097D02A19D7E300CA01B5 /* StarterIntro.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarterIntro.swift; sourceTree = "<group>"; };
@@ -404,15 +418,12 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				2754829F2AAD8D980050E65D /* SDWebImageSwiftUI in Frameworks */,
-				273AFBDE2A1A8CF100DD08F5 /* AcknowKit in Frameworks */,
+				AA3000012B99000100000001 /* OpenSwiftUI in Frameworks */,
+				AA3000022B99000100000002 /* SDWebImage in Frameworks */,
 				27FDBEA62AADE9B600A3448C /* LoremSwiftum in Frameworks */,
-				27DFFCED2A2B1EFF005661BD /* LookInsideServer in Frameworks */,
 				27DFFCF72A2B35AB005661BD /* DiscourseKit in Frameworks */,
 				27AFDC952AADB2380040C4F1 /* SDWebImageSVGCoder in Frameworks */,
 				27C00A2C2A2CC10700CA9ACD /* HtmlText in Frameworks */,
-				273AFBC62A1A3DFE00DD08F5 /* Flow in Frameworks */,
-				270CD67B2AA22945004DBD1D /* SimpleToast in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -711,9 +722,23 @@
 			path = Category;
 			sourceTree = "<group>";
 		};
+		AA4000012B99000100000001 /* OpenSwiftUICompat */ = {
+			isa = PBXGroup;
+			children = (
+				AA5000012B99000100000001 /* OSAppStorageAndStore.swift */,
+				AA5000022B99000100000002 /* OSScrollView.swift */,
+				AA5000032B99000100000003 /* OSListAndForm.swift */,
+				AA5000042B99000100000004 /* OSNavigation.swift */,
+				AA5000052B99000100000005 /* OSPresentations.swift */,
+				AA5000062B99000100000006 /* OSControls.swift */,
+			);
+			path = OpenSwiftUICompat;
+			sourceTree = "<group>";
+		};
 		278E53E22A18E83000DCD159 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				AA4000012B99000100000001 /* OpenSwiftUICompat */,
 				275482A22AAD918D0050E65D /* AppDelegate.swift */,
 				27F4340E2AAC1A940042F681 /* AppViewModifier.swift */,
 				277546D72A19DE3F000FDAA0 /* AppInfo.swift */,
@@ -1054,24 +1079,19 @@
 				27EEA08229EFCD1B00ADA5BE /* Sources */,
 				27EEA08329EFCD1B00ADA5BE /* Frameworks */,
 				27EEA08429EFCD1B00ADA5BE /* Resources */,
-				273AFBF52A1A94E100DD08F5 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				270808FB2A9F99050089E5DC /* PBXTargetDependency */,
 			);
 			name = Forumate;
 			packageProductDependencies = (
-				273AFBC52A1A3DFE00DD08F5 /* Flow */,
-				273AFBDD2A1A8CF100DD08F5 /* AcknowKit */,
+				AA2000012B99000100000001 /* OpenSwiftUI */,
+				AA2000022B99000100000002 /* SDWebImage */,
 				27DFFCF62A2B35AB005661BD /* DiscourseKit */,
 				27C00A2B2A2CC10700CA9ACD /* HtmlText */,
-				270CD67A2AA22945004DBD1D /* SimpleToast */,
-				2754829E2AAD8D980050E65D /* SDWebImageSwiftUI */,
 				27AFDC942AADB2380040C4F1 /* SDWebImageSVGCoder */,
 				27FDBEA52AADE9B600A3448C /* LoremSwiftum */,
-				27DFFCEC2A2B1EFF005661BD /* LookInsideServer */,
 			);
 			productName = Forumate;
 			productReference = 27EEA08629EFCD1B00ADA5BE /* Forumate.app */;
@@ -1110,6 +1130,8 @@
 			);
 			mainGroup = 27EEA07D29EFCD1B00ADA5BE;
 			packageReferences = (
+				AA1000012B99000100000001 /* XCRemoteSwiftPackageReference "OpenSwiftUI-spm" */,
+				AA1000022B99000100000002 /* XCRemoteSwiftPackageReference "SDWebImage" */,
 				273AFBC42A1A3DFD00DD08F5 /* XCRemoteSwiftPackageReference "SwiftUI-Flow" */,
 				273AFBDC2A1A8CF100DD08F5 /* XCRemoteSwiftPackageReference "AcknowKit" */,
 				27DFFCEB2A2B1EFF005661BD /* XCRemoteSwiftPackageReference "LookInside-Release" */,
@@ -1269,6 +1291,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AA6000012B99000100000001 /* OSAppStorageAndStore.swift in Sources */,
+				AA6000022B99000100000002 /* OSScrollView.swift in Sources */,
+				AA6000032B99000100000003 /* OSListAndForm.swift in Sources */,
+				AA6000042B99000100000004 /* OSNavigation.swift in Sources */,
+				AA6000052B99000100000005 /* OSPresentations.swift in Sources */,
+				AA6000062B99000100000006 /* OSControls.swift in Sources */,
 				27FDBEB02AAE382D00A3448C /* PostActionCodeView.swift in Sources */,
 				273AFBD92A1A86A000DD08F5 /* TopicLabel.swift in Sources */,
 				272605802A1A12450018B908 /* Category+Preview.swift in Sources */,
@@ -1396,7 +1424,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = YES;
+				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
@@ -1420,7 +1448,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = YES;
+				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
@@ -1631,6 +1659,7 @@
 				"ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES[sdk=iphone*]" = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=appletv*]" = "App Icon & Top Shelf Image";
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				"ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS[sdk=appletv*]" = NO;
 				CODE_SIGN_STYLE = Automatic;
@@ -1679,6 +1708,7 @@
 				"ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES[sdk=iphone*]" = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=appletv*]" = "App Icon & Top Shelf Image";
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				"ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS[sdk=appletv*]" = NO;
 				CODE_SIGN_STYLE = Automatic;
@@ -1763,6 +1793,22 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		AA1000012B99000100000001 /* XCRemoteSwiftPackageReference "OpenSwiftUI-spm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/OpenSwiftUIProject/OpenSwiftUI-spm.git";
+			requirement = {
+				kind = exactVersion;
+				version = 0.27.0;
+			};
+		};
+		AA1000022B99000100000002 /* XCRemoteSwiftPackageReference "SDWebImage" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SDWebImage/SDWebImage.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.21.0;
+			};
+		};
 		270CD6792AA228D5004DBD1D /* XCRemoteSwiftPackageReference "SimpleToast" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/sanzaru/SimpleToast.git";
@@ -1822,6 +1868,16 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		AA2000012B99000100000001 /* OpenSwiftUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA1000012B99000100000001 /* XCRemoteSwiftPackageReference "OpenSwiftUI-spm" */;
+			productName = OpenSwiftUI;
+		};
+		AA2000022B99000100000002 /* SDWebImage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA1000022B99000100000002 /* XCRemoteSwiftPackageReference "SDWebImage" */;
+			productName = SDWebImage;
+		};
 		270CD67A2AA22945004DBD1D /* SimpleToast */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 270CD6792AA228D5004DBD1D /* XCRemoteSwiftPackageReference "SimpleToast" */;

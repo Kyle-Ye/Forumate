@@ -6,14 +6,16 @@
 //
 
 import DiscourseKit
-import SwiftUI
+import Foundation
+import OpenSwiftUI
 import SafariServices
+import UIKit
 
 struct ContentView: View {
     @EnvironmentObject private var appState: AppState
-    
+
     @State private var showStarterIntro = false
-    
+
     var body: some View {
         TabView {
             TopicsTab()
@@ -62,5 +64,7 @@ struct ContentView: View {
 #Preview {
     ContentView()
         .environmentObject(AppState())
-        .previewInterfaceOrientation(.landscapeLeft)
+        .environment(CommunityStore.preview)
+        .environment(ThemeManager())
+        .environment(PlusManager())
 }

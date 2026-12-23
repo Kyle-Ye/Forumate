@@ -5,7 +5,7 @@
 //  Created by Kyle on 2023/5/21.
 //
 
-import SwiftUI
+import OpenSwiftUI
 
 struct ViewByMenuButton: View {
     @EnvironmentObject private var state: CommunityDetailState
@@ -13,30 +13,23 @@ struct ViewByMenuButton: View {
     var body: some View {
         #if os(iOS) || os(visionOS) || os(macOS) || os(tvOS)
         Menu {
-            Picker(selection: $state.viewByType) {
-                ForEach(CommunityDetailState.ViewByType.allCases, id: \.rawValue) { type in
-                    Text(type.rawValue.capitalized).tag(type)
+            ForEach(CommunityDetailState.ViewByType.allCases, id: \.rawValue) { type in
+                Button {
+                    state.viewByType = type
+                } label: {
+                    if state.viewByType == type {
+                        Text(verbatim: "✓ \(type.rawValue.capitalized)")
+                    } else {
+                        Text(verbatim: type.rawValue.capitalized)
+                    }
                 }
-            } label: {
-                Text("View By Type")
             }
         } label: {
             Image(systemName: "line.3.horizontal.decrease.circle.fill")
+                .font(.system(size: 20))
                 .symbolRenderingMode(.hierarchical)
+                .foregroundStyle(.tint)
         }
-        #elseif os(watchOS)
-        Picker(selection: $state.viewByType) {
-            ForEach(CommunityDetailState.ViewByType.allCases, id: \.rawValue) { type in
-                Text(type.rawValue.capitalized).tag(type)
-            }
-        } label: {
-            Label {
-                Text("View By Type")
-            } icon: {
-                Image(systemName: "line.3.horizontal.decrease.circle.fill")
-            }
-        }
-        .pickerStyle(.navigationLink)
         #else
         EmptyView()
         #endif

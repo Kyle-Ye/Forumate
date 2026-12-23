@@ -6,16 +6,23 @@
 //
 
 #if os(iOS) || os(macOS)
-import SwiftUI
+import Foundation
+import OpenObservation
+import OpenSwiftUI
+#if canImport(UIKit)
+import UIKit
+#elseif canImport(AppKit)
+import AppKit
+#endif
 
-@Observable
+@OpenObservation.Observable
 class ThemeManager {
     enum AppearanceState: Int, CaseIterable {
         case automatic, light, dark
     }
-    
+
     private static var appearanceStateKey = "appearance_state"
-    
+
     var appearanceState: AppearanceState {
         get {
             access(keyPath: \.appearanceState)
@@ -27,11 +34,11 @@ class ThemeManager {
             }
         }
     }
-    
+
     var automatic: Bool {
         appearanceState == .automatic
     }
-    
+
     var light: Bool {
         get {
             appearanceState == .light
@@ -42,7 +49,7 @@ class ThemeManager {
             }
         }
     }
-    
+
     var dark: Bool {
         get {
             appearanceState == .dark
@@ -53,9 +60,9 @@ class ThemeManager {
             }
         }
     }
-    
+
     private static var lightColorKey = "appearance_light_color"
-   
+
     private var lightColorString: String {
         get {
             access(keyPath: \.lightColorString)
@@ -67,7 +74,7 @@ class ThemeManager {
             }
         }
     }
-    
+
     var lightColor: Color {
         get {
             access(keyPath: \.lightColor)
@@ -76,7 +83,7 @@ class ThemeManager {
             }
             var env = EnvironmentValues()
             env.colorScheme = .light
-            let resolved = Color.accent.resolve(in: env)
+            let resolved = Color("AccentColor").resolve(in: env)
             return Color(
                 .sRGBLinear,
                 red: Double(resolved.linearRed),
@@ -91,7 +98,7 @@ class ThemeManager {
             }
         }
     }
-    
+
     private static var darkColorKey = "appearance_dark_color"
 
     private var darkColorString: String {
@@ -105,7 +112,7 @@ class ThemeManager {
             }
         }
     }
-    
+
     var darkColor: Color {
         get {
             access(keyPath: \.darkColor)
@@ -114,7 +121,7 @@ class ThemeManager {
             }
             var env = EnvironmentValues()
             env.colorScheme = .dark
-            let resolved = Color.accent.resolve(in: env)
+            let resolved = Color("AccentColor").resolve(in: env)
             return Color(
                 .sRGBLinear,
                 red: Double(resolved.linearRed),
@@ -129,9 +136,9 @@ class ThemeManager {
             }
         }
     }
-    
+
     private static var enableCustomColorKey = "appearance_enable_custom_color"
-   
+
     var enableCustomColor: Bool {
         get {
             access(keyPath: \.enableCustomColor)
@@ -147,7 +154,7 @@ class ThemeManager {
             }
         }
     }
-    
+
     var colorScheme: ColorScheme? {
         if automatic {
             return nil
@@ -159,36 +166,34 @@ class ThemeManager {
             return nil
         }
     }
-    
+
     var accentColor: Color? {
         #if os(macOS)
+        let fallback = NSColor(named: "AccentColor") ?? .controlAccentColor
         let color = NSColor(name: nil) { [weak self] appearance in
             guard let self,
                   let name = appearance.bestMatch(from: [.aqua, .darkAqua])
-            else { return .accent }
-            let color: NSColor
+            else { return fallback }
             if name == .aqua {
-                color = NSColor(hex: lightColorString) ?? .accent
+                return NSColor(hex: lightColorString) ?? fallback
             } else if name == .darkAqua {
-                color = NSColor(hex: darkColorString) ?? .accent
+                return NSColor(hex: darkColorString) ?? fallback
             } else {
-                color = .accent
+                return fallback
             }
-            return color
         }
         return Color(nsColor: color)
         #else
+        let fallback = UIColor(named: "AccentColor") ?? .systemBlue
         let color = UIColor { [weak self] trait in
-            guard let self else { return .clear }
-            let color: UIColor
+            guard let self else { return fallback }
             if trait.userInterfaceStyle == .light {
-                color = UIColor(hex: lightColorString) ?? .accent
+                return UIColor(hex: lightColorString) ?? fallback
             } else if trait.userInterfaceStyle == .dark {
-                color = UIColor(hex: darkColorString) ?? .accent
+                return UIColor(hex: darkColorString) ?? fallback
             } else {
-                color = .accent
+                return fallback
             }
-            return color
         }
         return Color(uiColor: color)
         #endif

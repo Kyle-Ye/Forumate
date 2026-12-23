@@ -6,8 +6,14 @@
 //
 
 #if os(iOS) || os(tvOS) || os(macOS)
+import Foundation
+import OpenSwiftUI
 import os.log
-import SwiftUI
+#if canImport(UIKit)
+import UIKit
+#elseif canImport(AppKit)
+import AppKit
+#endif
 
 struct IconSelectorSection: View {
     #if os(macOS)
@@ -46,18 +52,37 @@ struct IconSelectorSection: View {
     @State private var presentSubscription = false
 
     var body: some View {
-        VStack {
-            #if canImport(AppKit)
-            Text("Update App Icon is not supported on macOS. But you can click to save the icon and manully update it via Finder.")
-            Link(destination: URL(string: "https://support.apple.com/guide/mac-help/change-icons-for-files-or-folders-on-mac-mchlp2313/mac")!) {
-                Text("See Apple's macOS manual for more information.")
-            }
-            #endif
-            LazyVGrid(columns: columns, spacing: 6) {
-                ForEach(icons, id: \.self) { icon in
-                    item(for: icon)
+        ScrollView {
+            VStack(spacing: 16) {
+                #if canImport(AppKit)
+                Text("Update App Icon is not supported on macOS. But you can click to save the icon and manully update it via Finder.")
+                Link(destination: URL(string: "https://support.apple.com/guide/mac-help/change-icons-for-files-or-folders-on-mac-mchlp2313/mac")!) {
+                    Text("See Apple's macOS manual for more information.")
+                }
+                #endif
+                LazyVGrid(columns: columns, spacing: 16) {
+                    ForEach(icons, id: \.self) { icon in
+                        item(for: icon)
+                    }
                 }
             }
+            .padding(16)
+        }
+        #if canImport(AppKit)
+        .alert(message, isPresented: $showAlert) {
+            Button("OK") {}
+        }
+        #else
+        .alert(isPresented: $showAlert, error: setAlternateIconError) {
+            Button("OK") {}
+            Button("Learn more about Forumate+") {
+                presentSubscription.toggle()
+            }
+            .tint(Color.accentColor)
+        }
+        #endif
+        .sheet(isPresented: $presentSubscription) {
+            ForumatePlusSectionSheet()
         }
     }
 
@@ -66,13 +91,8 @@ struct IconSelectorSection: View {
         let action = {
             #if canImport(AppKit)
             let fileManager = FileManager.default
-            #if os(macOS)
             let data = NSImage(named: icon.iconName)?.tiffRepresentation
             let extensionName = "tiff"
-            #else
-            let data = UIImage(named: icon.iconName)?.pngData()
-            let extensionName = "png"
-            #endif
             if let data,
                let downloadsDirectory = fileManager.urls(for: .downloadsDirectory, in: .userDomainMask).first {
                 var destinationURL = downloadsDirectory.appendingPathComponent(icon.iconName).appendingPathExtension(extensionName)
@@ -107,19 +127,19 @@ struct IconSelectorSection: View {
             #endif
         }
         let label = {
-            VStack {
+            VStack(spacing: 8) {
                 Image(platformNamed: icon.iconName)
                     .resizable()
                     .aspectRatio(contentMode: .fit)
-                    .frame(minHeight: 125, maxHeight: 1024)
+                    .frame(width: 125, height: 125)
                 #if !canImport(AppKit)
-                    .cornerRadius(6)
+                    .cornerRadius(24)
                     .shadow(radius: 3)
                     .overlay(alignment: .bottomTrailing) {
                         if icon.appIconName == currentIcon {
                             Image(systemName: "checkmark.seal.fill")
-                                .padding(4)
-                                .tint(.green)
+                                .padding(6)
+                                .foregroundStyle(.green)
                         }
                     }
                 #endif
@@ -128,52 +148,12 @@ struct IconSelectorSection: View {
                 #endif
             }
         }
-        Group {
-            #if os(iOS)
-            if UIDevice.current.userInterfaceIdiom == .mac {
-                label().onTapGesture {
-                    action()
-                }
-            } else {
-                Button {
-                    action()
-                } label: {
-                    label()
-                }
-            }
-            #elseif os(tvOS)
-            VStack {
-                Button {
-                    action()
-                } label: {
-                    label()
-                }
-                ContributorView(info: icon.author)
-            }
-            #elseif os(macOS)
-            Button {
-                action()
-            } label: {
-                label()
-            }
-            #endif
+        Button {
+            action()
+        } label: {
+            label()
         }
-        #if canImport(AppKit)
-        .alert(message, isPresented: $showAlert) {
-            Button("OK") {}
-        }
-        #else
-        .alert(isPresented: $showAlert, error: setAlternateIconError) {
-                Button("OK") {}
-                Button("Learn more about Forumate+") {
-                    presentSubscription.toggle()
-                }
-                .tint(Color.accentColor)
-            }
-        #endif
-            .sheet(isPresented: $presentSubscription) {
-                ForumatePlusSectionSheet()
-            }
+        .buttonStyle(.plain)
     }
 }
 
@@ -187,7 +167,7 @@ extension IconSelectorSection {
             if string == Icon.primary.appIconName {
                 self = .primary
             } else {
-                self = .init(rawValue: Int(String(string.replacing("AppIconAlternate", with: "")))!)!
+                self = .init(rawValue: Int(String(string.replacing("AppIconAlternate", with: ""))) ?? 0) ?? .primary
             }
         }
 
@@ -210,7 +190,7 @@ extension IconSelectorSection {
         var iconName: String {
             "icon\(rawValue)"
         }
-        
+
         var author: ContributorInfo {
             switch self {
             case .primary: .frad
@@ -221,8 +201,7 @@ extension IconSelectorSection {
 }
 
 #Preview {
-    @State var plusManager = PlusManager()
-    return IconSelectorSection()
-        .environment(plusManager)
+    IconSelectorSection()
+        .environment(PlusManager())
 }
 #endif

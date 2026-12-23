@@ -6,7 +6,12 @@
 //
 
 import Foundation
-import SwiftUI
+import OpenSwiftUI
+#if canImport(UIKit)
+import UIKit
+#elseif canImport(AppKit)
+import AppKit
+#endif
 
 public class CSSConstructor {
     var fontFaces: [FontFace] = []

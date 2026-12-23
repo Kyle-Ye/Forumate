@@ -6,11 +6,11 @@
 //
 
 import Foundation
-import Observation
+import OpenObservation
 import StoreKit
 
 /// ForumatePlus memebership manager of the app
-@Observable
+@OpenObservation.Observable
 class PlusManager {
     static let groupID = "21353237"
     
@@ -40,7 +40,7 @@ class PlusManager {
         }
     }
     
-    @ObservationIgnored
+    @OpenObservation.ObservationIgnored
     private var updateListenerTask: Task<Void, any Error>?
     
     private func listenForTransactions() -> Task<Void, any Error> {

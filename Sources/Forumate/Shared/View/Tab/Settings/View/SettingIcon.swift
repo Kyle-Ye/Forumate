@@ -5,7 +5,7 @@
 //  Created by Kyle on 2023/5/22.
 //
 
-import SwiftUI
+import OpenSwiftUI
 
 struct SettingIcon<S: ShapeStyle>: View {
     let icon: String

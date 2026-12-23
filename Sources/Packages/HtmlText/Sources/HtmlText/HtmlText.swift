@@ -5,13 +5,13 @@
 //  Created by Yanis Plumit on 05.02.2023.
 //
 
-import SwiftUI
+import OpenSwiftUI
 
 #if os(iOS) || os(visionOS) || os(macOS)
 public struct HtmlText: View {
     let html: String
     
-    @State private var dynamicHeight: CGFloat = .zero
+    @State private var dynamicHeight: CGFloat = 24
     let linkTap: ((URL) -> Void)?
     
     public init(rawHtml: String, linkTap: ((URL) -> Void)?) {
@@ -25,7 +25,8 @@ public struct HtmlText: View {
     
     public var body: some View {
         HtmlTextWebView(dynamicHeight: $dynamicHeight, html: html, linkTap: linkTap)
-            .frame(height: dynamicHeight)
+            .frame(maxWidth: .infinity)
+            .frame(height: max(dynamicHeight, 24))
     }
 }
 #else

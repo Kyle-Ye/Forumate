@@ -6,13 +6,13 @@
 //
 
 import DiscourseKit
-import SwiftUI
+import OpenSwiftUI
 
 struct LatestTopicsView: View {
     @EnvironmentObject private var tabState: TopicsTabState
     @EnvironmentObject private var state: CommunityDetailState
     var showCategory = false
-    
+
     var body: some View {
         Section {
             if let topics = state.latestestTopics {
@@ -23,7 +23,10 @@ struct LatestTopicsView: View {
                         tabState.column = .detail
                     } label: {
                         TopicLabel(topic: topic, showCategory: showCategory)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .contentShape(Rectangle())
                     }
+                    .buttonStyle(.plain)
                 }
             } else {
                 ProgressView()

@@ -5,37 +5,41 @@
 //  Created by Kyle on 2023/5/20.
 //
 
-import SwiftUI
+import OpenSwiftUI
 
 struct CategoryDetail: View {
     let category: Category
-    
+
     @EnvironmentObject private var appState: AppState
     @EnvironmentObject private var tabState: TopicsTabState
     @EnvironmentObject private var state: CommunityDetailState
-        
+
     var body: some View {
-        List { // TODO: Binding to selectedSubcategoy
+        List {
             subcategorySection
-//            LatestTopicsView()
         }
         .listStyle(.plain)
         .navigationTitle(category.name)
     }
-    
+
     @ViewBuilder
     var subcategorySection: some View {
         if category.hasChildren {
             ForEach(category.subcategoryIDs, id: \.self) { id in
                 if let subcategory = appState.fetchCategory(communityID: state.community.id, categoryID: id) {
                     Button {
-                        // FIXME: Xcode 15 beta 1: selectedCategories count: 1->2->0
                         tabState.selectedCategories.append(subcategory)
                     } label: {
                         CategoryLabel(category: subcategory)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .contentShape(Rectangle())
                     }
+                    .buttonStyle(.plain)
                 }
             }
+        } else {
+            Text(category.descriptionText ?? category.name)
+                .foregroundStyle(.secondary)
         }
     }
 }

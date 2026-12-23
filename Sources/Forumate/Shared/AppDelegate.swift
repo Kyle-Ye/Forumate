@@ -5,9 +5,8 @@
 //  Created by Kyle on 2023/9/10.
 //
 
-import SDWebImageSwiftUI
-import SDWebImageSVGCoder
 import SDWebImage
+import SDWebImageSVGCoder
 
 #if os(iOS) || os(visionOS) || os(tvOS)
 import UIKit

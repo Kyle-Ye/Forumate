@@ -7,7 +7,7 @@
 
 import DiscourseKit
 import Foundation
-import SwiftUI
+import OpenSwiftUI
 import Combine
 
 class TopicsTabState: ObservableObject {

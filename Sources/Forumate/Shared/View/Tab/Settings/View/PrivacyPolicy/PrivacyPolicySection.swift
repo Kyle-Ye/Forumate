@@ -5,7 +5,7 @@
 //  Created by Kyle on 2023/6/6.
 //
 
-import SwiftUI
+import OpenSwiftUI
 
 struct PrivacyPolicySection: View {
     var body: some View {

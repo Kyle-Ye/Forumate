@@ -6,8 +6,9 @@
 //
 
 import DiscourseKit
+import Foundation
 import HtmlText
-import SwiftUI
+import OpenSwiftUI
 
 struct PostActionCodeView: View {
     let post: Post
@@ -67,56 +68,22 @@ struct PostActionCodeView: View {
     }
 }
 
-#Preview {
-    let pinnedData = #"""
-    {
-        "id": 1,
-        "name": "Test1",
-        "username": "Test2",
-        "action_code": "pinned.enabled",
-        "avatar_template": "https://picsum.photos/200",
-        "created_at": "2023-08-21T15:35:28.305Z",
-        "cooked": "",
-        "actions_summary": []
+#if DEBUG
+private struct PostActionCodePreviewHelper: View {
+    let posts: [Post]
+    var body: some View {
+        ScrollView {
+            VStack {
+                ForEach(posts, id: \.id) { post in
+                    PostActionCodeView(post: post)
+                    Divider()
+                }
+            }
+        }
+        .environmentObject(CommunityDetailState(community: .swift))
+        #if os(iOS) || os(macOS)
+            .environment(ThemeManager())
+        #endif
     }
-    """#.data(using: .utf8)!
-    let closedData = #"""
-    {
-        "id": 1,
-        "name": "Test1",
-        "username": "Test2",
-        "action_code": "closed.enabled",
-        "avatar_template": "https://picsum.photos/200",
-        "created_at": "2023-08-21T15:35:28.305Z",
-        "cooked": "",
-        "actions_summary": []
-    }
-    """#.data(using: .utf8)!
-    let splitData = #"""
-    {
-        "id": 1,
-        "name": "Test1",
-        "username": "Test2",
-        "action_code": "split_topic",
-        "avatar_template": "https://picsum.photos/200",
-        "created_at": "2023-08-21T15:35:28.305Z",
-        "cooked": "<p>A post was split to a new topic: <a href=\"/t/problem-with-if-and-else/30038\">Problem with if and else</a></p>",
-        "actions_summary": []
-    }
-    """#.data(using: .utf8)!
-    let pinnedPost = try! JSONDecoder.discourse.decode(Post.self, from: pinnedData)
-    let closedPost = try! JSONDecoder.discourse.decode(Post.self, from: closedData)
-    let splitPost = try! JSONDecoder.discourse.decode(Post.self, from: splitData)
-
-    return ScrollView {
-        PostActionCodeView(post: pinnedPost)
-        Divider()
-        PostActionCodeView(post: closedPost)
-        Divider()
-        PostActionCodeView(post: splitPost)
-    }
-    .environmentObject(CommunityDetailState(community: .swift))
-    #if os(iOS) || os(macOS)
-        .environment(ThemeManager())
-    #endif
 }
+#endif

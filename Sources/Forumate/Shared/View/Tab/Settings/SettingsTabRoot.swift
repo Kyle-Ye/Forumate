@@ -5,8 +5,14 @@
 //  Created by Kyle on 2023/5/21.
 //
 
-import Observation
-import SwiftUI
+import Foundation
+import OpenObservation
+import OpenSwiftUI
+#if canImport(UIKit)
+import UIKit
+#elseif canImport(AppKit)
+import AppKit
+#endif
 
 struct SettingsTabRoot: View {
     @EnvironmentObject private var appState: AppState
@@ -15,12 +21,12 @@ struct SettingsTabRoot: View {
     #if os(iOS) || os(visionOS) || os(macOS)
     @State private var showPasteToast = false
     #endif
+
     func navigationItem(destination: SettingsTabDestination.ID, text: LocalizedStringKey, @ViewBuilder icon: () -> some View) -> some View {
         NavigationLink(value: SettingsTabDestination(title: text, id: destination)) {
-            Label {
-                Text(text)
-            } icon: {
+            HStack(spacing: 12) {
                 icon()
+                Text(text)
             }
         }
     }
@@ -42,7 +48,7 @@ struct SettingsTabRoot: View {
                     Image(platformNamed: icon.iconName)
                         .resizable()
                         .scaledToFit()
-                        .frame(height: 25)
+                        .frame(width: 25, height: 25)
                         .cornerRadius(5)
                 }
                 #endif
@@ -94,15 +100,16 @@ struct SettingsTabRoot: View {
         #if os(iOS) || os(visionOS)
         .listStyle(.insetGrouped)
         #endif
-        .toolbar {
-            ToolbarItem(placement: .primaryAction) {
-                Button {
-                    showStarterIntro = true
-                } label: {
-                    Label("Starter Intro", systemImage: "info.circle")
-                        .symbolRenderingMode(.hierarchical)
-                }
+        .osToolbar(id: "settings-root") {
+            Button {
+                showStarterIntro = true
+            } label: {
+                Image(systemName: "info.circle")
+                    .font(.system(size: 18, weight: .medium))
+                    .symbolRenderingMode(.hierarchical)
+                    .foregroundStyle(.tint)
             }
+            .buttonStyle(.plain)
         }
         .sheet(isPresented: $showStarterIntro) {
             appState.updateStarterIntro()

@@ -6,7 +6,13 @@
 //
 
 #if os(iOS) || os(macOS)
-import SwiftUI
+import Foundation
+import OpenSwiftUI
+#if canImport(UIKit)
+import UIKit
+#elseif canImport(AppKit)
+import AppKit
+#endif
 
 struct ThemeSection: View {
     @Environment(ThemeManager.self) private var themeManager
@@ -72,11 +78,6 @@ struct ThemeSection: View {
                         presentSubscription.toggle()
                         #endif
                     }
-                    #if !os(macOS)
-                    .sheet(isPresented: $presentSubscription) {
-                        ForumatePlusSectionSheet()
-                    }
-                    #endif
                 }
                 ColorPicker("Light", selection: $themeManager.lightColor, supportsOpacity: true)
                     .foregroundStyle(themeManager.enableCustomColor ? .primary : .secondary)
@@ -94,6 +95,11 @@ struct ThemeSection: View {
         }
         .formStyle(.grouped)
         .controlSize(.large)
+        #if !os(macOS)
+        .sheet(isPresented: $presentSubscription) {
+            ForumatePlusSectionSheet()
+        }
+        #endif
     }
 
     private struct AppearanceItem: View {
@@ -131,13 +137,13 @@ struct ThemeSection: View {
                 Rectangle()
                     .foregroundStyle(.thickMaterial)
                     .aspectRatio(ratio, contentMode: .fit)
-                    .frame(height: 200)
+                    .frame(height: 160)
                     .clipShape(RoundedRectangle(cornerRadius: 10))
                     .overlay(alignment: .bottom) {
                         HStack {
-                            Circle().frame(maxHeight: 25)
-                            Circle().frame(maxHeight: 25)
-                            Circle().frame(maxHeight: 25)
+                            Circle().frame(maxHeight: 20)
+                            Circle().frame(maxHeight: 20)
+                            Circle().frame(maxHeight: 20)
                         }
                         .padding(.horizontal)
                         .padding(.bottom, 10)
@@ -145,22 +151,21 @@ struct ThemeSection: View {
                     }
                     .overlay {
                         RoundedRectangle(cornerRadius: 10)
-                            .stroke(lineWidth: implicitMode ? 5 : 0)
-                            .foregroundStyle(.selection)
+                            .stroke(lineWidth: implicitMode ? 4 : 0)
+                            .foregroundStyle(.tint)
                     }
                     .environment(\.colorScheme, isDark ? .dark : .light)
                 #endif
-                Label {
-                    Text(isDark ? "Dark" : "Light")
-                } icon: {
+                HStack(spacing: 4) {
                     Image(systemName: "checkmark")
                         .symbolVariant(.circle)
                         .symbolVariant((isDark && themeManager.dark) || (!isDark && themeManager.light) ? .fill : .none)
                         .foregroundStyle(
                             themeManager.automatic
-                                ? .secondary
-                                : (isDark ? themeManager.darkColor : themeManager.lightColor)
+                                ? AnyShapeStyle(.secondary)
+                                : AnyShapeStyle(isDark ? themeManager.darkColor : themeManager.lightColor)
                         )
+                    Text(isDark ? "Dark" : "Light")
                 }
                 .foregroundStyle(
                     themeManager.automatic
@@ -183,12 +188,8 @@ struct ThemeSection: View {
 }
 
 #Preview {
-    @State var themeManager = ThemeManager()
-    @State var plusManager = PlusManager()
-    return ThemeSection()
-        .preferredColorScheme(themeManager.colorScheme)
-        .tint(themeManager.accentColor)
-        .environment(themeManager)
-        .environment(plusManager)
+    ThemeSection()
+        .environment(ThemeManager())
+        .environment(PlusManager())
 }
 #endif

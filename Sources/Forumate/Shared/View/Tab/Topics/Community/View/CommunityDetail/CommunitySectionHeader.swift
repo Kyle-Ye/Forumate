@@ -5,7 +5,7 @@
 //  Created by Kyle on 2023/5/21.
 //
 
-import SwiftUI
+import OpenSwiftUI
 
 struct CommunitySectionHeader: View {
     let text: String

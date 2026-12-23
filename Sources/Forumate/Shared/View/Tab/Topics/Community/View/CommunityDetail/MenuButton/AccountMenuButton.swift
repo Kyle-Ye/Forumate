@@ -5,8 +5,12 @@
 //  Created by Kyle on 2023/8/27.
 //
 
-import SwiftUI
 import DiscourseKit
+import Foundation
+import OpenSwiftUI
+#if canImport(UIKit)
+import UIKit
+#endif
 
 struct AccountMenuButton: View {
     @State private var presentAlert = false

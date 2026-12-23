@@ -6,9 +6,8 @@
 //
 
 import DiscourseKit
-import Flow
-import SwiftData
-import SwiftUI
+import Foundation
+import OpenSwiftUI
 
 struct TopicLabel: View {
     @EnvironmentObject private var appState: AppState
@@ -48,8 +47,7 @@ struct TopicLabel: View {
         .contextMenu {
             if supportsMultipleWindows {
                 Button {
-                    let model = state.community as (any PersistentModel) // FIXME: Workaround for Xcode 15 beta 5
-                    openWindow(value: TopicDetailWindowModel(topic: topic, communityID: model.persistentModelID))
+                    openWindow(value: TopicDetailWindowModel(topic: topic, communityID: state.community.id))
                 } label: {
                     Label("Open In New Window", systemImage: "macwindow.badge.plus")
                 }
@@ -93,31 +91,31 @@ struct TopicLabel: View {
         }
     }
     
-    func getTopicTitle(_ topic: Topic) -> Text {
-        var images: [String] = []
-        if topic.closed {
-            images.append("lock.fill")
-        }
-        if topic.pinned || topic.pinnedGlobally {
-            images.append("pin.fill")
-        }
-        return images.reduce(Text("")) { partialResult, image in
-            partialResult + Text(Image(systemName: image))
-        } + Text(topic.title)
-    }
-
     var titleInfo: some View {
-        getTopicTitle(topic)
-            .bold()
-            .layoutPriority(1)
+        HStack(alignment: .firstTextBaseline, spacing: 4) {
+            if topic.closed {
+                Image(systemName: "lock.fill")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            if topic.pinned || topic.pinnedGlobally {
+                Image(systemName: "pin.fill")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            Text(topic.title)
+                .bold()
+                .layoutPriority(1)
+        }
     }
     
     var tagInfo: some View {
-        HFlow(spacing: 2) {
+        HFlow(spacing: 4) {
             ForEach(topic.tags, id: \.self) { tag in
                 TagView(tag.name)
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
     
     @Environment(\.font) private var font

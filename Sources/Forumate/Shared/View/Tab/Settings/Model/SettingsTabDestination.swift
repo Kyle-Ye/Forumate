@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import SwiftUI
+import OpenSwiftUI
 
 struct SettingsTabDestination: Hashable {
     enum ID {

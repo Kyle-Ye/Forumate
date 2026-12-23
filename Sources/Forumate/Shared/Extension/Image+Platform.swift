@@ -5,7 +5,12 @@
 //  Created by Kyle on 2023/9/1.
 //
 
-import SwiftUI
+import OpenSwiftUI
+#if canImport(UIKit)
+import UIKit
+#elseif canImport(AppKit)
+import AppKit
+#endif
 
 extension Image {
     init(platformNamed name: String) {

@@ -5,12 +5,16 @@
 //  Created by Kyle on 2023/6/19.
 //
 
+import Foundation
+import OpenSwiftUI
 import StoreKit
-import SwiftUI
 
 struct ForumatePlusSection: View {
     @Environment(PlusManager.self) private var plusManager
-    @State private var presentSubscription = false
+    @Environment(\.dismiss) private var dismiss
+    @State private var lifetimeProduct: Product?
+    @State private var isPurchasing = false
+    @State private var purchaseErrorMessage: String?
 
     var body: some View {
         Form {
@@ -19,7 +23,11 @@ struct ForumatePlusSection: View {
                     Text(verbatim: "✅")
                 }
                 if plusManager.lifeTimeEntitlement {
-                    Label("You have a lifetime Forumate+ membership.", systemImage: "crown.fill")
+                    HStack(spacing: 8) {
+                        Image(systemName: "crown.fill")
+                            .foregroundStyle(.yellow)
+                        Text("You have a lifetime Forumate+ membership.")
+                    }
                 } else {
                     switch plusManager.subscriptionStatus {
                     case .notActive:
@@ -54,12 +62,34 @@ struct ForumatePlusSection: View {
             }
             if !plusManager.lifeTimeEntitlement {
                 Section {
-                    ProductView(id: "nonconsumable.pro_version") {
+                    HStack(spacing: 12) {
                         Image(systemName: "crown.fill")
                             .resizable()
                             .aspectRatio(contentMode: .fit)
-                            .symbolRenderingMode(.monochrome)
+                            .frame(width: 32, height: 32)
                             .foregroundStyle(Color.accentColor)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(verbatim: lifetimeProduct?.displayName ?? "Forumate+ Lifetime")
+                                .font(.headline)
+                            Text(verbatim: lifetimeProduct?.description ?? "One-time purchase to unlock all Forumate+ features forever.")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        if isPurchasing {
+                            ProgressView()
+                        } else {
+                            Button(lifetimeProduct?.displayPrice ?? "Buy") {
+                                purchaseLifetime()
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .disabled(lifetimeProduct == nil)
+                        }
+                    }
+                    if let purchaseErrorMessage {
+                        Text(verbatim: purchaseErrorMessage)
+                            .font(.caption)
+                            .foregroundStyle(.red)
                     }
                 } header: {
                     Text("Lifetime Plan")
@@ -68,6 +98,29 @@ struct ForumatePlusSection: View {
         }
         .formStyle(.grouped)
         .navigationTitle("Forumate+")
+        .task {
+            if let products = try? await Product.products(for: ["nonconsumable.pro_version"]) {
+                lifetimeProduct = products.first
+            }
+        }
+    }
+
+    private func purchaseLifetime() {
+        guard let product = lifetimeProduct else { return }
+        Task {
+            isPurchasing = true
+            purchaseErrorMessage = nil
+            defer { isPurchasing = false }
+            do {
+                let result = try await product.purchase()
+                if case let .success(verification) = result {
+                    try await plusManager.process(verification)
+                    dismiss()
+                }
+            } catch {
+                purchaseErrorMessage = error.localizedDescription
+            }
+        }
     }
 }
 
@@ -78,37 +131,23 @@ struct ForumatePlusSectionSheet: View {
     var body: some View {
         NavigationStack {
             ForumatePlusSection()
-        }
-        .onInAppPurchaseCompletion { _, result in
-            if case let .success(.success(transaction)) = result {
-                try? await plusManager.process(transaction)
-                dismiss()
-            }
-        }
-        #if canImport(AppKit)
-        .toolbar {
-            ToolbarItem(placement: .cancellationAction) {
-                Button {
-                    dismiss()
-                } label: {
-                    Label("Close", systemImage: "xmark.circle.fill")
+                .osToolbar(id: "plus-sheet-close") {
+                    Button {
+                        dismiss()
+                    } label: {
+                        Image(systemName: "xmark.circle.fill")
+                            .font(.system(size: 20))
+                            .foregroundStyle(.secondary)
+                    }
+                    .buttonStyle(.plain)
                 }
-            }
         }
-        #endif
     }
 }
 
 #Preview {
-    @State var plusManager = PlusManager()
-    return NavigationStack {
+    NavigationStack {
         ForumatePlusSection()
     }
-    .environment(plusManager)
-}
-
-#Preview("Sheet") {
-    @State var plusManager = PlusManager()
-    return ForumatePlusSectionSheet()
-        .environment(plusManager)
+    .environment(PlusManager())
 }

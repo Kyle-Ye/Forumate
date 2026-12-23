@@ -5,75 +5,49 @@
 //  Created by Kyle on 2023/9/1.
 //
 
-import SimpleToast
-import SwiftUI
+import Foundation
+import OpenSwiftUI
+
+private struct OSToastModifier<ToastContent: View>: ViewModifier {
+    @Binding var isPresented: Bool
+    let label: () -> ToastContent
+
+    func body(content: Content) -> some View {
+        content
+            .overlay(alignment: .top) {
+                if isPresented {
+                    label()
+                        .labelStyle(ToastLabelStyle())
+                        .padding(.top, 12)
+                        .shadow(radius: 8)
+                        .onTapGesture {
+                            isPresented = false
+                        }
+                        .task {
+                            try? await Task.sleep(for: .seconds(2))
+                            isPresented = false
+                        }
+                }
+            }
+    }
+}
 
 extension View {
     func toast(isPresented: Binding<Bool>, label: @escaping () -> some View) -> some View {
-        simpleToast(
-            isPresented: isPresented,
-            options: SimpleToastOptions(
-                alignment: .top,
-                hideAfter: 2,
-                backdrop: nil,
-                animation: .spring,
-                modifierType: .slide,
-                dismissOnTap: true
-            )
-        ) {
-            label().labelStyle(ToastLabelStyle())
-        }
+        modifier(OSToastModifier(isPresented: isPresented, label: label))
     }
 }
 
 struct ToastLabelStyle: LabelStyle {
     func makeBody(configuration: Configuration) -> some View {
-        HStack {
+        HStack(spacing: 8) {
             configuration.icon
             configuration.title
         }
-        .padding()
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
         .background(.tint)
         .background(.thinMaterial)
         .clipShape(Capsule())
     }
-}
-
-struct Demo: View {
-    @State var isPresented = false
-    
-    @ViewBuilder
-    func random() -> some View {
-        switch Int.random(in: 0 ..< 3) {
-        case 0: Color.red
-        case 1: Color.yellow
-        case 2: Color.blue
-        default: EmptyView()
-        }
-    }
-    
-    var body: some View {
-        List {
-            ForEach(0 ..< 10) { _ in
-                random()
-            }
-            Button {
-                isPresented.toggle()
-            } label: {
-                Text(verbatim: "Hello, World!")
-            }
-        }
-        .toast(isPresented: $isPresented) {
-            Label(
-                title: { Text(verbatim: "Copied into clipboard") },
-                icon: { Image(systemName: "doc.on.clipboard") }
-            )
-            .foregroundStyle(.white)
-            .tint(.accent.opacity(0.8))
-        }
-    }
-}
-
-#Preview {
-    Demo()
 }

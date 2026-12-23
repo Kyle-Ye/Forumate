@@ -5,8 +5,8 @@
 //  Created by Kyle on 2023/5/22.
 //
 
-import AcknowKit
-import SwiftUI
+import Foundation
+import OpenSwiftUI
 
 struct AcknowSection: View {
     @State private var forumateLibrary = AcknowLibrary(

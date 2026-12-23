@@ -5,7 +5,8 @@
 //  Created by Kyle on 2023/9/6.
 //
 
-import SwiftUI
+import Foundation
+import OpenSwiftUI
 
 struct ContributorView: View {
     var info: ContributorInfo

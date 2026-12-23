@@ -5,7 +5,7 @@
 //  Created by Kyle on 2023/6/7.
 //
 
-import SwiftUI
+import OpenSwiftUI
 
 struct StarterIntroCardView<S: ShapeStyle>: View {
     let card: StarterIntroCard<S>

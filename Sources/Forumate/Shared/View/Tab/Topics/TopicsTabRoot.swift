@@ -5,30 +5,26 @@
 //  Created by Kyle on 2023/5/20.
 //
 
-import SwiftUI
+import OpenSwiftUI
 
 struct TopicsTabRoot: View {
     @EnvironmentObject var appState: AppState
     @EnvironmentObject var tabState: TopicsTabState
     @State private var presentNewCommunityView = false
-    
+
     var body: some View {
         CommunityList()
             .navigationTitle("Communities")
-            .toolbar {
-                #if os(iOS) || os(visionOS)
-                ToolbarItem {
-                    EditButton()
+            .osToolbar(id: "topics-root") {
+                Button {
+                    presentNewCommunityView = true
+                } label: {
+                    Image(systemName: "plus.circle.fill")
+                        .font(.system(size: 20, weight: .medium))
+                        .symbolRenderingMode(.hierarchical)
+                        .foregroundStyle(.tint)
                 }
-                #endif
-                ToolbarItem(placement: .primaryAction) {
-                    Button {
-                        presentNewCommunityView = true
-                    } label: {
-                        Label("Add Community", systemImage: "plus.circle.fill")
-                            .symbolRenderingMode(.hierarchical)
-                    }
-                }
+                .buttonStyle(.plain)
             }
             .sheet(isPresented: $presentNewCommunityView) {
                 NewCommunity()
@@ -43,5 +39,6 @@ struct TopicsTabRoot_Previews: PreviewProvider {
         }
         .environmentObject(AppState())
         .environmentObject(TopicsTabState())
+        .environment(CommunityStore.preview)
     }
 }

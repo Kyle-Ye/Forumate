@@ -1,22 +1,22 @@
 //
-//  CommunityView.swift
+//  CommunityDetail.swift
 //  Forumate
 //
 //  Created by Kyle on 2023/5/20.
 //
 
 import DiscourseKit
-import SwiftUI
+import OpenSwiftUI
 
 struct CommunityDetail: View {
     init(community: Community) {
         _state = StateObject(wrappedValue: CommunityDetailState(community: community))
     }
-    
+
     @EnvironmentObject private var appState: AppState
     @EnvironmentObject private var tabState: TopicsTabState
     @StateObject private var state: CommunityDetailState
-        
+
     var body: some View {
         List {
             switch state.viewByType {
@@ -34,11 +34,9 @@ struct CommunityDetail: View {
             }
         }
         .listStyle(.plain)
-        .toolbar {
-//            #if !os(macOS)
-//            AccountMenuButton()
-//            #endif
+        .osToolbar(id: "community-\(state.community.id)-\(state.viewByType.rawValue)") {
             ViewByMenuButton()
+                .environmentObject(state)
         }
         .navigationTitle(state.community.title)
         .environmentObject(state)

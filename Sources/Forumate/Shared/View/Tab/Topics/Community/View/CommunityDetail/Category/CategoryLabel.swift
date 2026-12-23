@@ -5,9 +5,8 @@
 //  Created by Kyle on 2023/5/20.
 //
 
-import Flow
-import SwiftUI
 import HtmlText
+import OpenSwiftUI
 
 struct CategoryLabel: View {
     @EnvironmentObject private var appState: AppState

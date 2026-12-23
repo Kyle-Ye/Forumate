@@ -5,7 +5,13 @@
 //  Created by Yanis Plumit on 05.02.2023.
 //
 
-import SwiftUI
+import Foundation
+import OpenSwiftUI
+#if canImport(UIKit)
+import UIKit
+#elseif canImport(AppKit)
+import AppKit
+#endif
 
 extension Color {
     public func toHex(alpha: Bool = false) -> String? {

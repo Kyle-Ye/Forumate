@@ -5,13 +5,13 @@
 //  Created by Kyle on 2023/5/21.
 //
 
-import SwiftUI
+import OpenSwiftUI
 
 struct CategoryListView: View {
     @EnvironmentObject private var appState: AppState
     @EnvironmentObject private var tabState: TopicsTabState
     @EnvironmentObject private var state: CommunityDetailState
-    
+
     var body: some View {
         Section {
             if let categories = state.categories {
@@ -20,7 +20,10 @@ struct CategoryListView: View {
                         tabState.selectedCategories.append(category)
                     } label: {
                         CategoryLabel(category: category)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .contentShape(Rectangle())
                     }
+                    .buttonStyle(.plain)
                 }
             } else {
                 ProgressView()

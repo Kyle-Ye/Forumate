@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import SwiftUI
+import OpenSwiftUI
 
 protocol BoolSetting {
     static var key: String { get }

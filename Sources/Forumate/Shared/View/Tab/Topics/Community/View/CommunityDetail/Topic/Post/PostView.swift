@@ -6,8 +6,9 @@
 //
 
 import DiscourseKit
+import Foundation
 import HtmlText
-import SwiftUI
+import OpenSwiftUI
 
 struct PostView: View {
     @EnvironmentObject private var state: CommunityDetailState
@@ -126,45 +127,35 @@ extension PostView {
 #if DEBUG
 @_implementationOnly import LoremSwiftum
 
-#Preview("1") {
-    let data = #"""
-    {
-        "id": 1,
-        "name": "Test1",
-        "username": "Test2",
-        "avatar_template": "https://picsum.photos/200",
-        "created_at": "2023-08-21T15:35:28.305Z",
-        "cooked": "<aside class=\"quote no-group\" data-username=\"Demo\" data-post=\"4\" data-topic=\"67152\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img loading=\"lazy\" alt=\"\" width=\"24\" height=\"24\" src=\"https://sea2.discourse-cdn.com/swift/user_avatar/forums.swift.org/ensan-hcl/48/15186_2.png\" class=\"avatar\"> Demo:</div>\n<blockquote>\n<p>\#(Lorem.tweet) <code>CodeExample</code> <a href=\"https://example.com\">Example Link</a></p>\n</blockquote>\n</aside>\n<p>\#(Lorem.tweet).</p>",
-        "actions_summary": []
-    }
-    """#.data(using: .utf8)!
-    let post = try! JSONDecoder.discourse.decode(Post.self, from: data)
-    return PostView(post: post)
+private struct PostViewPreviewHelper: View {
+    let post: Post
+    var body: some View {
+        ScrollView {
+            PostView(post: post)
+        }
         .environmentObject(CommunityDetailState(community: .swift))
-    #if os(iOS) || os(macOS)
-        .environment(ThemeManager())
-    #endif
+        #if os(iOS) || os(macOS)
+            .environment(ThemeManager())
+        #endif
+    }
 }
 
-#Preview("2") {
-    let data = #"""
-    {
-        "id": 1,
-        "name": "Test1",
-        "username": "Test2",
-        "avatar_template": "https://picsum.photos/200",
-        "created_at": "2023-08-21T15:35:28.305Z",
-        "cooked": "<aside class=\"quote no-group\" data-username=\"User\" data-post=\"6\" data-topic=\"67152\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img loading=\"lazy\" alt=\"\" width=\"24\" height=\"24\" src=\"https://sea2.discourse-cdn.com/swift/user_avatar/forums.swift.org/wadetregaskis/48/8494_2.png\" class=\"avatar\"> User:</div>\n<blockquote>\n<p>\#(Lorem.tweet)</p>\n</blockquote>\n</aside>\n<p>\#(Lorem.paragraph)</p>\n<pre><code class=\"lang-swift\">protocol S {\n  func decode(_ encoded: some Collection&lt;UInt8&gt;) -&gt; any Collection&lt;UInt8&gt;\n}\n</code></pre>\n<p>\#(Lorem.paragraph)</p>",
-        "actions_summary": []
-    }
-    """#.data(using: .utf8)!
-    let post = try! JSONDecoder.discourse.decode(Post.self, from: data)
-    return ScrollView {
-        PostView(post: post)
-    }
-    .environmentObject(CommunityDetailState(community: .swift))
-    #if os(iOS) || os(macOS)
-        .environment(ThemeManager())
-    #endif
+#Preview("1") {
+    PostViewPreviewHelper(
+        post: try! JSONDecoder.discourse.decode(
+            Post.self,
+            from: #"""
+            {
+                "id": 1,
+                "name": "Test1",
+                "username": "Test2",
+                "avatar_template": "https://picsum.photos/200",
+                "created_at": "2023-08-21T15:35:28.305Z",
+                "cooked": "<p>Sample post content</p>",
+                "actions_summary": []
+            }
+            """#.data(using: .utf8)!
+        )
+    )
 }
 #endif

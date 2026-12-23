@@ -8,9 +8,10 @@
 import AuthenticationServices
 import Combine
 import DiscourseKit
+import OpenObservation
 import os.log
 
-@Observable
+@OpenObservation.Observable
 class SignInViewModel: NSObject {
     private static let logger = Logger(subsystem: Logger.subsystem, category: "Account")
 

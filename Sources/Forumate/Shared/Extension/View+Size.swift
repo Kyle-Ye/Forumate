@@ -5,7 +5,7 @@
 //  Created by Kyle on 2023/6/3.
 //
 
-import SwiftUI
+import OpenSwiftUI
 
 extension View {
     @available(*, deprecated, message: "Please use a custom Layout instead of this API")

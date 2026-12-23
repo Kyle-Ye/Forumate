@@ -7,7 +7,7 @@
 
 #if os(iOS) || os(visionOS) || os(macOS)
 import os.log
-import SwiftUI
+import OpenSwiftUI
 import WebKit
 
 #if os(iOS) || os(visionOS)
@@ -23,17 +23,24 @@ struct HtmlTextWebView: UIViewRepresentable {
         #endif
         webView.scrollView.bounces = false
         webView.navigationDelegate = context.coordinator
-        webView.scrollView.isScrollEnabled = true
+        webView.scrollView.isScrollEnabled = false
         webView.isOpaque = false
         webView.backgroundColor = UIColor.clear
         webView.scrollView.backgroundColor = UIColor.clear
+        context.coordinator.loadedHTML = html
         DispatchQueue.main.async {
             webView.loadHTMLString(html, baseURL: Bundle.main.bundleURL)
         }
         return webView
     }
     
-    func updateUIView(_: WKWebView, context _: Context) {}
+    func updateUIView(_ webView: WKWebView, context: Context) {
+        context.coordinator.parent = self
+        if context.coordinator.loadedHTML != html {
+            context.coordinator.loadedHTML = html
+            webView.loadHTMLString(html, baseURL: Bundle.main.bundleURL)
+        }
+    }
     
     func makeCoordinator() -> Coordinator {
         Coordinator(self)
@@ -79,6 +86,7 @@ extension HtmlTextWebView {
     class Coordinator: NSObject, WKNavigationDelegate {
         let criticalHeight: CGFloat = 99999
         var parent: HtmlTextWebView
+        var loadedHTML: String = ""
         
         let logger = Logger(subsystem: "HtmlTextWebView", category: "Coordinator")
         
@@ -88,16 +96,17 @@ extension HtmlTextWebView {
         
         public func webView(_ webView: WKWebView, didFinish _: WKNavigation!) {
             Task { @MainActor in
-                logger.debug("Coordinator: \(self)")
-                logger.debug("Begin evaluate height")
-                let value = try await webView.evaluateJavaScript("document.documentElement.scrollHeight")
-                logger.debug("End evaluate height")
-                guard let scrollHeight = value as? Double else {
+                try? await Task.sleep(for: .milliseconds(60))
+                let value = try? await webView.evaluateJavaScript(
+                    "Math.max(document.body ? document.body.scrollHeight : 0, document.documentElement ? document.documentElement.scrollHeight : 0)"
+                )
+                let scrollHeight: Double? = (value as? NSNumber)?.doubleValue ?? (value as? Double)
+                guard let scrollHeight, scrollHeight > 0, scrollHeight < self.criticalHeight else {
                     return
                 }
-                logger.debug("Height: \(scrollHeight)")
-                if scrollHeight < self.criticalHeight {
-                    self.parent.dynamicHeight = scrollHeight
+                let finalHeight = ceil(scrollHeight)
+                if abs(self.parent.dynamicHeight - finalHeight) > 1 {
+                    self.parent.dynamicHeight = finalHeight
                 }
             }
         }

@@ -5,7 +5,7 @@
 //  Created by Kyle on 2023/5/21.
 //
 
-import SwiftUI
+import OpenSwiftUI
 
 struct StarterIntro: View {
     @Environment(\.dismiss) private var dismiss
@@ -13,29 +13,29 @@ struct StarterIntro: View {
     #if os(iOS) || os(visionOS)
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     #endif
-    
+
     var body: some View {
         VStack {
             ScrollView {
-                VStack {
+                VStack(spacing: 16) {
                     Text("Welcome to Forumate")
                         .font(.system(.title, design: .serif, weight: .bold))
                         .padding()
                         .background(.tint.opacity(0.3), in: RoundedRectangle(cornerRadius: 20))
                     #if os(iOS) || os(visionOS)
-                        .padding(.top, verticalSizeClass == .regular ? 100 : 0)
+                        .padding(.top, verticalSizeClass == .regular ? 60 : 12)
                     #endif
                     Text("Highlighted Features")
                         .font(.system(.title, design: .serif, weight: .bold))
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding()
+                        .padding(.horizontal)
                     StarterIntroCardView(card: StarterIntroCard(image: "lasso.and.sparkles", text: "Native Client with Multiple OS Support", style: .pink.opacity(0.3)))
                     if supportsMultipleWindows {
                         StarterIntroCardView(card: StarterIntroCard(image: "macwindow.badge.plus", text: "Multiple Window Support", style: .blue.opacity(0.3)))
                     }
                 }
             }
-            .frame(maxWidth: .infinity)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
 
             Button {
                 dismiss()
@@ -53,16 +53,6 @@ struct StarterIntro: View {
                 .padding(.vertical)
             #endif
         }
-    }
-}
-
-#Preview("Sheet") {
-    @State var present = true
-    return Button("Show Starter Intro") {
-        present.toggle()
-    }
-    .sheet(isPresented: $present) {
-        StarterIntro()
     }
 }
 

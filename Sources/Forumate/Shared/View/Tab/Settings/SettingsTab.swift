@@ -5,15 +5,14 @@
 //  Created by Kyle on 2023/5/20.
 //
 
-import SwiftUI
+import OpenSwiftUI
 
 struct SettingsTab: View {
     @StateObject private var tabState = SettingsTabState()
-    
+
     var body: some View {
         NavigationSplitView(columnVisibility: .constant(.all)) {
             SettingsTabRoot()
-                .toolbar(removing: .sidebarToggle)
         } detail: {
             NavigationStack {
                 if let destination = tabState.destination {

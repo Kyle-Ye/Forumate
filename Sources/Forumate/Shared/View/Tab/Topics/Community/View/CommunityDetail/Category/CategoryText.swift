@@ -5,14 +5,20 @@
 //  Created by Kyle on 2023/5/20.
 //
 
-import SwiftUI
+import OpenSwiftUI
 
 struct CategoryText: View {
     let category: Category
 
-    var body: Text {
-        category.color.colorToImageText(image: "square.fill")
-            + Text("\(category.name)")
+    var body: some View {
+        HStack(spacing: 6) {
+            if let color = Color(hex: category.color) {
+                RoundedRectangle(cornerRadius: 3)
+                    .fill(color)
+                    .frame(width: 11, height: 11)
+            }
+            Text(category.name)
+        }
     }
 }
 

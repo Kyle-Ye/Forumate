@@ -5,7 +5,7 @@
 //  Created by Kyle on 2023/5/20.
 //
 
-import SwiftUI
+import OpenSwiftUI
 
 struct TopicsTab: View {
     @StateObject var tabState = TopicsTabState()

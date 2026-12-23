@@ -5,7 +5,7 @@
 //  Created by Kyle on 2023/5/23.
 //
 
-import SwiftUI
+import OpenSwiftUI
 
 struct TagView: View {
     init(_ tag: String) {

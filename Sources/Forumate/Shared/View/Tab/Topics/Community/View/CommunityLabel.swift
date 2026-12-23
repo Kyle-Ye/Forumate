@@ -5,12 +5,11 @@
 //  Created by Kyle on 2023/5/20.
 //
 
-import SwiftUI
-import SDWebImageSwiftUI
+import OpenSwiftUI
 
 struct CommunityLabel: View {
     let community: Community
-    
+
     var body: some View {
         EqualHeightHStackLayout {
             // Use WebImage for svg image support
@@ -19,16 +18,12 @@ struct CommunityLabel: View {
             } placeholder: {
                 Image(systemName: "rectangle.3.group.bubble.left")
                     .resizable()
+                    .foregroundStyle(.tint)
             }
-            .aspectRatio(/*1, */contentMode: .fit) // SDWebImageSwiftUI Bug
+            .aspectRatio(contentMode: .fit)
             VStack(alignment: .leading) {
                 Text(community.title)
                     .font(.system(.body, design: .rounded))
-                //                HStack {
-                //                    Text("14 New 167 Unread")
-                //                }
-                //                .font(.footnote)
-                //                .foregroundStyle(.secondary)
             }
             .lineLimit(1)
         }

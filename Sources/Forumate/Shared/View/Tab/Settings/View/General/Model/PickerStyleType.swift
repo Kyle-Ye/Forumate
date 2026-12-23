@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import SwiftUI
+import OpenSwiftUI
 
 enum PickerStyleType: String, Hashable, CaseIterable {
     case automatic = "Automatic"

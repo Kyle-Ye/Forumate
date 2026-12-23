@@ -5,7 +5,7 @@
 //  Created by Kyle on 2023/6/3.
 //
 
-import SwiftUI
+import OpenSwiftUI
 
 extension String {
     func colorToImageText(image: String) -> Text {

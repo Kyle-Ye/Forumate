@@ -6,7 +6,7 @@
 //
 
 import os.log
-import SwiftUI
+import OpenSwiftUI
 
 /// Only support 2 elements
 struct EqualHeightHStackLayout: Layout {

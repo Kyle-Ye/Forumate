@@ -5,12 +5,13 @@
 //  Created by Kyle on 2023/5/22.
 //
 
-import SwiftUI
+import Foundation
+import OpenSwiftUI
 
 struct GeneralSection: View {
     @AppStorage(DefaultViewByTypeSetting.self)
     private var defaultViewByType
-    
+
     #if os(iOS) || os(watchOS) || os(macOS) || os(visionOS)
     @AppStorage(SplitViewStyleTypeSetting.self)
     private var navigationSplitViewStyle
@@ -23,10 +24,10 @@ struct GeneralSection: View {
     @AppStorage(OpenLinkTypeSetting.self)
     private var openLinkType
     #endif
-    
+
     @AppStorage(ShowRecommendCommunity.self)
     private var showRecommendCommunity
-    
+
     #if os(macOS)
     @AppStorage(ShowMenuBarExtra.self)
     private var showMenuBarExtra
@@ -35,27 +36,27 @@ struct GeneralSection: View {
     var body: some View {
         Form {
             Section {
-                Picker("Default View By Type", selection: $defaultViewByType) {
-                    ForEach(CommunityDetailState.ViewByType.allCases, id: \.rawValue) { type in
-                        Text(type.rawValue.capitalized).tag(type)
-                    }
-                }
+                OSSettingMenuPicker(
+                    title: "Default View By Type",
+                    options: CommunityDetailState.ViewByType.allCases,
+                    selection: $defaultViewByType
+                ) { $0.rawValue.capitalized }
             } header: {
                 Text("Community Setting")
             }
             Section {
                 #if os(iOS) || os(watchOS) || os(macOS) || os(visionOS)
-                Picker("Navigation Split View Style", selection: $navigationSplitViewStyle) {
-                    ForEach(SplitViewStyleType.allCases, id: \.rawValue) { type in
-                        Text(type.rawValue).tag(type)
-                    }
-                }
+                OSSettingMenuPicker(
+                    title: "Navigation Split View Style",
+                    options: SplitViewStyleType.allCases,
+                    selection: $navigationSplitViewStyle
+                ) { $0.rawValue }
                 #endif
-                Picker("Picker Style", selection: $pickerStyle) {
-                    ForEach(PickerStyleType.allCases, id: \.rawValue) { type in
-                        Text(type.rawValue).tag(type)
-                    }
-                }
+                OSSettingMenuPicker(
+                    title: "Picker Style",
+                    options: PickerStyleType.allCases,
+                    selection: $pickerStyle
+                ) { $0.rawValue }
             } header: {
                 Text("System UI Style")
             } footer: {
@@ -70,11 +71,11 @@ struct GeneralSection: View {
             }
             Section {
                 #if os(iOS) || os(visionOS)
-                Picker("Open Link In", selection: $openLinkType) {
-                    ForEach(OpenLinkType.allCases, id: \.rawValue) { type in
-                        Text(type.rawValue).tag(type)
-                    }
-                }
+                OSSettingMenuPicker(
+                    title: "Open Link In",
+                    options: OpenLinkType.allCases,
+                    selection: $openLinkType
+                ) { $0.rawValue }
                 #endif
                 Toggle(isOn: $showRecommendCommunity) {
                     Text("Show Recommend Communities")
@@ -92,7 +93,6 @@ struct GeneralSection: View {
             #endif
         }
         .formStyle(.grouped)
-        .pickerStyleType(PickerStyleTypeSetting.value)
     }
 }
 

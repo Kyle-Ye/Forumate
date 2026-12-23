@@ -5,18 +5,17 @@
 //  Created by Kyle on 2023/4/19.
 //
 
-import SwiftData
-import SwiftUI
+import Foundation
+import OpenSwiftUI
 
 struct CommunityList: View {
     @EnvironmentObject private var appState: AppState
     @EnvironmentObject private var tabState: TopicsTabState
-    @Environment(\.modelContext) private var modelContext
-    @Query(
-        sort: [SortDescriptor<Community>(\.sortIndex)],
-        animation: .spring
-    )
-    private var communities: [Community]
+    @Environment(CommunityStore.self) private var communityStore
+
+    private var communities: [Community] {
+        communityStore.communities
+    }
 
     private var hasPinnedCommunity: Bool {
         communities.contains { $0.pin && (searchText.isEmpty || $0.title.localizedCaseInsensitiveContains(searchText)) }
@@ -49,7 +48,7 @@ struct CommunityList: View {
             } && (searchText.isEmpty || recommendCommunity.title.localizedCaseInsensitiveContains(searchText))
         }
     }
-    
+
     @AppStorage(ShowRecommendCommunity.self)
     private var showRecommendCommunity
 
@@ -57,6 +56,7 @@ struct CommunityList: View {
     #if !os(watchOS)
     @State private var isSearching = false
     #endif
+
     var body: some View {
         List(selection: $tabState.selectedCommunity) {
             if hasPinnedCommunity {
@@ -114,7 +114,7 @@ struct CommunityList: View {
     }
 
     private struct CommunityItem: View {
-        @Environment(\.modelContext) private var modelContext
+        @Environment(CommunityStore.self) private var communityStore
 
         var community: Community
         var body: some View {
@@ -122,16 +122,31 @@ struct CommunityList: View {
                 CommunityLabel(community: community)
             }
             #if !os(tvOS)
+            .contextMenu {
+                Button {
+                    communityStore.togglePin(community)
+                } label: {
+                    Label(
+                        community.pin ? "Unpin" : "Pin",
+                        systemImage: community.pin ? "pin.slash.fill" : "pin.fill"
+                    )
+                }
+                Button(role: .destructive) {
+                    communityStore.delete(community)
+                } label: {
+                    Label("Delete", systemImage: "trash")
+                }
+            }
             .swipeActions(edge: .trailing) {
                 Button(role: .destructive) {
-                    modelContext.delete(community)
+                    communityStore.delete(community)
                 } label: {
                     Label("Delete", systemImage: "trash")
                 }.tint(.red)
             }
             .swipeActions(edge: .leading) {
                 Button {
-                    community.pin.toggle()
+                    communityStore.togglePin(community)
                 } label: {
                     Label(
                         community.pin ? "Unpin" : "Pin",
@@ -146,15 +161,11 @@ struct CommunityList: View {
     private func deleteCommunities(at _: IndexSet) {}
 
     private func movePinnedCommunities(from indices: IndexSet, to newOffset: Int) {
-        var communities = pinnedCommunities
-        communities.move(fromOffsets: indices, toOffset: newOffset)
-        communities.enumerated().forEach { $0.element.sortIndex = $0.offset }
+        communityStore.movePinned(from: indices, to: newOffset)
     }
 
     private func moveUnpinnedCommunities(from indices: IndexSet, to newOffset: Int) {
-        var communities = unpinnedCommunities
-        communities.move(fromOffsets: indices, toOffset: newOffset)
-        communities.enumerated().forEach { $0.element.sortIndex = $0.offset }
+        communityStore.moveUnpinned(from: indices, to: newOffset)
     }
 }
 
@@ -165,5 +176,5 @@ struct CommunityList: View {
     }
     .environmentObject(AppState())
     .environmentObject(TopicsTabState())
-    .modelContainer(previewContainer)
+    .environment(CommunityStore.preview)
 }

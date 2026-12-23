@@ -5,14 +5,17 @@
 //  Created by Kyle on 2023/9/11.
 //
 
-import SwiftUI
+import Foundation
+import OpenSwiftUI
 
 extension Date {
     var formattedText: Text {
         if Calendar.current.isDate(self, inSameDayAs: .now) {
-            Text("\(self, style: .relative) ago")
+            let formatter = RelativeDateTimeFormatter()
+            formatter.unitsStyle = .full
+            return Text(verbatim: formatter.localizedString(for: self, relativeTo: .now))
         } else {
-            Text("on \(self, style: .date)")            
+            return Text(verbatim: "on \(formatted(date: .long, time: .omitted))")
         }
     }
 }

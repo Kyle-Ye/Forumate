@@ -5,7 +5,13 @@
 //  Created by Kyle on 2023/5/20.
 //
 
-import SwiftUI
+import Foundation
+import OpenSwiftUI
+#if canImport(UIKit)
+import UIKit
+#elseif canImport(AppKit)
+import AppKit
+#endif
 
 #if os(macOS)
 extension NSColor {

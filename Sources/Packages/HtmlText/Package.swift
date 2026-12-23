@@ -9,8 +9,16 @@ let package = Package(
     products: [
         .library(name: "HtmlText", targets: ["HtmlText"]),
     ],
+    dependencies: [
+        .package(url: "https://github.com/OpenSwiftUIProject/OpenSwiftUI-spm.git", exact: "0.27.0"),
+    ],
     targets: [
-        .target(name: "HtmlText"),
+        .target(
+            name: "HtmlText",
+            dependencies: [
+                .product(name: "OpenSwiftUI", package: "OpenSwiftUI-spm"),
+            ]
+        ),
     ],
     swiftLanguageModes: [.v5]
 )
