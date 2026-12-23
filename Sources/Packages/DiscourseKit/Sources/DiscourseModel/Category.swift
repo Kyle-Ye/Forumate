@@ -7,7 +7,7 @@
 
 import Foundation
 
-public struct Category: Codable, Hashable {
+public struct Category: Codable, Hashable, Identifiable {
     public var id: Int
     public var name: String
     public var slug: String

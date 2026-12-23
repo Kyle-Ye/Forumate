@@ -8,45 +8,55 @@
 import SwiftUI
 
 struct CategoryDetail: View {
+    @Environment(TopicsTabState.self) private var tabState
+    @Environment(CommunityDetailState.self) private var state
+    @State private var loadFailed = false
     let category: Category
-    
-    @EnvironmentObject private var appState: AppState
-    @EnvironmentObject private var tabState: TopicsTabState
-    @EnvironmentObject private var state: CommunityDetailState
-        
+
     var body: some View {
-        List { // TODO: Binding to selectedSubcategoy
-            subcategorySection
-//            LatestTopicsView()
-        }
-        .listStyle(.plain)
-        .navigationTitle(category.name)
-    }
-    
-    @ViewBuilder
-    var subcategorySection: some View {
-        if category.hasChildren {
-            ForEach(category.subcategoryIDs, id: \.self) { id in
-                if let subcategory = appState.fetchCategory(communityID: state.community.id, categoryID: id) {
-                    Button {
-                        // FIXME: Xcode 15 beta 1: selectedCategories count: 1->2->0
-                        tabState.selectedCategories.append(subcategory)
-                    } label: {
-                        CategoryLabel(category: subcategory)
-                    }
+        @Bindable var tabState = tabState
+        let subcategories = state.subcategories(of: category)
+        List(selection: $tabState.selectedTopic) {
+            if !subcategories.isEmpty {
+                Section("Subcategories") {
+                    CategoryRows(categories: subcategories)
                 }
             }
+            Section("Latest Topics") {
+                if let topics = state.categoryTopics[category.id] {
+                    TopicRows(topics: topics)
+                } else {
+                    LoadingRow(failed: loadFailed, retry: load)
+                }
+            }
+        }
+        #if !os(watchOS) && !os(tvOS)
+        .listStyle(.plain)
+        #endif
+        .navigationTitle(category.name)
+        #if os(iOS) || os(visionOS)
+            .navigationBarTitleDisplayMode(.inline)
+        #endif
+            .task { await load() }
+        #if !os(tvOS)
+            .refreshable { await load() }
+        #endif
+    }
+
+    private func load() async {
+        loadFailed = false
+        do {
+            try await state.updateTopics(in: category)
+        } catch {
+            loadFailed = !Task.isCancelled
         }
     }
 }
 
-struct CategoryDetail_Previews: PreviewProvider {
-    static var previews: some View {
-        NavigationStack {
-            CategoryDetail(category: .announcements)
-        }
-        .environmentObject(AppState())
-        .environmentObject(TopicsTabState())
-        .environmentObject(CommunityDetailState(community: .swift))
+#Preview {
+    NavigationStack {
+        CategoryDetail(category: .announcements)
     }
+    .environment(TopicsTabState())
+    .environment(CommunityDetailState(community: .swift))
 }

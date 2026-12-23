@@ -8,57 +8,64 @@
 import SwiftUI
 
 struct TopicsTab: View {
-    @StateObject var tabState = TopicsTabState()
-    
+    @Environment(AppState.self) private var appState
+    @AppStorage(SplitViewStyleTypeSetting.self) private var splitViewStyle
+    @State private var tabState = TopicsTabState()
+
     var body: some View {
-        NavigationSplitView(columnVisibility: $tabState.columnVisibility,
-                            preferredCompactColumn: $tabState.column) {
+        NavigationSplitView(
+            columnVisibility: $tabState.columnVisibility,
+            preferredCompactColumn: $tabState.preferredCompactColumn
+        ) {
             TopicsTabRoot()
-                .environmentObject(tabState)
+            #if os(macOS)
+                .navigationSplitViewColumnWidth(min: 220, ideal: 240)
+            #endif
         } content: {
             NavigationStack(path: $tabState.selectedCategories) {
                 if let community = tabState.selectedCommunity {
-                    CommunityDetail(community: community)
+                    CommunityDetail()
                         .navigationDestination(for: Category.self) { category in
                             CategoryDetail(category: category)
-                                .environmentObject(CommunityDetailState(community: community))
+                                .environment(appState.state(for: community))
                         }
+                        .environment(appState.state(for: community))
                         .id(community.id)
                 } else {
-                    PlaceholderView(text: "No Community Selected",
-                                    image: "rectangle.3.group.bubble.left")
+                    ContentUnavailableView {
+                        Label("No Community Selected", systemImage: "rectangle.3.group.bubble.left")
+                    } actions: {
+                        // The system collapses the sidebar at launch when it doesn't fit, e.g. on iPad in portrait.
+                        if tabState.columnVisibility != .all {
+                            Button("Show Communities") {
+                                withAnimation { tabState.columnVisibility = .all }
+                            }
+                        }
+                    }
                 }
             }
+            #if os(macOS)
+            .navigationSplitViewColumnWidth(min: 280, ideal: 340)
+            #endif
         } detail: {
-            if let community = tabState.selectedCommunity,
-               let topic = tabState.selectedTopic {
-                TopicDetail(topic: topic)
-                    .environmentObject(CommunityDetailState(community: community))
-                    .id(topic.id)
-            } else {
-                PlaceholderView(text: "No Topic Selected")
+            NavigationStack {
+                if let community = tabState.selectedCommunity, let route = tabState.selectedTopic {
+                    TopicDetail(topicID: route.topicID)
+                        .environment(appState.state(for: community))
+                        .id(route)
+                } else {
+                    ContentUnavailableView("No Topic Selected", systemImage: "doc.text.image")
+                }
             }
         }
-        .navigationSplitViewStyleType(SplitViewStyleTypeSetting.value)
-        .environmentObject(tabState)
+        .navigationSplitViewStyleType(splitViewStyle)
+        .environment(tabState)
     }
 }
 
-struct TopicsTab_Previews: PreviewProvider {
-    static var previews: some View {
-        Group {
-            #if os(iOS) || os(visionOS)
-            TopicsTab()
-                .previewDevice("iPhone 14")
-                .previewDisplayName("iPhone")
-            TopicsTab()
-                .previewInterfaceOrientation(.landscapeLeft)
-                .previewDevice("iPad Pro (12.9-inch) (6th generation)")
-                .previewDisplayName("iPad")
-            #else
-            TopicsTab()
-            #endif
-        }
-        .environmentObject(AppState())
-    }
+#Preview {
+    TopicsTab()
+        .environment(AppState())
+        .environment(ThemeManager())
+        .modelContainer(previewContainer)
 }

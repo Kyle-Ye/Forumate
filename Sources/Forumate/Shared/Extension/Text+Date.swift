@@ -9,11 +9,10 @@ import SwiftUI
 
 extension Date {
     var formattedText: Text {
-        if Calendar.current.isDate(self, inSameDayAs: .now) {
-            Text("\(self, style: .relative) ago")
+        if Calendar.current.isDateInToday(self) {
+            Text(self, format: .relative(presentation: .named))
         } else {
-            Text("on \(self, style: .date)")            
+            Text(self, format: .dateTime.year().month().day())
         }
     }
 }
-

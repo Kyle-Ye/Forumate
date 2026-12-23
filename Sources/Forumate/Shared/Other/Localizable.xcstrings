@@ -1,37 +1,14 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : ""
-          }
-        }
-      }
+    "* %@" : {
+
     },
-    " " : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : ""
-          }
-        }
-      }
-    },
-    "%@" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@"
-          }
-        }
-      }
+    "%@ " : {
+
     },
     "%@ · %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -47,12 +24,45 @@
         }
       }
     },
-    "%@ ago" : {
+    "%@ *" : {
+
+    },
+    "%@ %@" : {
       "localizations" : {
-        "zh-Hans" : {
+        "en" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@前"
+            "state" : "new",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%@ %@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@ · %3$@"
+          }
+        }
+      }
+    },
+    "%@ %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$lld"
+          }
+        }
+      }
+    },
+    "%@%@%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@%2$@%3$@"
           }
         }
       }
@@ -63,16 +73,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld个回复"
-          }
-        }
-      }
-    },
-    "1" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : ""
           }
         }
       }
@@ -93,6 +93,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "致谢"
+          }
+        }
+      }
+    },
+    "Acknowledgements…" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "致谢…"
           }
         }
       }
@@ -150,6 +160,16 @@
         }
       }
     },
+    "Bookmarks" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "书签"
+          }
+        }
+      }
+    },
     "Browse Forumate's source code" : {
       "localizations" : {
         "zh-Hans" : {
@@ -180,16 +200,6 @@
         }
       }
     },
-    "by" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "发帖人"
-          }
-        }
-      }
-    },
     "By adding an account, you can reply and create topic directly on Forumate. And we can remember exactly what you've read." : {
 
     },
@@ -199,6 +209,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "取消"
+          }
+        }
+      }
+    },
+    "Categories" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "类别"
           }
         }
       }
@@ -283,16 +303,6 @@
         }
       }
     },
-    "Copied into clipboard" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已复制到剪贴板"
-          }
-        }
-      }
-    },
     "Could not add community" : {
       "localizations" : {
         "zh-Hans" : {
@@ -353,16 +363,6 @@
         }
       }
     },
-    "Error saving icon to Downloads folder." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "将图标保存到下载文件夹时出错。"
-          }
-        }
-      }
-    },
     "Example: forums.example.com" : {
       "localizations" : {
         "zh-Hans" : {
@@ -379,6 +379,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "专属功能"
+          }
+        }
+      }
+    },
+    "Failed to Load" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加载失败"
           }
         }
       }
@@ -414,6 +424,7 @@
       }
     },
     "Forumate" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -473,16 +484,6 @@
         }
       }
     },
-    "Hello, World!" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : ""
-          }
-        }
-      }
-    },
     "Highlighted Features" : {
       "localizations" : {
         "zh-Hans" : {
@@ -493,17 +494,8 @@
         }
       }
     },
-    "If you spot some theme color is not refreshed, you may consider relauching the app." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "如果您发现部分主题色未更新，可以考虑重新启动App。"
-          }
-        }
-      }
-    },
     "Inbox" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -519,6 +511,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "加入 Forumate 的 Discord 社区"
+          }
+        }
+      }
+    },
+    "Latest" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最新"
+          }
+        }
+      }
+    },
+    "Latest Topics" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最新话题"
           }
         }
       }
@@ -555,16 +567,6 @@
     },
     "Log In" : {
 
-    },
-    "Mark As Read" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "标记为已读"
-          }
-        }
-      }
     },
     "Multiple Window Support" : {
       "localizations" : {
@@ -616,6 +618,26 @@
         }
       }
     },
+    "New" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新"
+          }
+        }
+      }
+    },
+    "No Communities" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暂无论坛"
+          }
+        }
+      }
+    },
     "No Community Selected" : {
       "localizations" : {
         "zh-Hans" : {
@@ -657,6 +679,7 @@
       }
     },
     "Notifications" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -672,16 +695,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "好的"
-          }
-        }
-      }
-    },
-    "on %@" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@"
           }
         }
       }
@@ -826,12 +839,12 @@
         }
       }
     },
-    "See Apple's macOS manual for more information." : {
+    "Retry" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "更多信息请参阅苹果的 macOS 手册。"
+            "value" : "重试"
           }
         }
       }
@@ -842,6 +855,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "设置"
+          }
+        }
+      }
+    },
+    "Show Communities" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示论坛列表"
           }
         }
       }
@@ -867,6 +890,7 @@
       }
     },
     "Show Starter Intro" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -909,22 +933,22 @@
         }
       }
     },
+    "Subcategories" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "子类别"
+          }
+        }
+      }
+    },
     "Subscription Plan" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "订阅套餐"
-          }
-        }
-      }
-    },
-    "Successfully saved the icon to the Downloads folder." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "成功将图标保存到下载文件夹。"
           }
         }
       }
@@ -989,12 +1013,12 @@
         }
       }
     },
-    "TODO" : {
+    "Top" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "TODO"
+            "value" : "热门"
           }
         }
       }
@@ -1049,12 +1073,12 @@
         }
       }
     },
-    "Update App Icon is not supported on macOS. But you can click to save the icon and manully update it via Finder." : {
+    "Unread" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS 不支持更新图标。但您可以单击以保存图标，并通过Finder进行手动更新。"
+            "value" : "未读"
           }
         }
       }

@@ -10,17 +10,17 @@ import SwiftUI
 struct CategoryText: View {
     let category: Category
 
-    var body: Text {
-        category.color.colorToImageText(image: "square.fill")
-            + Text("\(category.name)")
+    var body: some View {
+        let swatch = Text(Image(systemName: "square.fill"))
+            .foregroundStyle(Color(hex: category.color) ?? .secondary)
+        Text("\(swatch) \(category.name)")
+            .accessibilityLabel(category.name)
     }
 }
 
-struct CategoryText_Previews: PreviewProvider {
-    static var previews: some View {
-        VStack {
-            CategoryText(category: .announcements)
-            CategoryText(category: .evolution)
-        }
+#Preview {
+    VStack {
+        CategoryText(category: .announcements)
+        CategoryText(category: .evolution)
     }
 }

@@ -5,71 +5,51 @@
 //  Created by Kyle on 2023/5/21.
 //
 
-import Observation
 import SwiftUI
 
 struct SettingsTabRoot: View {
-    @EnvironmentObject private var appState: AppState
-    @EnvironmentObject private var tabState: SettingsTabState
+    @Binding var selection: SettingsTabDestination?
     @State private var showStarterIntro = false
-    #if os(iOS) || os(visionOS) || os(macOS)
-    @State private var showPasteToast = false
-    #endif
-    func navigationItem(destination: SettingsTabDestination.ID, text: LocalizedStringKey, @ViewBuilder icon: () -> some View) -> some View {
-        NavigationLink(value: SettingsTabDestination(title: text, id: destination)) {
-            Label {
-                Text(text)
-            } icon: {
-                icon()
-            }
-        }
-    }
 
     var body: some View {
-        List(selection: $tabState.destination) {
+        List(selection: $selection) {
             Section {
-                navigationItem(destination: .forumatePlus, text: "Forumate+") {
+                row(.forumatePlus) {
                     SettingIcon(icon: "star.circle.fill", style: .yellow)
                 }
-                #if os(iOS) || os(tvOS) || os(macOS)
-                navigationItem(destination: .iconSelector, text: "App Icon") {
-                    #if os(macOS)
-                    let appIconName = IconSelectorSection.Icon.primary.appIconName
-                    #else
-                    let appIconName = UIApplication.shared.alternateIconName ?? IconSelectorSection.Icon.primary.appIconName
-                    #endif
-                    let icon = IconSelectorSection.Icon(string: appIconName)
-                    Image(platformNamed: icon.iconName)
+                #if os(iOS) || os(tvOS)
+                row(.iconSelector) {
+                    Image(IconSelectorSection.Icon.current.iconName)
                         .resizable()
                         .scaledToFit()
                         .frame(height: 25)
-                        .cornerRadius(5)
+                        .clipShape(.rect(cornerRadius: 5))
                 }
                 #endif
-                #if os(iOS) || os(macOS)
-                navigationItem(destination: .theme, text: "Theme") {
+                #if os(iOS)
+                row(.theme) {
                     SettingIcon(icon: "globe", style: .blue)
                 }
                 #endif
             }
             Section {
-                navigationItem(destination: .general, text: "General") {
+                row(.general) {
                     SettingIcon(icon: "gear", style: .gray)
                 }
                 #if DEBUG
-                navigationItem(destination: .notification, text: "Notifications") {
+                row(.notification) {
                     SettingIcon(icon: "bell.badge.fill", style: .red)
                 }
                 #endif
             }
             Section {
-                navigationItem(destination: .support, text: "Support") {
+                row(.support) {
                     SettingIcon(icon: "megaphone.fill", style: .blue)
                 }
-                navigationItem(destination: .privacy, text: "Privacy Policy") {
+                row(.privacy) {
                     SettingIcon(icon: "lock.fill", style: .purple)
                 }
-                navigationItem(destination: .acknowledgement, text: "Acknowledgement") {
+                row(.acknowledgement) {
                     SettingIcon(icon: "heart.fill", style: .pink)
                 }
             } footer: {
@@ -78,16 +58,8 @@ struct SettingsTabRoot: View {
                 \(AppInfo.OSVersion)
                 """)
                 .multilineTextAlignment(.leading)
-                #if os(iOS) || os(visionOS) || os(macOS)
-                    .onTapGesture(count: 2) {
-                        showPasteToast.toggle()
-                        let content = "\(AppInfo.name) v\(AppInfo.version) Build \(AppInfo.buildNumber) · \(AppInfo.OSVersion)"
-                        #if os(macOS)
-                        NSPasteboard.general.setString(content, forType: .string)
-                        #else
-                        UIPasteboard.general.string = content
-                        #endif
-                    }
+                #if os(iOS) || os(visionOS)
+                    .textSelection(.enabled)
                 #endif
             }
         }
@@ -96,34 +68,30 @@ struct SettingsTabRoot: View {
         #endif
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
-                Button {
+                Button("Starter Intro", systemImage: "info") {
                     showStarterIntro = true
-                } label: {
-                    Label("Starter Intro", systemImage: "info.circle")
-                        .symbolRenderingMode(.hierarchical)
                 }
             }
         }
         .sheet(isPresented: $showStarterIntro) {
-            appState.updateStarterIntro()
-        } content: {
             StarterIntro()
         }
         .navigationTitle("Settings")
-        #if os(iOS) || os(visionOS) || os(macOS)
-            .toast(isPresented: $showPasteToast) {
-                Label("Copied into clipboard", systemImage: "doc.on.clipboard")
-                    .foregroundStyle(.white)
-                    .tint(Color.accentColor.opacity(0.8))
-            }
+    }
+
+    @ViewBuilder
+    private func row(_ destination: SettingsTabDestination, @ViewBuilder icon: () -> some View) -> some View {
+        let label = Label { Text(destination.title) } icon: { icon() }
+        #if os(tvOS)
+        Button { selection = destination } label: { label }
+        #else
+        NavigationLink(value: destination) { label }
         #endif
     }
 }
 
 #Preview {
     NavigationStack {
-        SettingsTabRoot()
+        SettingsTabRoot(selection: .constant(nil))
     }
-    .environmentObject(SettingsTabState())
-    .environmentObject(AppState())
 }

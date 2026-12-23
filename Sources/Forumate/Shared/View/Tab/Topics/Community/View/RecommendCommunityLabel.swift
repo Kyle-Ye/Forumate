@@ -8,38 +8,46 @@
 import SwiftData
 import SwiftUI
 
-struct RecommendCommunityLabel: View {    
+struct RecommendCommunityLabel: View {
     let recommendCommunity: RecommendCommunity
-    
+
     @Environment(\.modelContext) private var context
     @State private var loading = false
     @State private var loadingError = false
-    
+
     var body: some View {
-        HStack {
-            Text(recommendCommunity.title)
-            Spacer()
-            Button {
-                Task {
-                    loadingError = false
-                    loading = true
-                    do {
-                        let community = try await CommunityManager.shared.createCommunity(recommendCommunity.host)
-                        context.insert(community)
-                    } catch {
-                        loadingError = true
-                    }
-                    loading = false
-                }
-            } label: {
-                if loadingError {
-                    Image(systemName: "exclamationmark.circle.fill")
-                } else if loading {
+        Button(action: addCommunity) {
+            HStack {
+                Text(recommendCommunity.title)
+                    .foregroundStyle(.primary)
+                Spacer()
+                if loading {
                     ProgressView()
                 } else {
-                    Image(systemName: "plus.circle.fill")
+                    Image(systemName: loadingError ? "exclamationmark.circle.fill" : "plus.circle.fill")
+                        .symbolRenderingMode(.hierarchical)
+                        .foregroundStyle(loadingError ? AnyShapeStyle(.red) : AnyShapeStyle(.tint))
                 }
             }
+            .contentShape(.rect)
+        }
+        #if !os(tvOS)
+        .buttonStyle(.plain)
+        #endif
+        .disabled(loading)
+        .accessibilityHint("Add Community")
+    }
+
+    private func addCommunity() {
+        loadingError = false
+        loading = true
+        Task {
+            do {
+                try await context.addCommunity(at: recommendCommunity.host)
+            } catch {
+                loadingError = true
+            }
+            loading = false
         }
     }
 }
@@ -49,5 +57,4 @@ struct RecommendCommunityLabel: View {
         RecommendCommunityLabel(recommendCommunity: $0)
     }
     .modelContainer(previewContainer)
-
 }

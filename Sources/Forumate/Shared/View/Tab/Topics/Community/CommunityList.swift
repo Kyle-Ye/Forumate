@@ -2,159 +2,134 @@
 //  CommunityList.swift
 //  Forumate
 //
-//  Created by Kyle on 2023/4/19.
+//  Created by Kyle on 2023/5/20.
 //
 
 import SwiftData
 import SwiftUI
 
 struct CommunityList: View {
-    @EnvironmentObject private var appState: AppState
-    @EnvironmentObject private var tabState: TopicsTabState
+    @Environment(TopicsTabState.self) private var tabState
     @Environment(\.modelContext) private var modelContext
-    @Query(
-        sort: [SortDescriptor<Community>(\.sortIndex)],
-        animation: .spring
-    )
-    private var communities: [Community]
-
-    private var hasPinnedCommunity: Bool {
-        communities.contains { $0.pin && (searchText.isEmpty || $0.title.localizedCaseInsensitiveContains(searchText)) }
-    }
-
-    private var pinnedCommunities: [Community] {
-        communities.filter { $0.pin && (searchText.isEmpty || $0.title.localizedCaseInsensitiveContains(searchText)) }
-    }
-
-    private var hasUnpinnedCommunity: Bool {
-        communities.contains { !$0.pin && (searchText.isEmpty || $0.title.localizedCaseInsensitiveContains(searchText)) }
-    }
-
-    private var unpinnedCommunities: [Community] {
-        communities.filter { !$0.pin && (searchText.isEmpty || $0.title.localizedCaseInsensitiveContains(searchText)) }
-    }
-
-    private var hasRecommendCommunity: Bool {
-        [RecommendCommunity].recommended.contains { recommendCommunity in
-            communities.allSatisfy { community in
-                community.host != recommendCommunity.host
-            } && (searchText.isEmpty || recommendCommunity.title.localizedCaseInsensitiveContains(searchText))
-        }
-    }
-
-    private var recommendCommunities: [RecommendCommunity] {
-        [RecommendCommunity].recommended.filter { recommendCommunity in
-            communities.allSatisfy { community in
-                community.host != recommendCommunity.host
-            } && (searchText.isEmpty || recommendCommunity.title.localizedCaseInsensitiveContains(searchText))
-        }
-    }
-    
-    @AppStorage(ShowRecommendCommunity.self)
-    private var showRecommendCommunity
-
+    @Query(sort: \Community.sortIndex, animation: .default) private var communities: [Community]
+    @AppStorage(ShowRecommendCommunity.self) private var showRecommendCommunity
     @State private var searchText = ""
-    #if !os(watchOS)
-    @State private var isSearching = false
-    #endif
+
     var body: some View {
+        @Bindable var tabState = tabState
+        let pinned = communities.filter { $0.pin && matches($0.title) }
+        let unpinned = communities.filter { !$0.pin && matches($0.title) }
+        let recommended = showRecommendCommunity ? recommendedCommunities : []
+
         List(selection: $tabState.selectedCommunity) {
-            if hasPinnedCommunity {
-                pinnedCommunityList
+            if !pinned.isEmpty {
+                section("Pinned Communities", pinned)
             }
-            if hasUnpinnedCommunity {
-                unpinnedCommunityList
+            if !unpinned.isEmpty {
+                section("My Communities", unpinned)
             }
-            if showRecommendCommunity, hasRecommendCommunity {
-                recommendCommunityList
+            if !recommended.isEmpty {
+                Section("Recommended Communities") {
+                    ForEach(recommended) { RecommendCommunityLabel(recommendCommunity: $0) }
+                }
             }
         }
-        #if os(watchOS) || os(tvOS)
+        .overlay {
+            if pinned.isEmpty, unpinned.isEmpty, recommended.isEmpty {
+                if searchText.isEmpty {
+                    ContentUnavailableView("No Communities", systemImage: "rectangle.3.group.bubble.left")
+                } else {
+                    ContentUnavailableView.search
+                }
+            }
+        }
+        #if os(watchOS)
         .searchable(text: $searchText)
-        #else
-        .searchable(text: $searchText, isPresented: $isSearching, placement: .sidebar)
-        .onChange(of: searchText) { _, newValue in
-            isSearching = !newValue.isEmpty
+        #elseif !os(tvOS)
+        .searchable(text: $searchText, placement: .sidebar)
+        #endif
+        #if os(iOS) || os(visionOS)
+        .toolbar {
+            if !communities.isEmpty {
+                ToolbarItem(placement: .topBarLeading) { EditButton() }
+            }
         }
         #endif
     }
 
-    var pinnedCommunityList: some View {
-        Section {
-            ForEach(pinnedCommunities) { community in
-                CommunityItem(community: community)
+    private func section(_ title: LocalizedStringKey, _ communities: [Community]) -> some View {
+        Section(title) {
+            ForEach(communities) { community in
+                CommunityRow(community: community) { delete([community]) }
             }
-            .onDelete(perform: deleteCommunities(at:))
-            .onMove(perform: movePinnedCommunities(from:to:))
-        } header: {
-            Text("Pinned Communities")
+            .onDelete { delete($0.map { communities[$0] }) }
+            .onMove { move(communities, from: $0, to: $1) }
         }
     }
 
-    var unpinnedCommunityList: some View {
-        Section {
-            ForEach(unpinnedCommunities) { community in
-                CommunityItem(community: community)
-            }
-            .onDelete(perform: deleteCommunities(at:))
-            .onMove(perform: moveUnpinnedCommunities(from:to:))
-        } header: {
-            Text("My Communities")
+    private var recommendedCommunities: [RecommendCommunity] {
+        [RecommendCommunity].recommended.filter { recommended in
+            matches(recommended.title) && !communities.contains { $0.host == recommended.host }
         }
     }
 
-    var recommendCommunityList: some View {
-        Section {
-            ForEach(recommendCommunities) { recommendCommunity in
-                RecommendCommunityLabel(recommendCommunity: recommendCommunity)
+    private func matches(_ title: String) -> Bool {
+        searchText.isEmpty || title.localizedStandardContains(searchText)
+    }
+
+    private func delete(_ communities: [Community]) {
+        for community in communities {
+            if tabState.selectedCommunity == community {
+                tabState.selectedCommunity = nil
             }
-        } header: {
-            Text("Recommended Communities")
+            modelContext.delete(community)
         }
     }
 
-    private struct CommunityItem: View {
-        @Environment(\.modelContext) private var modelContext
-
-        var community: Community
-        var body: some View {
-            NavigationLink(value: community) {
-                CommunityLabel(community: community)
-            }
-            #if !os(tvOS)
-            .swipeActions(edge: .trailing) {
-                Button(role: .destructive) {
-                    modelContext.delete(community)
-                } label: {
-                    Label("Delete", systemImage: "trash")
-                }.tint(.red)
-            }
-            .swipeActions(edge: .leading) {
-                Button {
-                    community.pin.toggle()
-                } label: {
-                    Label(
-                        community.pin ? "Unpin" : "Pin",
-                        systemImage: community.pin ? "pin.slash.fill" : "pin.fill"
-                    )
-                }.tint(.orange)
-            }
-            #endif
-        }
-    }
-
-    private func deleteCommunities(at _: IndexSet) {}
-
-    private func movePinnedCommunities(from indices: IndexSet, to newOffset: Int) {
-        var communities = pinnedCommunities
+    private func move(_ communities: [Community], from indices: IndexSet, to newOffset: Int) {
+        var communities = communities
         communities.move(fromOffsets: indices, toOffset: newOffset)
-        communities.enumerated().forEach { $0.element.sortIndex = $0.offset }
+        for (index, community) in communities.enumerated() {
+            community.sortIndex = index
+        }
+    }
+}
+
+private struct CommunityRow: View {
+    @Environment(TopicsTabState.self) private var tabState
+    let community: Community
+    let onDelete: () -> Void
+
+    var body: some View {
+        #if os(tvOS)
+        Button { tabState.selectedCommunity = community } label: { CommunityLabel(community: community) }
+            .contextMenu {
+                pinButton
+                Button("Delete", systemImage: "trash", role: .destructive, action: onDelete)
+            }
+        #else
+        NavigationLink(value: community) {
+            CommunityLabel(community: community)
+        }
+        .swipeActions(edge: .leading) {
+            pinButton.tint(.orange)
+        }
+        #if !os(watchOS)
+        .contextMenu {
+            pinButton
+            Button("Delete", systemImage: "trash", role: .destructive, action: onDelete)
+        }
+        #endif
+        #endif
     }
 
-    private func moveUnpinnedCommunities(from indices: IndexSet, to newOffset: Int) {
-        var communities = unpinnedCommunities
-        communities.move(fromOffsets: indices, toOffset: newOffset)
-        communities.enumerated().forEach { $0.element.sortIndex = $0.offset }
+    private var pinButton: some View {
+        Button(
+            community.pin ? "Unpin" : "Pin",
+            systemImage: community.pin ? "pin.slash.fill" : "pin.fill"
+        ) {
+            community.pin.toggle()
+        }
     }
 }
 
@@ -163,7 +138,6 @@ struct CommunityList: View {
         CommunityList()
             .navigationTitle("Forumate")
     }
-    .environmentObject(AppState())
-    .environmentObject(TopicsTabState())
+    .environment(TopicsTabState())
     .modelContainer(previewContainer)
 }

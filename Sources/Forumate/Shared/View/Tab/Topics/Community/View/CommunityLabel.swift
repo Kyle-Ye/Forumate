@@ -6,40 +6,40 @@
 //
 
 import SwiftUI
-import SDWebImageSwiftUI
 
 struct CommunityLabel: View {
     let community: Community
-    
+
+    @ScaledMetric(relativeTo: .body) private var iconSize = 28
+
     var body: some View {
-        EqualHeightHStackLayout {
-            // Use WebImage for svg image support
-            WebImage(url: community.icon) { image in
-                image.resizable()
-            } placeholder: {
-                Image(systemName: "rectangle.3.group.bubble.left")
+        Label {
+            Text(community.title)
+                .fontDesign(.rounded)
+                .lineLimit(1)
+        } icon: {
+            AsyncImage(url: community.icon) { image in
+                image
                     .resizable()
+                    .scaledToFit()
+                    // Icons with a transparent background are designed for light surfaces.
+                    .background(.white)
+            } placeholder: {
+                Text(community.title.prefix(1))
+                    .font(.headline)
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(.tint)
             }
-            .aspectRatio(/*1, */contentMode: .fit) // SDWebImageSwiftUI Bug
-            VStack(alignment: .leading) {
-                Text(community.title)
-                    .font(.system(.body, design: .rounded))
-                //                HStack {
-                //                    Text("14 New 167 Unread")
-                //                }
-                //                .font(.footnote)
-                //                .foregroundStyle(.secondary)
-            }
-            .lineLimit(1)
+            .frame(width: iconSize, height: iconSize)
+            .clipShape(.rect(cornerRadius: iconSize / 4))
         }
     }
 }
 
-struct CommunityLabel_Previews: PreviewProvider {
-    static var previews: some View {
-        List {
-            CommunityLabel(community: .swift)
-            CommunityLabel(community: .swift)
-        }
+#Preview {
+    List {
+        CommunityLabel(community: .swift)
+        CommunityLabel(community: Community(host: URL(string: "https://example.com")!, title: "Example"))
     }
 }

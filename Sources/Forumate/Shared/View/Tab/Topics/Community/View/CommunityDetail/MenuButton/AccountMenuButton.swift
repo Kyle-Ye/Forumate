@@ -16,7 +16,7 @@ struct AccountMenuButton: View {
     
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
-    @EnvironmentObject private var state: CommunityDetailState
+    @Environment(CommunityDetailState.self) private var state
 
     @State private var viewModel = SignInViewModel()
 
@@ -91,5 +91,5 @@ struct AccountMenuButton: View {
 
 #Preview {
     AccountMenuButton()
-        .environmentObject(CommunityDetailState(community: .swift))
+        .environment(CommunityDetailState(community: .swift))
 }

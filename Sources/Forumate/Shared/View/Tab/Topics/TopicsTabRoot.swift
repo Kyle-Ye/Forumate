@@ -8,25 +8,18 @@
 import SwiftUI
 
 struct TopicsTabRoot: View {
-    @EnvironmentObject var appState: AppState
-    @EnvironmentObject var tabState: TopicsTabState
     @State private var presentNewCommunityView = false
-    
+
     var body: some View {
         CommunityList()
             .navigationTitle("Communities")
             .toolbar {
-                #if os(iOS) || os(visionOS)
-                ToolbarItem {
-                    EditButton()
-                }
-                #endif
                 ToolbarItem(placement: .primaryAction) {
                     Button {
                         presentNewCommunityView = true
                     } label: {
-                        Label("Add Community", systemImage: "plus.circle.fill")
-                            .symbolRenderingMode(.hierarchical)
+                        Label("Add Community", systemImage: "plus")
+                            .labelStyle(.iconOnly)
                     }
                 }
             }
@@ -36,12 +29,10 @@ struct TopicsTabRoot: View {
     }
 }
 
-struct TopicsTabRoot_Previews: PreviewProvider {
-    static var previews: some View {
-        NavigationStack {
-            TopicsTabRoot()
-        }
-        .environmentObject(AppState())
-        .environmentObject(TopicsTabState())
+#Preview {
+    NavigationStack {
+        TopicsTabRoot()
     }
+    .environment(TopicsTabState())
+    .modelContainer(previewContainer)
 }

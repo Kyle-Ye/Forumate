@@ -8,45 +8,29 @@
 import SwiftUI
 
 struct SettingsTab: View {
-    @StateObject private var tabState = SettingsTabState()
-    
+    @AppStorage(SplitViewStyleTypeSetting.self) private var splitViewStyle
+    @State private var destination: SettingsTabDestination?
+
     var body: some View {
         NavigationSplitView(columnVisibility: .constant(.all)) {
-            SettingsTabRoot()
+            SettingsTabRoot(selection: $destination)
                 .toolbar(removing: .sidebarToggle)
         } detail: {
             NavigationStack {
-                if let destination = tabState.destination {
-                    Group {
-                        switch destination.id {
-                        case .forumatePlus: ForumatePlusSection()
-                        #if os(iOS) || os(macOS)
-                        case .iconSelector: IconSelectorSection()
-                        case .theme: ThemeSection()
-                        #endif
-                        case .general: GeneralSection()
-                        case .notification: Text("Unimplemented Feature")
-                        case .support: SupportSection()
-                        case .privacy: PrivacyPolicySection()
-                        case .acknowledgement: AcknowSection()
-                        }
-                    }
-                    .navigationTitle(destination.title)
-                    #if os(iOS) || os(visionOS) || os(watchOS)
-                        .navigationBarTitleDisplayMode(.inline)
-                    #endif
+                if let destination {
+                    SettingsDetail(destination: destination)
                 } else {
-                    PlaceholderView(text: "No Setting Selected",
-                                    image: "gearshape")
+                    ContentUnavailableView("No Setting Selected", systemImage: "gearshape")
                 }
             }
+            .id(destination)
         }
-        .navigationSplitViewStyleType(SplitViewStyleTypeSetting.value)
-        .environmentObject(tabState)
+        .navigationSplitViewStyleType(splitViewStyle)
     }
 }
 
 #Preview {
     SettingsTab()
-        .environmentObject(AppState())
+        .environment(PlusManager())
+        .environment(ThemeManager())
 }

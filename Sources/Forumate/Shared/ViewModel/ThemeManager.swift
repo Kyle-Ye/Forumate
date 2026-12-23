@@ -2,196 +2,83 @@
 //  ThemeManager.swift
 //  Forumate
 //
-//  Created by Kyle on 2023/9/4.
+//  Created by Kyle on 2023/9/5.
 //
 
-#if os(iOS) || os(macOS)
 import SwiftUI
 
+@MainActor
 @Observable
-class ThemeManager {
+final class ThemeManager {
     enum AppearanceState: Int, CaseIterable {
         case automatic, light, dark
     }
-    
-    private static var appearanceStateKey = "appearance_state"
-    
-    var appearanceState: AppearanceState {
-        get {
-            access(keyPath: \.appearanceState)
-            return AppearanceState(rawValue: UserDefaults.standard.integer(forKey: Self.appearanceStateKey)) ?? .automatic
-        }
-        set {
-            withMutation(keyPath: \.appearanceState) {
-                UserDefaults.standard.setValue(newValue.rawValue, forKey: Self.appearanceStateKey)
-            }
-        }
-    }
-    
-    var automatic: Bool {
-        appearanceState == .automatic
-    }
-    
-    var light: Bool {
-        get {
-            appearanceState == .light
-        }
-        set {
-            if newValue {
-                appearanceState = .light
-            }
-        }
-    }
-    
-    var dark: Bool {
-        get {
-            appearanceState == .dark
-        }
-        set {
-            if newValue {
-                appearanceState = .dark
-            }
-        }
-    }
-    
-    private static var lightColorKey = "appearance_light_color"
-   
-    private var lightColorString: String {
-        get {
-            access(keyPath: \.lightColorString)
-            return UserDefaults.standard.string(forKey: Self.lightColorKey) ?? ""
-        }
-        set {
-            withMutation(keyPath: \.lightColorString) {
-                UserDefaults.standard.setValue(newValue, forKey: Self.lightColorKey)
-            }
-        }
-    }
-    
-    var lightColor: Color {
-        get {
-            access(keyPath: \.lightColor)
-            if let color = Color(hex: lightColorString) {
-                return color
-            }
-            var env = EnvironmentValues()
-            env.colorScheme = .light
-            let resolved = Color.accent.resolve(in: env)
-            return Color(
-                .sRGBLinear,
-                red: Double(resolved.linearRed),
-                green: Double(resolved.linearGreen),
-                blue: Double(resolved.linearBlue),
-                opacity: Double(resolved.opacity)
-            )
-        }
-        set {
-            withMutation(keyPath: \.lightColor) {
-                UserDefaults.standard.setValue(newValue.toHex(alpha: true), forKey: Self.lightColorKey)
-            }
-        }
-    }
-    
-    private static var darkColorKey = "appearance_dark_color"
 
-    private var darkColorString: String {
-        get {
-            access(keyPath: \.darkColorString)
-            return UserDefaults.standard.string(forKey: Self.darkColorKey) ?? ""
-        }
-        set {
-            withMutation(keyPath: \.darkColorString) {
-                UserDefaults.standard.setValue(newValue, forKey: Self.darkColorKey)
-            }
-        }
+    private enum Key {
+        static let appearanceState = "appearance_state"
+        static let lightColor = "appearance_light_color"
+        static let darkColor = "appearance_dark_color"
+        static let enableCustomColor = "appearance_enable_custom_color"
     }
-    
-    var darkColor: Color {
-        get {
-            access(keyPath: \.darkColor)
-            if let color = Color(hex: darkColorString) {
-                return color
-            }
-            var env = EnvironmentValues()
-            env.colorScheme = .dark
-            let resolved = Color.accent.resolve(in: env)
-            return Color(
-                .sRGBLinear,
-                red: Double(resolved.linearRed),
-                green: Double(resolved.linearGreen),
-                blue: Double(resolved.linearBlue),
-                opacity: Double(resolved.opacity)
-            )
-        }
-        set {
-            withMutation(keyPath: \.darkColor) {
-                UserDefaults.standard.setValue(newValue.toHex(alpha: true), forKey: Self.darkColorKey)
-            }
-        }
+
+    @ObservationIgnored
+    private let defaults: UserDefaults
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        appearanceState = AppearanceState(rawValue: defaults.integer(forKey: Key.appearanceState)) ?? .automatic
+        enableCustomColor = defaults.bool(forKey: Key.enableCustomColor)
+        lightColorHex = defaults.string(forKey: Key.lightColor)
+        darkColorHex = defaults.string(forKey: Key.darkColor)
     }
-    
-    private static var enableCustomColorKey = "appearance_enable_custom_color"
-   
+
+    var appearanceState: AppearanceState {
+        didSet { defaults.set(appearanceState.rawValue, forKey: Key.appearanceState) }
+    }
+
     var enableCustomColor: Bool {
-        get {
-            access(keyPath: \.enableCustomColor)
-            return UserDefaults.standard.bool(forKey: Self.enableCustomColorKey)
-        }
-        set {
-            withMutation(keyPath: \.enableCustomColor) {
-                UserDefaults.standard.setValue(newValue, forKey: Self.enableCustomColorKey)
-                if !newValue {
-                    lightColorString = ""
-                    darkColorString = ""
-                }
+        didSet {
+            defaults.set(enableCustomColor, forKey: Key.enableCustomColor)
+            if !enableCustomColor {
+                lightColorHex = nil
+                darkColorHex = nil
             }
         }
     }
-    
+
+    private var lightColorHex: String? {
+        didSet { defaults.set(lightColorHex, forKey: Key.lightColor) }
+    }
+
+    private var darkColorHex: String? {
+        didSet { defaults.set(darkColorHex, forKey: Key.darkColor) }
+    }
+
+    var lightColor: Color {
+        get { lightColorHex.flatMap { Color(hex: $0) } ?? Self.defaultAccentColor(for: .light) }
+        set { lightColorHex = newValue.hexRGBA }
+    }
+
+    var darkColor: Color {
+        get { darkColorHex.flatMap { Color(hex: $0) } ?? Self.defaultAccentColor(for: .dark) }
+        set { darkColorHex = newValue.hexRGBA }
+    }
+
     var colorScheme: ColorScheme? {
-        if automatic {
-            return nil
-        } else if light {
-            return .light
-        } else if dark {
-            return .dark
-        } else {
-            return nil
+        switch appearanceState {
+        case .automatic: nil
+        case .light: .light
+        case .dark: .dark
         }
     }
-    
-    var accentColor: Color? {
-        #if os(macOS)
-        let color = NSColor(name: nil) { [weak self] appearance in
-            guard let self,
-                  let name = appearance.bestMatch(from: [.aqua, .darkAqua])
-            else { return .accent }
-            let color: NSColor
-            if name == .aqua {
-                color = NSColor(hex: lightColorString) ?? .accent
-            } else if name == .darkAqua {
-                color = NSColor(hex: darkColorString) ?? .accent
-            } else {
-                color = .accent
-            }
-            return color
-        }
-        return Color(nsColor: color)
-        #else
-        let color = UIColor { [weak self] trait in
-            guard let self else { return .clear }
-            let color: UIColor
-            if trait.userInterfaceStyle == .light {
-                color = UIColor(hex: lightColorString) ?? .accent
-            } else if trait.userInterfaceStyle == .dark {
-                color = UIColor(hex: darkColorString) ?? .accent
-            } else {
-                color = .accent
-            }
-            return color
-        }
-        return Color(uiColor: color)
-        #endif
+
+    func accentColor(for colorScheme: ColorScheme) -> Color {
+        colorScheme == .dark ? darkColor : lightColor
+    }
+
+    private static func defaultAccentColor(for colorScheme: ColorScheme) -> Color {
+        var environment = EnvironmentValues()
+        environment.colorScheme = colorScheme
+        return Color(Color.accent.resolve(in: environment))
     }
 }
-#endif

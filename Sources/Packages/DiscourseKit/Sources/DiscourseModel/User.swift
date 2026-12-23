@@ -7,7 +7,7 @@
 
 import Foundation
 
-public struct User: Codable, Hashable {
+public struct User: Codable, Hashable, Identifiable {
     public let id: Int
     public let name: String?
     public let username: String
