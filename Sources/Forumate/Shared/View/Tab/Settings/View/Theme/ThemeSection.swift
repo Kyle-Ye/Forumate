@@ -34,8 +34,10 @@ struct ThemeSection: View {
                     Button("Forumate+", systemImage: "lock.fill") {
                         presentSubscription = true
                     }
-                    .onAppear {
-                        themeManager.enableCustomColor = false
+                    .onChange(of: plusManager.isLoadingEntitlements, initial: true) { _, isLoading in
+                        if !isLoading {
+                            themeManager.enableCustomColor = false
+                        }
                     }
                 }
                 Group {
