@@ -1524,7 +1524,7 @@
 				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=appletv*]" = "public.app-category.social-networking";
 				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=iphone*]" = "public.app-category.social-networking";
 				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=macosx*]" = "public.app-category.social-networking";
-				"INFOPLIST_KEY_NSHumanReadableCopyright[sdk=macosx*]" = "Copyright ©️ 2023 YEXULEI. All rights reserved";
+				"INFOPLIST_KEY_NSHumanReadableCopyright[sdk=macosx*]" = "Copyright ©️ 2023-2026 YEXULEI. All rights reserved";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphone*]" = YES;
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=appletv*]" = YES;
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphone*]" = YES;
@@ -1571,7 +1571,7 @@
 				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=appletv*]" = "public.app-category.social-networking";
 				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=iphone*]" = "public.app-category.social-networking";
 				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=macosx*]" = "public.app-category.social-networking";
-				"INFOPLIST_KEY_NSHumanReadableCopyright[sdk=macosx*]" = "Copyright ©️ 2023 YEXULEI. All rights reserved";
+				"INFOPLIST_KEY_NSHumanReadableCopyright[sdk=macosx*]" = "Copyright ©️ 2023-2026 YEXULEI. All rights reserved";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphone*]" = YES;
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=appletv*]" = YES;
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphone*]" = YES;
