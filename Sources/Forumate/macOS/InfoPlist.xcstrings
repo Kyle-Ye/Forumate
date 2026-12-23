@@ -26,13 +26,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Copyright ©️ 2023 YEXULEI. All rights reserved"
+            "value" : "Copyright ©️ 2023-2026 YEXULEI. All rights reserved"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copyright ©️ 2023 叶絮雷 版权所有"
+            "value" : "Copyright ©️ 2023-2026 叶絮雷 版权所有"
           }
         }
       }

@@ -1,0 +1,22 @@
+Forumate Artwork Notice
+
+Copyright 2023-2026 Kyle-Ye and the respective artwork contributors.
+All rights reserved.
+
+The artwork in this repository is not part of the "Software" licensed under
+LICENSE.txt. Neither the Functional Source License nor its future MIT license
+grant applies to it, including after the second anniversary of any version.
+
+"Artwork" means the app icons, logos, illustrations, screenshots and other
+image and design files in this repository, in any format, including those in:
+
+- Resources/
+- every asset catalog (*.xcassets) under Sources/Forumate/
+
+No permission is granted to use, copy, modify or redistribute the artwork
+without prior written permission from its copyright holder. If you distribute
+a version of Forumate or a derivative of it, replace the artwork with your own.
+
+Third-party names and logos, such as those of Discord, Discourse, Git, GitHub,
+Twitter and Buy Me a Coffee, belong to their respective owners and are subject
+to their owners' terms.

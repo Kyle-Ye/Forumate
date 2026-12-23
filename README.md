@@ -81,6 +81,9 @@ So after Fig had not been updated for about 2 years and even been removed from t
 
 ## License
 
-Kyle-Ye Apple Platform Project License
+Forumate is licensed under the [Functional Source License, Version 1.1, MIT Future License](./LICENSE.txt) (FSL-1.1-MIT). Each version becomes available under the MIT license two years after it is made available.
 
-See License.txt for details.
+The following are not covered by that license:
+
+-   App icons, logos, screenshots and other artwork: all rights reserved, see [LICENSE-ASSETS.txt](./LICENSE-ASSETS.txt).
+-   [DiscourseKit](./Sources/Packages/DiscourseKit/LICENSE) and [HtmlText](./Sources/Packages/HtmlText/LICENSE): MIT license.
