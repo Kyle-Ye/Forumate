@@ -20,129 +20,23 @@
 		270CD6802AA22DA7004DBD1D /* Toast.swift in Sources */ = {isa = PBXBuildFile; fileRef = 270CD67E2AA22DA0004DBD1D /* Toast.swift */; };
 		271808C62A32496D008B1970 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 271808C52A32496D008B1970 /* Localizable.xcstrings */; };
 		271808C72A32496D008B1970 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 271808C52A32496D008B1970 /* Localizable.xcstrings */; };
-		271808CA2A324995008B1970 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 271808C92A324995008B1970 /* InfoPlist.xcstrings */; };
+		271808CA2A324995008B1970 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 271808C92A324995008B1970 /* InfoPlist.xcstrings */; platformFilters = (ios, ); };
 		272193A12A19CCFA00C221BC /* JSONRawRepresentable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 272193A02A19CCFA00C221BC /* JSONRawRepresentable.swift */; };
-		2722B92B2B0C7A5E00D24617 /* ForumateApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2722B92A2B0C7A5E00D24617 /* ForumateApp.swift */; };
-		2722B92D2B0C7A5E00D24617 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2722B92C2B0C7A5E00D24617 /* ContentView.swift */; };
-		2722B92F2B0C7A5F00D24617 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2722B92E2B0C7A5F00D24617 /* Assets.xcassets */; };
-		2722B93D2B0C7A8B00D24617 /* ForumateApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2722B93C2B0C7A8B00D24617 /* ForumateApp.swift */; };
-		2722B93F2B0C7A8B00D24617 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2722B93E2B0C7A8B00D24617 /* ContentView.swift */; };
-		2722B9412B0C7A8C00D24617 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2722B9402B0C7A8C00D24617 /* Assets.xcassets */; };
+		2722B92B2B0C7A5E00D24617 /* ForumateApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2722B92A2B0C7A5E00D24617 /* ForumateApp.swift */; platformFilters = (tvos, ); };
+		2722B92D2B0C7A5E00D24617 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2722B92C2B0C7A5E00D24617 /* ContentView.swift */; platformFilters = (tvos, ); };
+		2722B92F2B0C7A5F00D24617 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2722B92E2B0C7A5F00D24617 /* Assets.xcassets */; platformFilters = (tvos, ); };
+		2722B93D2B0C7A8B00D24617 /* ForumateApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2722B93C2B0C7A8B00D24617 /* ForumateApp.swift */; platformFilters = (macos, ); };
+		2722B93F2B0C7A8B00D24617 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2722B93E2B0C7A8B00D24617 /* ContentView.swift */; platformFilters = (macos, ); };
+		2722B9412B0C7A8C00D24617 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2722B9402B0C7A8C00D24617 /* Assets.xcassets */; platformFilters = (macos, ); };
 		2722B94B2B0C7BB800D24617 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 278E53E82A18E83000DCD159 /* Preview Assets.xcassets */; };
-		2722B94C2B0C7BB800D24617 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 278E53E82A18E83000DCD159 /* Preview Assets.xcassets */; };
-		2722B94D2B0C7BB900D24617 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 278E53E82A18E83000DCD159 /* Preview Assets.xcassets */; };
 		2722B9502B0C7C1700D24617 /* ForumateApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2722B94E2B0C7C1300D24617 /* ForumateApp.swift */; };
-		2722B9512B0C7CC000D24617 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275482A22AAD918D0050E65D /* AppDelegate.swift */; };
-		2722B9522B0C7CC100D24617 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275482A22AAD918D0050E65D /* AppDelegate.swift */; };
-		2722B9532B0C7CCF00D24617 /* AppViewModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27F4340E2AAC1A940042F681 /* AppViewModifier.swift */; };
-		2722B9542B0C7CD000D24617 /* AppViewModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27F4340E2AAC1A940042F681 /* AppViewModifier.swift */; };
-		2722B9552B0C7CD500D24617 /* AppInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 277546D72A19DE3F000FDAA0 /* AppInfo.swift */; };
-		2722B9562B0C7CD500D24617 /* AppInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 277546D72A19DE3F000FDAA0 /* AppInfo.swift */; };
-		2722B9572B0C7CE700D24617 /* PlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53EA2A18E83000DCD159 /* PlaceholderView.swift */; };
-		2722B9582B0C7CE800D24617 /* PlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53EA2A18E83000DCD159 /* PlaceholderView.swift */; };
-		2722B9592B0C7CEB00D24617 /* StarterIntroCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2733B4CF2A2F918A00BCF528 /* StarterIntroCardView.swift */; };
-		2722B95A2B0C7CEB00D24617 /* StarterIntroCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2733B4D32A2F929300BCF528 /* StarterIntroCard.swift */; };
-		2722B95B2B0C7CEB00D24617 /* StarterIntro.swift in Sources */ = {isa = PBXBuildFile; fileRef = 270097D02A19D7E300CA01B5 /* StarterIntro.swift */; };
-		2722B95C2B0C7CEB00D24617 /* StarterIntroCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2733B4CF2A2F918A00BCF528 /* StarterIntroCardView.swift */; };
-		2722B95D2B0C7CEB00D24617 /* StarterIntroCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2733B4D32A2F929300BCF528 /* StarterIntroCard.swift */; };
-		2722B95E2B0C7CEB00D24617 /* StarterIntro.swift in Sources */ = {isa = PBXBuildFile; fileRef = 270097D02A19D7E300CA01B5 /* StarterIntro.swift */; };
-		2722B9602B0C7CED00D24617 /* TopicsTabRoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53F92A18E83000DCD159 /* TopicsTabRoot.swift */; };
-		2722B9612B0C7CEE00D24617 /* TopicsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53FE2A18E83000DCD159 /* TopicsTab.swift */; };
-		2722B9622B0C7CEE00D24617 /* TopicsTabRoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53F92A18E83000DCD159 /* TopicsTabRoot.swift */; };
-		2722B9632B0C7CF900D24617 /* CommunityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2779C05F2A3464F200CE4DF1 /* CommunityManager.swift */; };
-		2722B9642B0C7CF900D24617 /* Community.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53FC2A18E83000DCD159 /* Community.swift */; };
-		2722B9652B0C7CF900D24617 /* CommunityLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53FA2A18E83000DCD159 /* CommunityLabel.swift */; };
-		2722B9662B0C7CF900D24617 /* CommunityList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53F42A18E83000DCD159 /* CommunityList.swift */; };
-		2722B9672B0C7CF900D24617 /* RecommendCommunityLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2779C0742A3484DC00CE4DF1 /* RecommendCommunityLabel.swift */; };
-		2722B9682B0C7CF900D24617 /* RecommendCommunity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275482982AAD77FB0050E65D /* RecommendCommunity.swift */; };
-		2722B9692B0C7CF900D24617 /* NewCommunity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53FD2A18E83000DCD159 /* NewCommunity.swift */; };
-		2722B96A2B0C7CFA00D24617 /* CommunityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2779C05F2A3464F200CE4DF1 /* CommunityManager.swift */; };
-		2722B96B2B0C7CFA00D24617 /* Community.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53FC2A18E83000DCD159 /* Community.swift */; };
-		2722B96C2B0C7CFA00D24617 /* CommunityLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53FA2A18E83000DCD159 /* CommunityLabel.swift */; };
-		2722B96D2B0C7CFA00D24617 /* CommunityList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53F42A18E83000DCD159 /* CommunityList.swift */; };
-		2722B96E2B0C7CFA00D24617 /* RecommendCommunityLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2779C0742A3484DC00CE4DF1 /* RecommendCommunityLabel.swift */; };
-		2722B96F2B0C7CFA00D24617 /* RecommendCommunity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275482982AAD77FB0050E65D /* RecommendCommunity.swift */; };
-		2722B9702B0C7CFA00D24617 /* NewCommunity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53FD2A18E83000DCD159 /* NewCommunity.swift */; };
-		2722B9712B0C7CFC00D24617 /* CommunityDetailState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53F72A18E83000DCD159 /* CommunityDetailState.swift */; };
-		2722B9722B0C7CFD00D24617 /* CommunityDetailState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53F72A18E83000DCD159 /* CommunityDetailState.swift */; };
-		2722B9742B0C7D0000D24617 /* ViewByMenuButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBCE2A1A73F600DD08F5 /* ViewByMenuButton.swift */; };
-		2722B9752B0C7D0000D24617 /* AccountMenuButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27403B4C2AB6A11900EF2008 /* AccountMenuButton.swift */; };
-		2722B9762B0C7D0000D24617 /* ViewByMenuButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBCE2A1A73F600DD08F5 /* ViewByMenuButton.swift */; };
-		2722B9772B0C7D0300D24617 /* CommunitySectionHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBD02A1A750A00DD08F5 /* CommunitySectionHeader.swift */; };
-		2722B9782B0C7D0300D24617 /* CommunityDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53F82A18E83000DCD159 /* CommunityDetail.swift */; };
-		2722B9792B0C7D0300D24617 /* CategoryListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBCA2A1A642900DD08F5 /* CategoryListView.swift */; };
-		2722B97A2B0C7D0300D24617 /* LatestTopicsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBCC2A1A643700DD08F5 /* LatestTopicsView.swift */; };
-		2722B97B2B0C7D0400D24617 /* CommunitySectionHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBD02A1A750A00DD08F5 /* CommunitySectionHeader.swift */; };
-		2722B97C2B0C7D0400D24617 /* CommunityDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53F82A18E83000DCD159 /* CommunityDetail.swift */; };
-		2722B97D2B0C7D0400D24617 /* CategoryListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBCA2A1A642900DD08F5 /* CategoryListView.swift */; };
-		2722B97E2B0C7D0400D24617 /* LatestTopicsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBCC2A1A643700DD08F5 /* LatestTopicsView.swift */; };
-		2722B97F2B0C7D0800D24617 /* CategoryText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 277C15C62A18F52A007940C7 /* CategoryText.swift */; };
-		2722B9802B0C7D0800D24617 /* CategoryLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 277C15BD2A18EF00007940C7 /* CategoryLabel.swift */; };
-		2722B9812B0C7D0800D24617 /* CategoryDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 277C15C02A18EF6B007940C7 /* CategoryDetail.swift */; };
-		2722B9822B0C7D0900D24617 /* CategoryText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 277C15C62A18F52A007940C7 /* CategoryText.swift */; };
-		2722B9832B0C7D0900D24617 /* CategoryLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 277C15BD2A18EF00007940C7 /* CategoryLabel.swift */; };
-		2722B9842B0C7D0900D24617 /* CategoryDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 277C15C02A18EF6B007940C7 /* CategoryDetail.swift */; };
-		2722B9852B0C7D0C00D24617 /* TagView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27CDD3C32A1BCC01003E3D00 /* TagView.swift */; };
-		2722B9862B0C7D0C00D24617 /* TopicDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBE12A1A928C00DD08F5 /* TopicDetail.swift */; };
-		2722B9872B0C7D0C00D24617 /* TopicLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBD82A1A86A000DD08F5 /* TopicLabel.swift */; };
-		2722B9882B0C7D0D00D24617 /* TagView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27CDD3C32A1BCC01003E3D00 /* TagView.swift */; };
-		2722B9892B0C7D0D00D24617 /* TopicDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBE12A1A928C00DD08F5 /* TopicDetail.swift */; };
-		2722B98A2B0C7D0D00D24617 /* TopicLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBD82A1A86A000DD08F5 /* TopicLabel.swift */; };
-		2722B98B2B0C7D1000D24617 /* PostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 276F9F462A2A606600020B1B /* PostView.swift */; };
-		2722B98C2B0C7D1000D24617 /* PostActionCodeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27FDBEAF2AAE382D00A3448C /* PostActionCodeView.swift */; };
-		2722B98D2B0C7D1100D24617 /* PostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 276F9F462A2A606600020B1B /* PostView.swift */; };
-		2722B98E2B0C7D1100D24617 /* PostActionCodeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27FDBEAF2AAE382D00A3448C /* PostActionCodeView.swift */; };
-		2722B98F2B0C7D1400D24617 /* TopicsTabState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53F22A18E83000DCD159 /* TopicsTabState.swift */; };
-		2722B9902B0C7D1400D24617 /* TopicsTabState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53F22A18E83000DCD159 /* TopicsTabState.swift */; };
 		2722B9932B0C7DEF00D24617 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2722B9912B0C7D4200D24617 /* ContentView.swift */; };
-		2722B9942B0C7E4A00D24617 /* TopicDetailWindowModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27DFFCEF2A2B2FD3005661BD /* TopicDetailWindowModel.swift */; };
-		2722B9952B0C7E4B00D24617 /* TopicDetailWindowModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27DFFCEF2A2B2FD3005661BD /* TopicDetailWindowModel.swift */; };
-		2722B9962B0C7E5A00D24617 /* PlusManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27F4340B2AAC15840042F681 /* PlusManager.swift */; };
-		2722B9972B0C7E5A00D24617 /* ThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2724077D2AA63340003BF1DD /* ThemeManager.swift */; };
-		2722B9982B0C7E5A00D24617 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53E42A18E83000DCD159 /* AppState.swift */; };
-		2722B9992B0C7E5B00D24617 /* PlusManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27F4340B2AAC15840042F681 /* PlusManager.swift */; };
-		2722B99A2B0C7E5B00D24617 /* ThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2724077D2AA63340003BF1DD /* ThemeManager.swift */; };
-		2722B99B2B0C7E5B00D24617 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53E42A18E83000DCD159 /* AppState.swift */; };
 		2722B99C2B0C7E6600D24617 /* ThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2724077D2AA63340003BF1DD /* ThemeManager.swift */; };
-		2722B99D2B0C7E6E00D24617 /* ColorToImageText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27DFFCDE2A2AF64A005661BD /* ColorToImageText.swift */; };
-		2722B99E2B0C7E6E00D24617 /* Image+Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 274189392AA1172900B5EC61 /* Image+Platform.swift */; };
-		2722B99F2B0C7E6E00D24617 /* Text+Date.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27FDBEB22AAE3B2100A3448C /* Text+Date.swift */; };
-		2722B9A02B0C7E6E00D24617 /* View+Size.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27DFFCE22A2B0509005661BD /* View+Size.swift */; };
-		2722B9A12B0C7E6E00D24617 /* PreviewChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 276F9F412A2A348100020B1B /* PreviewChecker.swift */; };
-		2722B9A22B0C7E6E00D24617 /* JSONRawRepresentable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 272193A02A19CCFA00C221BC /* JSONRawRepresentable.swift */; };
-		2722B9A32B0C7E6E00D24617 /* Toast.swift in Sources */ = {isa = PBXBuildFile; fileRef = 270CD67E2AA22DA0004DBD1D /* Toast.swift */; };
-		2722B9A42B0C7E6E00D24617 /* Logger+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27D219032A756E7900501849 /* Logger+Extension.swift */; };
-		2722B9A52B0C7E6E00D24617 /* HexToColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 277C15C32A18F033007940C7 /* HexToColor.swift */; };
-		2722B9A62B0C7E6E00D24617 /* EqualHeightHStackLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27C8789A2A3F497000AECD06 /* EqualHeightHStackLayout.swift */; };
-		2722B9A72B0C7E6F00D24617 /* ColorToImageText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27DFFCDE2A2AF64A005661BD /* ColorToImageText.swift */; };
-		2722B9A82B0C7E6F00D24617 /* Image+Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 274189392AA1172900B5EC61 /* Image+Platform.swift */; };
-		2722B9A92B0C7E6F00D24617 /* Text+Date.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27FDBEB22AAE3B2100A3448C /* Text+Date.swift */; };
-		2722B9AA2B0C7E6F00D24617 /* View+Size.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27DFFCE22A2B0509005661BD /* View+Size.swift */; };
-		2722B9AB2B0C7E6F00D24617 /* PreviewChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 276F9F412A2A348100020B1B /* PreviewChecker.swift */; };
-		2722B9AC2B0C7E6F00D24617 /* JSONRawRepresentable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 272193A02A19CCFA00C221BC /* JSONRawRepresentable.swift */; };
-		2722B9AD2B0C7E6F00D24617 /* Toast.swift in Sources */ = {isa = PBXBuildFile; fileRef = 270CD67E2AA22DA0004DBD1D /* Toast.swift */; };
-		2722B9AE2B0C7E6F00D24617 /* Logger+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27D219032A756E7900501849 /* Logger+Extension.swift */; };
-		2722B9AF2B0C7E6F00D24617 /* HexToColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 277C15C32A18F033007940C7 /* HexToColor.swift */; };
-		2722B9B02B0C7E6F00D24617 /* EqualHeightHStackLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27C8789A2A3F497000AECD06 /* EqualHeightHStackLayout.swift */; };
-		2722B9B12B0C7E7500D24617 /* styleSheet.css in Resources */ = {isa = PBXBuildFile; fileRef = 27FDBE9D2AADDC3500A3448C /* styleSheet.css */; };
-		2722B9B22B0C7E7600D24617 /* styleSheet.css in Resources */ = {isa = PBXBuildFile; fileRef = 27FDBE9D2AADDC3500A3448C /* styleSheet.css */; };
-		2722B9B32B0C7E7C00D24617 /* Community+Preview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2779C0632A3468DC00CE4DF1 /* Community+Preview.swift */; };
-		2722B9B42B0C7E7C00D24617 /* PreviewContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2779C0792A34977B00CE4DF1 /* PreviewContainer.swift */; };
-		2722B9B52B0C7E7C00D24617 /* Category+Preview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2726057F2A1A12450018B908 /* Category+Preview.swift */; };
-		2722B9B62B0C7E7C00D24617 /* Topic+Preview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBDA2A1A870F00DD08F5 /* Topic+Preview.swift */; };
-		2722B9B72B0C7E7C00D24617 /* Community+Preview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2779C0632A3468DC00CE4DF1 /* Community+Preview.swift */; };
-		2722B9B82B0C7E7C00D24617 /* PreviewContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2779C0792A34977B00CE4DF1 /* PreviewContainer.swift */; };
-		2722B9B92B0C7E7C00D24617 /* Category+Preview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2726057F2A1A12450018B908 /* Category+Preview.swift */; };
-		2722B9BA2B0C7E7C00D24617 /* Topic+Preview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBDA2A1A870F00DD08F5 /* Topic+Preview.swift */; };
-		2722B9BB2B0C7E9200D24617 /* Shared.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 278E53E62A18E83000DCD159 /* Shared.xcassets */; };
-		2722B9BC2B0C7E9200D24617 /* Shared.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 278E53E62A18E83000DCD159 /* Shared.xcassets */; };
-		2722B9BD2B0C7E9F00D24617 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 271808C52A32496D008B1970 /* Localizable.xcstrings */; };
-		2722B9BF2B0C7EA000D24617 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 271808C52A32496D008B1970 /* Localizable.xcstrings */; };
 		2724077E2AA63340003BF1DD /* ThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2724077D2AA63340003BF1DD /* ThemeManager.swift */; };
 		2726053F2A1A005C0018B908 /* ForumateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2726053E2A1A005C0018B908 /* ForumateTests.swift */; };
 		272605802A1A12450018B908 /* Category+Preview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2726057F2A1A12450018B908 /* Category+Preview.swift */; };
-		2728E02E2B0D395B0074CDAC /* SettingsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2728E02D2B0D395B0074CDAC /* SettingsTab.swift */; };
-		2728E0332B0D3A5B0074CDAC /* TopicsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2728E0322B0D3A5B0074CDAC /* TopicsTab.swift */; };
+		2728E02E2B0D395B0074CDAC /* SettingsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2728E02D2B0D395B0074CDAC /* SettingsTab.swift */; platformFilters = (tvos, ); };
+		2728E0332B0D3A5B0074CDAC /* TopicsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2728E0322B0D3A5B0074CDAC /* TopicsTab.swift */; platformFilters = (tvos, ); };
 		2733B4D02A2F918A00BCF528 /* StarterIntroCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2733B4CF2A2F918A00BCF528 /* StarterIntroCardView.swift */; };
 		2733B4D12A2F918A00BCF528 /* StarterIntroCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2733B4CF2A2F918A00BCF528 /* StarterIntroCardView.swift */; };
 		2733B4D42A2F929300BCF528 /* StarterIntroCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2733B4D32A2F929300BCF528 /* StarterIntroCard.swift */; };
@@ -196,7 +90,7 @@
 		273AFC222A1A968100DD08F5 /* TopicsTabRoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53F92A18E83000DCD159 /* TopicsTabRoot.swift */; };
 		273AFC232A1A968100DD08F5 /* TopicsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53FE2A18E83000DCD159 /* TopicsTab.swift */; };
 		273AFC242A1A97CC00DD08F5 /* InboxTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53EF2A18E83000DCD159 /* InboxTab.swift */; };
-		27403B4D2AB6A11900EF2008 /* AccountMenuButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27403B4C2AB6A11900EF2008 /* AccountMenuButton.swift */; };
+		27403B4D2AB6A11900EF2008 /* AccountMenuButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27403B4C2AB6A11900EF2008 /* AccountMenuButton.swift */; platformFilters = (ios, tvos, xros, ); };
 		27403B4E2AB6A11D00EF2008 /* AccountMenuButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27403B4C2AB6A11900EF2008 /* AccountMenuButton.swift */; };
 		2741893A2AA1172900B5EC61 /* Image+Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 274189392AA1172900B5EC61 /* Image+Platform.swift */; };
 		2741893B2AA1196400B5EC61 /* Image+Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 274189392AA1172900B5EC61 /* Image+Platform.swift */; };
@@ -232,11 +126,11 @@
 		277C15C42A18F033007940C7 /* HexToColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 277C15C32A18F033007940C7 /* HexToColor.swift */; };
 		277C15C72A18F52A007940C7 /* CategoryText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 277C15C62A18F52A007940C7 /* CategoryText.swift */; };
 		278E54022A18E83000DCD159 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53E42A18E83000DCD159 /* AppState.swift */; };
-		278E54032A18E83000DCD159 /* ForumateApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53E52A18E83000DCD159 /* ForumateApp.swift */; };
+		278E54032A18E83000DCD159 /* ForumateApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53E52A18E83000DCD159 /* ForumateApp.swift */; platformFilters = (ios, ); };
 		278E54042A18E83000DCD159 /* Shared.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 278E53E62A18E83000DCD159 /* Shared.xcassets */; };
-		278E54052A18E83000DCD159 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 278E53E82A18E83000DCD159 /* Preview Assets.xcassets */; };
+		278E54052A18E83000DCD159 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 278E53E82A18E83000DCD159 /* Preview Assets.xcassets */; platformFilters = (ios, macos, tvos, ); };
 		278E54062A18E83000DCD159 /* PlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53EA2A18E83000DCD159 /* PlaceholderView.swift */; };
-		278E54072A18E83000DCD159 /* SettingsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53ED2A18E83000DCD159 /* SettingsTab.swift */; };
+		278E54072A18E83000DCD159 /* SettingsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53ED2A18E83000DCD159 /* SettingsTab.swift */; platformFilters = (ios, xros, ); };
 		278E54082A18E83000DCD159 /* InboxTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53EF2A18E83000DCD159 /* InboxTab.swift */; };
 		278E54092A18E83000DCD159 /* TopicsTabState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53F22A18E83000DCD159 /* TopicsTabState.swift */; };
 		278E540A2A18E83000DCD159 /* CommunityList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53F42A18E83000DCD159 /* CommunityList.swift */; };
@@ -246,182 +140,34 @@
 		278E540E2A18E83000DCD159 /* CommunityLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53FA2A18E83000DCD159 /* CommunityLabel.swift */; };
 		278E540F2A18E83000DCD159 /* Community.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53FC2A18E83000DCD159 /* Community.swift */; };
 		278E54102A18E83000DCD159 /* NewCommunity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53FD2A18E83000DCD159 /* NewCommunity.swift */; };
-		278E54112A18E83000DCD159 /* TopicsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53FE2A18E83000DCD159 /* TopicsTab.swift */; };
-		278E54122A18E83000DCD159 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53FF2A18E83000DCD159 /* ContentView.swift */; };
+		278E54112A18E83000DCD159 /* TopicsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53FE2A18E83000DCD159 /* TopicsTab.swift */; platformFilters = (ios, macos, xros, ); };
+		278E54122A18E83000DCD159 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53FF2A18E83000DCD159 /* ContentView.swift */; platformFilters = (ios, ); };
 		278F75882AAD715B003D61ED /* ShowRecommendCommunity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278F75872AAD715B003D61ED /* ShowRecommendCommunity.swift */; };
 		278F75892AAD715B003D61ED /* ShowRecommendCommunity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278F75872AAD715B003D61ED /* ShowRecommendCommunity.swift */; };
 		278F758B2AAD7207003D61ED /* BoolSetting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278F758A2AAD7207003D61ED /* BoolSetting.swift */; };
 		278F758C2AAD7207003D61ED /* BoolSetting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278F758A2AAD7207003D61ED /* BoolSetting.swift */; };
-		279283BC2B0D285A00094683 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 279283BB2B0D285A00094683 /* Assets.xcassets */; };
+		279283BC2B0D285A00094683 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 279283BB2B0D285A00094683 /* Assets.xcassets */; platformFilters = (ios, ); };
 		279283BE2B0D287800094683 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 279283BD2B0D287800094683 /* Assets.xcassets */; };
-		279283C92B0D29C900094683 /* ForumateApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 279283C82B0D29C900094683 /* ForumateApp.swift */; };
-		279283CB2B0D29C900094683 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 279283CA2B0D29C900094683 /* ContentView.swift */; };
-		279283CD2B0D29CA00094683 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 279283CC2B0D29CA00094683 /* Assets.xcassets */; };
-		279283D52B0D2A6300094683 /* AppViewModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27F4340E2AAC1A940042F681 /* AppViewModifier.swift */; };
-		279283D62B0D2A6300094683 /* AppInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 277546D72A19DE3F000FDAA0 /* AppInfo.swift */; };
-		279283D72B0D2A6300094683 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275482A22AAD918D0050E65D /* AppDelegate.swift */; };
-		279283D82B0D2A6C00094683 /* StarterIntroCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2733B4D32A2F929300BCF528 /* StarterIntroCard.swift */; };
-		279283D92B0D2A6C00094683 /* StarterIntro.swift in Sources */ = {isa = PBXBuildFile; fileRef = 270097D02A19D7E300CA01B5 /* StarterIntro.swift */; };
-		279283DA2B0D2A6C00094683 /* PlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53EA2A18E83000DCD159 /* PlaceholderView.swift */; };
-		279283DB2B0D2A6C00094683 /* StarterIntroCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2733B4CF2A2F918A00BCF528 /* StarterIntroCardView.swift */; };
-		279283DC2B0D2A7600094683 /* TopicsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53FE2A18E83000DCD159 /* TopicsTab.swift */; };
-		279283DD2B0D2A7600094683 /* CommunityList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53F42A18E83000DCD159 /* CommunityList.swift */; };
-		279283DE2B0D2A7600094683 /* TopicsTabRoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53F92A18E83000DCD159 /* TopicsTabRoot.swift */; };
-		279283DF2B0D2A7E00094683 /* CommunityLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53FA2A18E83000DCD159 /* CommunityLabel.swift */; };
-		279283E02B0D2A7E00094683 /* RecommendCommunityLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2779C0742A3484DC00CE4DF1 /* RecommendCommunityLabel.swift */; };
-		279283E12B0D2A7E00094683 /* Community.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53FC2A18E83000DCD159 /* Community.swift */; };
-		279283E22B0D2A7E00094683 /* CommunityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2779C05F2A3464F200CE4DF1 /* CommunityManager.swift */; };
-		279283E32B0D2A7E00094683 /* NewCommunity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53FD2A18E83000DCD159 /* NewCommunity.swift */; };
-		279283E42B0D2A7E00094683 /* RecommendCommunity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275482982AAD77FB0050E65D /* RecommendCommunity.swift */; };
-		279283E52B0D2A8B00094683 /* PostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 276F9F462A2A606600020B1B /* PostView.swift */; };
-		279283E62B0D2A8B00094683 /* CategoryText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 277C15C62A18F52A007940C7 /* CategoryText.swift */; };
-		279283E72B0D2A8B00094683 /* TopicDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBE12A1A928C00DD08F5 /* TopicDetail.swift */; };
-		279283E82B0D2A8B00094683 /* CommunityDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53F82A18E83000DCD159 /* CommunityDetail.swift */; };
-		279283E92B0D2A8B00094683 /* TopicLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBD82A1A86A000DD08F5 /* TopicLabel.swift */; };
-		279283EA2B0D2A8B00094683 /* CategoryDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 277C15C02A18EF6B007940C7 /* CategoryDetail.swift */; };
-		279283EB2B0D2A8B00094683 /* PostActionCodeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27FDBEAF2AAE382D00A3448C /* PostActionCodeView.swift */; };
-		279283EC2B0D2A8B00094683 /* CommunityDetailState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53F72A18E83000DCD159 /* CommunityDetailState.swift */; };
-		279283ED2B0D2A8B00094683 /* TagView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27CDD3C32A1BCC01003E3D00 /* TagView.swift */; };
-		279283EE2B0D2A8B00094683 /* CategoryListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBCA2A1A642900DD08F5 /* CategoryListView.swift */; };
-		279283EF2B0D2A8B00094683 /* LatestTopicsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBCC2A1A643700DD08F5 /* LatestTopicsView.swift */; };
-		279283F02B0D2A8B00094683 /* CategoryLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 277C15BD2A18EF00007940C7 /* CategoryLabel.swift */; };
-		279283F12B0D2A8B00094683 /* CommunitySectionHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBD02A1A750A00DD08F5 /* CommunitySectionHeader.swift */; };
-		279283F22B0D2A8B00094683 /* ViewByMenuButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBCE2A1A73F600DD08F5 /* ViewByMenuButton.swift */; };
-		279283F32B0D2A8B00094683 /* AccountMenuButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27403B4C2AB6A11900EF2008 /* AccountMenuButton.swift */; };
-		279283F42B0D2A9000094683 /* TopicsTabState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53F22A18E83000DCD159 /* TopicsTabState.swift */; };
-		279283F52B0D2A9300094683 /* Account.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27D2190D2A75759C00501849 /* Account.swift */; };
-		279283F62B0D2A9300094683 /* Account.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27D2190D2A75759C00501849 /* Account.swift */; };
-		279283F72B0D2A9400094683 /* Account.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27D2190D2A75759C00501849 /* Account.swift */; };
-		279283F82B0D2A9800094683 /* InboxTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53EF2A18E83000DCD159 /* InboxTab.swift */; };
-		279283F92B0D2A9800094683 /* InboxTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53EF2A18E83000DCD159 /* InboxTab.swift */; };
-		279283FA2B0D2A9900094683 /* InboxTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53EF2A18E83000DCD159 /* InboxTab.swift */; };
-		279283FD2B0D2A9C00094683 /* SettingsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53ED2A18E83000DCD159 /* SettingsTab.swift */; };
-		279283FE2B0D2A9F00094683 /* SettingsTabRoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 270097CB2A19D66E00CA01B5 /* SettingsTabRoot.swift */; };
-		279283FF2B0D2A9F00094683 /* SettingsTabRoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 270097CB2A19D66E00CA01B5 /* SettingsTabRoot.swift */; };
-		279284002B0D2AA000094683 /* SettingsTabRoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 270097CB2A19D66E00CA01B5 /* SettingsTabRoot.swift */; };
-		279284012B0D2AA600094683 /* SettingsTabDestination.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2779C07E2A34AA6A00CE4DF1 /* SettingsTabDestination.swift */; };
-		279284022B0D2AA600094683 /* SettingsTabState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 270097CE2A19D68700CA01B5 /* SettingsTabState.swift */; };
-		279284032B0D2AA700094683 /* SettingsTabDestination.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2779C07E2A34AA6A00CE4DF1 /* SettingsTabDestination.swift */; };
-		279284042B0D2AA700094683 /* SettingsTabState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 270097CE2A19D68700CA01B5 /* SettingsTabState.swift */; };
-		279284052B0D2AA800094683 /* SettingsTabDestination.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2779C07E2A34AA6A00CE4DF1 /* SettingsTabDestination.swift */; };
-		279284062B0D2AA800094683 /* SettingsTabState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 270097CE2A19D68700CA01B5 /* SettingsTabState.swift */; };
-		279284072B0D2AC000094683 /* ThemeSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27024A9A2AA45EE9005650B4 /* ThemeSection.swift */; };
-		279284082B0D2AC000094683 /* ContributorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27F434092AAC131E0042F681 /* ContributorView.swift */; };
-		279284092B0D2AC000094683 /* Setting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27DFFCE72A2B13EB005661BD /* Setting.swift */; };
-		2792840A2B0D2AC000094683 /* OpenLinkType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27C00A312A2CC4F400CA9ACD /* OpenLinkType.swift */; };
-		2792840B2B0D2AC000094683 /* ForumateSubscriptionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 277AE5F02AA8E05F000017B8 /* ForumateSubscriptionView.swift */; };
-		2792840C2B0D2AC000094683 /* GeneralSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBD52A1A801500DD08F5 /* GeneralSection.swift */; };
-		2792840D2B0D2AC000094683 /* IconSelectorSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27D219112A75954900501849 /* IconSelectorSection.swift */; };
-		2792840E2B0D2AC000094683 /* SupportSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2735D6052A2F850B000D5966 /* SupportSection.swift */; };
-		2792840F2B0D2AC000094683 /* PrivacyPolicySection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2735D6072A2F852D000D5966 /* PrivacyPolicySection.swift */; };
-		279284102B0D2AC000094683 /* SettingIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBD22A1A7AE400DD08F5 /* SettingIcon.swift */; };
-		279284112B0D2AC000094683 /* PickerStyleType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27C00A392A2CC6BF00CA9ACD /* PickerStyleType.swift */; };
-		279284122B0D2AC000094683 /* ShowMenuBarExtra.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27FDBEAB2AAE247E00A3448C /* ShowMenuBarExtra.swift */; };
-		279284132B0D2AC000094683 /* BoolSetting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278F758A2AAD7207003D61ED /* BoolSetting.swift */; };
-		279284142B0D2AC000094683 /* AcknowSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBDF2A1A8D1800DD08F5 /* AcknowSection.swift */; };
-		279284152B0D2AC000094683 /* ShowRecommendCommunity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278F75872AAD715B003D61ED /* ShowRecommendCommunity.swift */; };
-		279284162B0D2AC000094683 /* SplitViewStyleType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27C00A352A2CC51B00CA9ACD /* SplitViewStyleType.swift */; };
-		279284172B0D2AC000094683 /* ForumatePlusSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 274C4C9D2A3F81D10018BFA4 /* ForumatePlusSection.swift */; };
-		279284182B0D2AC200094683 /* ThemeSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27024A9A2AA45EE9005650B4 /* ThemeSection.swift */; };
-		279284192B0D2AC200094683 /* ContributorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27F434092AAC131E0042F681 /* ContributorView.swift */; };
-		2792841A2B0D2AC200094683 /* Setting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27DFFCE72A2B13EB005661BD /* Setting.swift */; };
-		2792841B2B0D2AC200094683 /* OpenLinkType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27C00A312A2CC4F400CA9ACD /* OpenLinkType.swift */; };
-		2792841C2B0D2AC200094683 /* ForumateSubscriptionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 277AE5F02AA8E05F000017B8 /* ForumateSubscriptionView.swift */; };
-		2792841E2B0D2AC200094683 /* IconSelectorSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27D219112A75954900501849 /* IconSelectorSection.swift */; };
-		2792841F2B0D2AC200094683 /* SupportSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2735D6052A2F850B000D5966 /* SupportSection.swift */; };
-		279284202B0D2AC200094683 /* PrivacyPolicySection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2735D6072A2F852D000D5966 /* PrivacyPolicySection.swift */; };
-		279284212B0D2AC200094683 /* SettingIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBD22A1A7AE400DD08F5 /* SettingIcon.swift */; };
-		279284222B0D2AC200094683 /* PickerStyleType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27C00A392A2CC6BF00CA9ACD /* PickerStyleType.swift */; };
-		279284232B0D2AC200094683 /* ShowMenuBarExtra.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27FDBEAB2AAE247E00A3448C /* ShowMenuBarExtra.swift */; };
-		279284242B0D2AC200094683 /* BoolSetting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278F758A2AAD7207003D61ED /* BoolSetting.swift */; };
-		279284252B0D2AC200094683 /* AcknowSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBDF2A1A8D1800DD08F5 /* AcknowSection.swift */; };
-		279284262B0D2AC200094683 /* ShowRecommendCommunity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278F75872AAD715B003D61ED /* ShowRecommendCommunity.swift */; };
-		279284272B0D2AC200094683 /* SplitViewStyleType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27C00A352A2CC51B00CA9ACD /* SplitViewStyleType.swift */; };
-		279284282B0D2AC200094683 /* ForumatePlusSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 274C4C9D2A3F81D10018BFA4 /* ForumatePlusSection.swift */; };
-		279284292B0D2AC300094683 /* ThemeSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27024A9A2AA45EE9005650B4 /* ThemeSection.swift */; };
-		2792842A2B0D2AC300094683 /* ContributorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27F434092AAC131E0042F681 /* ContributorView.swift */; };
-		2792842B2B0D2AC300094683 /* Setting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27DFFCE72A2B13EB005661BD /* Setting.swift */; };
-		2792842C2B0D2AC300094683 /* OpenLinkType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27C00A312A2CC4F400CA9ACD /* OpenLinkType.swift */; };
-		2792842D2B0D2AC300094683 /* ForumateSubscriptionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 277AE5F02AA8E05F000017B8 /* ForumateSubscriptionView.swift */; };
-		2792842E2B0D2AC300094683 /* GeneralSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBD52A1A801500DD08F5 /* GeneralSection.swift */; };
-		2792842F2B0D2AC300094683 /* IconSelectorSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27D219112A75954900501849 /* IconSelectorSection.swift */; };
-		279284302B0D2AC300094683 /* SupportSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2735D6052A2F850B000D5966 /* SupportSection.swift */; };
-		279284312B0D2AC300094683 /* PrivacyPolicySection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2735D6072A2F852D000D5966 /* PrivacyPolicySection.swift */; };
-		279284322B0D2AC300094683 /* SettingIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBD22A1A7AE400DD08F5 /* SettingIcon.swift */; };
-		279284332B0D2AC300094683 /* PickerStyleType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27C00A392A2CC6BF00CA9ACD /* PickerStyleType.swift */; };
-		279284342B0D2AC300094683 /* ShowMenuBarExtra.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27FDBEAB2AAE247E00A3448C /* ShowMenuBarExtra.swift */; };
-		279284352B0D2AC300094683 /* BoolSetting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278F758A2AAD7207003D61ED /* BoolSetting.swift */; };
-		279284362B0D2AC300094683 /* AcknowSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBDF2A1A8D1800DD08F5 /* AcknowSection.swift */; };
-		279284372B0D2AC300094683 /* ShowRecommendCommunity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278F75872AAD715B003D61ED /* ShowRecommendCommunity.swift */; };
-		279284392B0D2AC300094683 /* ForumatePlusSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 274C4C9D2A3F81D10018BFA4 /* ForumatePlusSection.swift */; };
+		279283C92B0D29C900094683 /* ForumateApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 279283C82B0D29C900094683 /* ForumateApp.swift */; platformFilters = (xros, ); };
+		279283CB2B0D29C900094683 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 279283CA2B0D29C900094683 /* ContentView.swift */; platformFilters = (xros, ); };
+		279283CD2B0D29CA00094683 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 279283CC2B0D29CA00094683 /* Assets.xcassets */; platformFilters = (xros, ); };
 		2792843A2B0D2AC300094683 /* ContributorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27F434092AAC131E0042F681 /* ContributorView.swift */; };
-		2792843B2B0D2AD100094683 /* TopicDetailWindowModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27DFFCEF2A2B2FD3005661BD /* TopicDetailWindowModel.swift */; };
-		2792843C2B0D2AD600094683 /* ThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2724077D2AA63340003BF1DD /* ThemeManager.swift */; };
-		2792843D2B0D2AD600094683 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53E42A18E83000DCD159 /* AppState.swift */; };
-		2792843E2B0D2AD600094683 /* PlusManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27F4340B2AAC15840042F681 /* PlusManager.swift */; };
-		2792843F2B0D2ADB00094683 /* Logger+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27D219032A756E7900501849 /* Logger+Extension.swift */; };
-		279284402B0D2ADB00094683 /* Toast.swift in Sources */ = {isa = PBXBuildFile; fileRef = 270CD67E2AA22DA0004DBD1D /* Toast.swift */; };
-		279284412B0D2ADB00094683 /* HexToColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 277C15C32A18F033007940C7 /* HexToColor.swift */; };
-		279284422B0D2ADB00094683 /* Text+Date.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27FDBEB22AAE3B2100A3448C /* Text+Date.swift */; };
-		279284432B0D2ADB00094683 /* EqualHeightHStackLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27C8789A2A3F497000AECD06 /* EqualHeightHStackLayout.swift */; };
-		279284442B0D2ADB00094683 /* JSONRawRepresentable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 272193A02A19CCFA00C221BC /* JSONRawRepresentable.swift */; };
-		279284452B0D2ADB00094683 /* PreviewChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 276F9F412A2A348100020B1B /* PreviewChecker.swift */; };
-		279284462B0D2ADB00094683 /* ColorToImageText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27DFFCDE2A2AF64A005661BD /* ColorToImageText.swift */; };
-		279284472B0D2ADB00094683 /* Image+Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 274189392AA1172900B5EC61 /* Image+Platform.swift */; };
-		279284482B0D2ADB00094683 /* View+Size.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27DFFCE22A2B0509005661BD /* View+Size.swift */; };
-		279284492B0D2AE100094683 /* styleSheet.css in Resources */ = {isa = PBXBuildFile; fileRef = 27FDBE9D2AADDC3500A3448C /* styleSheet.css */; };
-		2792844A2B0D2AE600094683 /* Topic+Preview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBDA2A1A870F00DD08F5 /* Topic+Preview.swift */; };
-		2792844B2B0D2AE600094683 /* Category+Preview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2726057F2A1A12450018B908 /* Category+Preview.swift */; };
-		2792844C2B0D2AE600094683 /* PreviewContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2779C0792A34977B00CE4DF1 /* PreviewContainer.swift */; };
-		2792844D2B0D2AE600094683 /* Community+Preview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2779C0632A3468DC00CE4DF1 /* Community+Preview.swift */; };
-		2792844E2B0D2AED00094683 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 271808C52A32496D008B1970 /* Localizable.xcstrings */; };
-		279284502B0D2B3F00094683 /* Shared.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 278E53E62A18E83000DCD159 /* Shared.xcassets */; };
-		279284522B0D2BAD00094683 /* HtmlText in Frameworks */ = {isa = PBXBuildFile; productRef = 279284512B0D2BAD00094683 /* HtmlText */; };
-		279284542B0D2BAD00094683 /* Flow in Frameworks */ = {isa = PBXBuildFile; productRef = 279284532B0D2BAD00094683 /* Flow */; };
-		279284562B0D2BAD00094683 /* AcknowKit in Frameworks */ = {isa = PBXBuildFile; productRef = 279284552B0D2BAD00094683 /* AcknowKit */; };
-		279284582B0D2BAD00094683 /* DiscourseKit in Frameworks */ = {isa = PBXBuildFile; productRef = 279284572B0D2BAD00094683 /* DiscourseKit */; };
-		2792845C2B0D2BAD00094683 /* SimpleToast in Frameworks */ = {isa = PBXBuildFile; productRef = 2792845B2B0D2BAD00094683 /* SimpleToast */; };
-		2792845E2B0D2BFF00094683 /* SDWebImageSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = 2792845D2B0D2BFF00094683 /* SDWebImageSwiftUI */; };
-		279284602B0D2BFF00094683 /* SDWebImageSVGCoder in Frameworks */ = {isa = PBXBuildFile; productRef = 2792845F2B0D2BFF00094683 /* SDWebImageSVGCoder */; };
-		279284622B0D2C0A00094683 /* LoremSwiftum in Frameworks */ = {isa = PBXBuildFile; productRef = 279284612B0D2C0A00094683 /* LoremSwiftum */; };
-		279284642B0D2C6600094683 /* HtmlText in Frameworks */ = {isa = PBXBuildFile; productRef = 279284632B0D2C6600094683 /* HtmlText */; };
-		279284662B0D2C6600094683 /* Flow in Frameworks */ = {isa = PBXBuildFile; productRef = 279284652B0D2C6600094683 /* Flow */; };
-		279284682B0D2C6600094683 /* AcknowKit in Frameworks */ = {isa = PBXBuildFile; productRef = 279284672B0D2C6600094683 /* AcknowKit */; };
-		2792846A2B0D2C6600094683 /* DiscourseKit in Frameworks */ = {isa = PBXBuildFile; productRef = 279284692B0D2C6600094683 /* DiscourseKit */; };
-		2792846C2B0D2C6600094683 /* SimpleToast in Frameworks */ = {isa = PBXBuildFile; productRef = 2792846B2B0D2C6600094683 /* SimpleToast */; };
-		2792846E2B0D2C6600094683 /* SDWebImageSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = 2792846D2B0D2C6600094683 /* SDWebImageSwiftUI */; };
-		279284702B0D2C6600094683 /* SDWebImageSVGCoder in Frameworks */ = {isa = PBXBuildFile; productRef = 2792846F2B0D2C6600094683 /* SDWebImageSVGCoder */; };
-		279284722B0D2C6600094683 /* LoremSwiftum in Frameworks */ = {isa = PBXBuildFile; productRef = 279284712B0D2C6600094683 /* LoremSwiftum */; };
-		279284742B0D2C8500094683 /* HtmlText in Frameworks */ = {isa = PBXBuildFile; productRef = 279284732B0D2C8500094683 /* HtmlText */; };
-		279284762B0D2C8500094683 /* Flow in Frameworks */ = {isa = PBXBuildFile; productRef = 279284752B0D2C8500094683 /* Flow */; };
-		279284782B0D2C8500094683 /* AcknowKit in Frameworks */ = {isa = PBXBuildFile; productRef = 279284772B0D2C8500094683 /* AcknowKit */; };
-		2792847A2B0D2C8500094683 /* DiscourseKit in Frameworks */ = {isa = PBXBuildFile; productRef = 279284792B0D2C8500094683 /* DiscourseKit */; };
-		2792847C2B0D2C8500094683 /* SimpleToast in Frameworks */ = {isa = PBXBuildFile; productRef = 2792847B2B0D2C8500094683 /* SimpleToast */; };
-		2792847E2B0D2C8500094683 /* SDWebImageSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = 2792847D2B0D2C8500094683 /* SDWebImageSwiftUI */; };
-		279284802B0D2C8500094683 /* SDWebImageSVGCoder in Frameworks */ = {isa = PBXBuildFile; productRef = 2792847F2B0D2C8500094683 /* SDWebImageSVGCoder */; };
-		279284822B0D2C8500094683 /* LoremSwiftum in Frameworks */ = {isa = PBXBuildFile; productRef = 279284812B0D2C8500094683 /* LoremSwiftum */; };
-		279284842B0D2DD100094683 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 279284832B0D2DD100094683 /* InfoPlist.xcstrings */; };
+		279284842B0D2DD100094683 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 279284832B0D2DD100094683 /* InfoPlist.xcstrings */; platformFilters = (tvos, ); };
 		279284862B0D2DEB00094683 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 279284852B0D2DEB00094683 /* InfoPlist.xcstrings */; };
-		279284882B0D2DFA00094683 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 279284872B0D2DFA00094683 /* InfoPlist.xcstrings */; };
-		2792848A2B0D2E0300094683 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 279284892B0D2E0300094683 /* InfoPlist.xcstrings */; };
+		279284882B0D2DFA00094683 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 279284872B0D2DFA00094683 /* InfoPlist.xcstrings */; platformFilters = (macos, ); };
+		2792848A2B0D2E0300094683 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 279284892B0D2E0300094683 /* InfoPlist.xcstrings */; platformFilters = (xros, ); };
 		27A95FFE2B11E58500638032 /* APIKeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27A95FFD2B11E58500638032 /* APIKeyManager.swift */; };
 		27A95FFF2B11E58500638032 /* APIKeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27A95FFD2B11E58500638032 /* APIKeyManager.swift */; };
-		27A960002B11E58500638032 /* APIKeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27A95FFD2B11E58500638032 /* APIKeyManager.swift */; };
-		27A960012B11E58500638032 /* APIKeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27A95FFD2B11E58500638032 /* APIKeyManager.swift */; };
-		27A960022B11E58500638032 /* APIKeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27A95FFD2B11E58500638032 /* APIKeyManager.swift */; };
 		27A960172B1200B000638032 /* SignInViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27A960162B1200B000638032 /* SignInViewModel.swift */; };
 		27A960182B1200B000638032 /* SignInViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27A960162B1200B000638032 /* SignInViewModel.swift */; };
-		27A960192B1200B000638032 /* SignInViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27A960162B1200B000638032 /* SignInViewModel.swift */; };
-		27A9601A2B1200B000638032 /* SignInViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27A960162B1200B000638032 /* SignInViewModel.swift */; };
-		27A9601B2B1200B000638032 /* SignInViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27A960162B1200B000638032 /* SignInViewModel.swift */; };
 		27AFDC952AADB2380040C4F1 /* SDWebImageSVGCoder in Frameworks */ = {isa = PBXBuildFile; productRef = 27AFDC942AADB2380040C4F1 /* SDWebImageSVGCoder */; };
 		27AFDC972AADB23E0040C4F1 /* SDWebImageSVGCoder in Frameworks */ = {isa = PBXBuildFile; productRef = 27AFDC962AADB23E0040C4F1 /* SDWebImageSVGCoder */; };
-		27BC5EFF2B110D6900A64707 /* AcknowledgementsWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27BC5EFE2B110D6900A64707 /* AcknowledgementsWindowView.swift */; };
+		27BC5EFF2B110D6900A64707 /* AcknowledgementsWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27BC5EFE2B110D6900A64707 /* AcknowledgementsWindowView.swift */; platformFilters = (macos, ); };
 		27C00A2C2A2CC10700CA9ACD /* HtmlText in Frameworks */ = {isa = PBXBuildFile; productRef = 27C00A2B2A2CC10700CA9ACD /* HtmlText */; };
 		27C00A302A2CC10F00CA9ACD /* HtmlText in Frameworks */ = {isa = PBXBuildFile; productRef = 27C00A2F2A2CC10F00CA9ACD /* HtmlText */; };
 		27C00A322A2CC4F400CA9ACD /* OpenLinkType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27C00A312A2CC4F400CA9ACD /* OpenLinkType.swift */; };
 		27C00A332A2CC4F400CA9ACD /* OpenLinkType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27C00A312A2CC4F400CA9ACD /* OpenLinkType.swift */; };
-		27C00A362A2CC51B00CA9ACD /* SplitViewStyleType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27C00A352A2CC51B00CA9ACD /* SplitViewStyleType.swift */; };
+		27C00A362A2CC51B00CA9ACD /* SplitViewStyleType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27C00A352A2CC51B00CA9ACD /* SplitViewStyleType.swift */; platformFilters = (ios, macos, xros, ); };
 		27C00A372A2CC51B00CA9ACD /* SplitViewStyleType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27C00A352A2CC51B00CA9ACD /* SplitViewStyleType.swift */; };
 		27C00A3A2A2CC6BF00CA9ACD /* PickerStyleType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27C00A392A2CC6BF00CA9ACD /* PickerStyleType.swift */; };
 		27C00A3B2A2CC6BF00CA9ACD /* PickerStyleType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27C00A392A2CC6BF00CA9ACD /* PickerStyleType.swift */; };
@@ -444,19 +190,16 @@
 		27DFFCE92A2B13EB005661BD /* Setting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27DFFCE72A2B13EB005661BD /* Setting.swift */; };
 		27DFFCF02A2B2FD3005661BD /* TopicDetailWindowModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27DFFCEF2A2B2FD3005661BD /* TopicDetailWindowModel.swift */; };
 		27DFFCF12A2B2FD3005661BD /* TopicDetailWindowModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27DFFCEF2A2B2FD3005661BD /* TopicDetailWindowModel.swift */; };
-		27DFFCED2A2B1EFF005661BD /* LookInsideServer in Frameworks */ = {isa = PBXBuildFile; productRef = 27DFFCEC2A2B1EFF005661BD /* LookInsideServer */; };
-		27DFFCEF2A2B1EFF005661BD /* LookInsideServer in Frameworks */ = {isa = PBXBuildFile; productRef = 27DFFCEE2A2B1EFF005661BD /* LookInsideServer */; };
-		27DFFCF12A2B1EFF005661BD /* LookInsideServer in Frameworks */ = {isa = PBXBuildFile; productRef = 27DFFCF02A2B1EFF005661BD /* LookInsideServer */; };
+		27DFFCED2A2B1EFF005661BD /* LookInsideServer in Frameworks */ = {isa = PBXBuildFile; productRef = 27DFFCEC2A2B1EFF005661BD /* LookInsideServer */; platformFilters = (ios, macos, tvos, ); };
 		27DFFCF32A2B1EFF005661BD /* LookInsideServer in Frameworks */ = {isa = PBXBuildFile; productRef = 27DFFCF22A2B1EFF005661BD /* LookInsideServer */; };
 		27DFFCF72A2B35AB005661BD /* DiscourseKit in Frameworks */ = {isa = PBXBuildFile; productRef = 27DFFCF62A2B35AB005661BD /* DiscourseKit */; };
 		27DFFCF92A2B35B3005661BD /* DiscourseKit in Frameworks */ = {isa = PBXBuildFile; productRef = 27DFFCF82A2B35B3005661BD /* DiscourseKit */; };
-		27E661262B0FC18000C8366C /* SettingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27E661252B0FC18000C8366C /* SettingView.swift */; };
-		27E6612B2B0FC2E900C8366C /* GeneralSettingTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27E6612A2B0FC2E900C8366C /* GeneralSettingTab.swift */; };
-		27E661312B0FCD3F00C8366C /* SupportSettingTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27E661302B0FCD3F00C8366C /* SupportSettingTab.swift */; };
-		27E661332B0FCD4900C8366C /* PrivacySettingTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27E661322B0FCD4900C8366C /* PrivacySettingTab.swift */; };
-		27E661352B0FCD5600C8366C /* ThemeSettingTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27E661342B0FCD5600C8366C /* ThemeSettingTab.swift */; };
-		27E661362B0FD08200C8366C /* GeneralSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBD52A1A801500DD08F5 /* GeneralSection.swift */; };
-		27E661382B0FD6C500C8366C /* PlusSettingTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27E661372B0FD6C400C8366C /* PlusSettingTab.swift */; };
+		27E661262B0FC18000C8366C /* SettingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27E661252B0FC18000C8366C /* SettingView.swift */; platformFilters = (macos, ); };
+		27E6612B2B0FC2E900C8366C /* GeneralSettingTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27E6612A2B0FC2E900C8366C /* GeneralSettingTab.swift */; platformFilters = (macos, ); };
+		27E661312B0FCD3F00C8366C /* SupportSettingTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27E661302B0FCD3F00C8366C /* SupportSettingTab.swift */; platformFilters = (macos, ); };
+		27E661332B0FCD4900C8366C /* PrivacySettingTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27E661322B0FCD4900C8366C /* PrivacySettingTab.swift */; platformFilters = (macos, ); };
+		27E661352B0FCD5600C8366C /* ThemeSettingTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27E661342B0FCD5600C8366C /* ThemeSettingTab.swift */; platformFilters = (macos, ); };
+		27E661382B0FD6C500C8366C /* PlusSettingTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27E661372B0FD6C400C8366C /* PlusSettingTab.swift */; platformFilters = (macos, ); };
 		27F4340A2AAC131E0042F681 /* ContributorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27F434092AAC131E0042F681 /* ContributorView.swift */; };
 		27F4340C2AAC15840042F681 /* PlusManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27F4340B2AAC15840042F681 /* PlusManager.swift */; };
 		27F4340D2AAC15840042F681 /* PlusManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27F4340B2AAC15840042F681 /* PlusManager.swift */; };
@@ -480,7 +223,7 @@
 			containerPortal = 27EEA07E29EFCD1B00ADA5BE /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 273AFBE62A1A94E100DD08F5;
-			remoteInfo = "Forumate Watch App";
+			remoteInfo = ForumateWatch;
 		};
 		272605402A1A005C0018B908 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -514,11 +257,9 @@
 		271808C52A32496D008B1970 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		271808C92A324995008B1970 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		272193A02A19CCFA00C221BC /* JSONRawRepresentable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONRawRepresentable.swift; sourceTree = "<group>"; };
-		2722B9282B0C7A5E00D24617 /* Forumate.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Forumate.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2722B92A2B0C7A5E00D24617 /* ForumateApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForumateApp.swift; sourceTree = "<group>"; };
 		2722B92C2B0C7A5E00D24617 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		2722B92E2B0C7A5F00D24617 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		2722B93A2B0C7A8B00D24617 /* Forumate.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Forumate.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2722B93C2B0C7A8B00D24617 /* ForumateApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForumateApp.swift; sourceTree = "<group>"; };
 		2722B93E2B0C7A8B00D24617 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		2722B9402B0C7A8C00D24617 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -591,7 +332,6 @@
 		278F758A2AAD7207003D61ED /* BoolSetting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoolSetting.swift; sourceTree = "<group>"; };
 		279283BB2B0D285A00094683 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		279283BD2B0D287800094683 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		279283C32B0D29C800094683 /* Forumate.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Forumate.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		279283C82B0D29C900094683 /* ForumateApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForumateApp.swift; sourceTree = "<group>"; };
 		279283CA2B0D29C900094683 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		279283CC2B0D29CA00094683 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -632,42 +372,11 @@
 		27FDBEAB2AAE247E00A3448C /* ShowMenuBarExtra.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowMenuBarExtra.swift; sourceTree = "<group>"; };
 		27FDBEAF2AAE382D00A3448C /* PostActionCodeView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PostActionCodeView.swift; sourceTree = "<group>"; };
 		27FDBEB22AAE3B2100A3448C /* Text+Date.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Text+Date.swift"; sourceTree = "<group>"; };
+		9759924522674E1C90469ED8 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A1D8213B93F145888BEB2A46 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		2722B9252B0C7A5E00D24617 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				2792847E2B0D2C8500094683 /* SDWebImageSwiftUI in Frameworks */,
-				279284782B0D2C8500094683 /* AcknowKit in Frameworks */,
-				279284822B0D2C8500094683 /* LoremSwiftum in Frameworks */,
-				27DFFCF12A2B1EFF005661BD /* LookInsideServer in Frameworks */,
-				2792847A2B0D2C8500094683 /* DiscourseKit in Frameworks */,
-				279284802B0D2C8500094683 /* SDWebImageSVGCoder in Frameworks */,
-				279284762B0D2C8500094683 /* Flow in Frameworks */,
-				279284742B0D2C8500094683 /* HtmlText in Frameworks */,
-				2792847C2B0D2C8500094683 /* SimpleToast in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		2722B9372B0C7A8B00D24617 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				2792846E2B0D2C6600094683 /* SDWebImageSwiftUI in Frameworks */,
-				279284682B0D2C6600094683 /* AcknowKit in Frameworks */,
-				279284722B0D2C6600094683 /* LoremSwiftum in Frameworks */,
-				27DFFCEF2A2B1EFF005661BD /* LookInsideServer in Frameworks */,
-				2792846A2B0D2C6600094683 /* DiscourseKit in Frameworks */,
-				279284702B0D2C6600094683 /* SDWebImageSVGCoder in Frameworks */,
-				279284662B0D2C6600094683 /* Flow in Frameworks */,
-				279284642B0D2C6600094683 /* HtmlText in Frameworks */,
-				2792846C2B0D2C6600094683 /* SimpleToast in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		272605392A1A005C0018B908 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -688,21 +397,6 @@
 				27C00A302A2CC10F00CA9ACD /* HtmlText in Frameworks */,
 				273AFC022A1A954900DD08F5 /* AcknowKit in Frameworks */,
 				270CD67D2AA2294C004DBD1D /* SimpleToast in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		279283C02B0D29C800094683 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				279284562B0D2BAD00094683 /* AcknowKit in Frameworks */,
-				279284522B0D2BAD00094683 /* HtmlText in Frameworks */,
-				279284602B0D2BFF00094683 /* SDWebImageSVGCoder in Frameworks */,
-				279284582B0D2BAD00094683 /* DiscourseKit in Frameworks */,
-				2792845E2B0D2BFF00094683 /* SDWebImageSwiftUI in Frameworks */,
-				279284622B0D2C0A00094683 /* LoremSwiftum in Frameworks */,
-				2792845C2B0D2BAD00094683 /* SimpleToast in Frameworks */,
-				279284542B0D2BAD00094683 /* Flow in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -733,51 +427,53 @@
 			path = ViewModel;
 			sourceTree = "<group>";
 		};
-		2722B9292B0C7A5E00D24617 /* ForumateTV */ = {
+		2722B9292B0C7A5E00D24617 /* tvOS */ = {
 			isa = PBXGroup;
 			children = (
 				2722B92A2B0C7A5E00D24617 /* ForumateApp.swift */,
 				2722B92C2B0C7A5E00D24617 /* ContentView.swift */,
-				2728E02C2B0D39480074CDAC /* View */,
+				2728E02C2B0D39480074CDAC /* Navigation */,
 				2722B92E2B0C7A5F00D24617 /* Assets.xcassets */,
 				A1D8213B93F145888BEB2A46 /* Info.plist */,
 				279284832B0D2DD100094683 /* InfoPlist.xcstrings */,
 			);
-			path = ForumateTV;
+			path = tvOS;
 			sourceTree = "<group>";
 		};
-		2722B93B2B0C7A8B00D24617 /* ForumateMac */ = {
+		2722B93B2B0C7A8B00D24617 /* macOS */ = {
 			isa = PBXGroup;
 			children = (
 				2722B93C2B0C7A8B00D24617 /* ForumateApp.swift */,
 				2722B93E2B0C7A8B00D24617 /* ContentView.swift */,
 				27E661282B0FC2B500C8366C /* Scene */,
-				27E661242B0FC16800C8366C /* View */,
+				27E661292B0FC2BC00C8366C /* Settings */,
 				2722B9402B0C7A8C00D24617 /* Assets.xcassets */,
 				279284872B0D2DFA00094683 /* InfoPlist.xcstrings */,
 			);
-			path = ForumateMac;
+			path = macOS;
 			sourceTree = "<group>";
 		};
-		2722B9492B0C7AF400D24617 /* ForumateiOS */ = {
+		2722B9492B0C7AF400D24617 /* iOS */ = {
 			isa = PBXGroup;
 			children = (
 				278E53E52A18E83000DCD159 /* ForumateApp.swift */,
 				278E53FF2A18E83000DCD159 /* ContentView.swift */,
 				279283BB2B0D285A00094683 /* Assets.xcassets */,
+				9759924522674E1C90469ED8 /* Info.plist */,
 				271808C92A324995008B1970 /* InfoPlist.xcstrings */,
 			);
-			path = ForumateiOS;
+			path = iOS;
 			sourceTree = "<group>";
 		};
 		2722B94A2B0C7B1200D24617 /* Forumate */ = {
 			isa = PBXGroup;
 			children = (
-				2722B9492B0C7AF400D24617 /* ForumateiOS */,
-				273AFBE82A1A94E100DD08F5 /* ForumateWatch */,
-				2722B9292B0C7A5E00D24617 /* ForumateTV */,
-				2722B93B2B0C7A8B00D24617 /* ForumateMac */,
-				279283C42B0D29C900094683 /* ForumateVision */,
+				278E53E22A18E83000DCD159 /* Shared */,
+				2722B9492B0C7AF400D24617 /* iOS */,
+				2722B93B2B0C7A8B00D24617 /* macOS */,
+				2722B9292B0C7A5E00D24617 /* tvOS */,
+				279283C42B0D29C900094683 /* visionOS */,
+				273AFBE82A1A94E100DD08F5 /* watchOS */,
 			);
 			path = Forumate;
 			sourceTree = "<group>";
@@ -811,37 +507,13 @@
 			path = Configs;
 			sourceTree = "<group>";
 		};
-		2728E02C2B0D39480074CDAC /* View */ = {
-			isa = PBXGroup;
-			children = (
-				2728E02F2B0D396A0074CDAC /* Tab */,
-			);
-			path = View;
-			sourceTree = "<group>";
-		};
-		2728E02F2B0D396A0074CDAC /* Tab */ = {
-			isa = PBXGroup;
-			children = (
-				2728E0312B0D3A4F0074CDAC /* Topics */,
-				2728E0302B0D39700074CDAC /* Settings */,
-			);
-			path = Tab;
-			sourceTree = "<group>";
-		};
-		2728E0302B0D39700074CDAC /* Settings */ = {
-			isa = PBXGroup;
-			children = (
-				2728E02D2B0D395B0074CDAC /* SettingsTab.swift */,
-			);
-			path = Settings;
-			sourceTree = "<group>";
-		};
-		2728E0312B0D3A4F0074CDAC /* Topics */ = {
+		2728E02C2B0D39480074CDAC /* Navigation */ = {
 			isa = PBXGroup;
 			children = (
 				2728E0322B0D3A5B0074CDAC /* TopicsTab.swift */,
+				2728E02D2B0D395B0074CDAC /* SettingsTab.swift */,
 			);
-			path = Topics;
+			path = Navigation;
 			sourceTree = "<group>";
 		};
 		2733B4CE2A2F916F00BCF528 /* StarterIntro */ = {
@@ -880,17 +552,16 @@
 			path = Topic;
 			sourceTree = "<group>";
 		};
-		273AFBE82A1A94E100DD08F5 /* ForumateWatch */ = {
+		273AFBE82A1A94E100DD08F5 /* watchOS */ = {
 			isa = PBXGroup;
 			children = (
 				2722B94E2B0C7C1300D24617 /* ForumateApp.swift */,
 				2722B9912B0C7D4200D24617 /* ContentView.swift */,
 				275727582B16275500CAAE84 /* OpenURL+watchOS.swift */,
-				2754F6412B1359B300F4BF2E /* View */,
 				279283BD2B0D287800094683 /* Assets.xcassets */,
 				279284852B0D2DEB00094683 /* InfoPlist.xcstrings */,
 			);
-			path = ForumateWatch;
+			path = watchOS;
 			sourceTree = "<group>";
 		};
 		273C10F12A2CBFDC001537E2 /* Packages */ = {
@@ -935,21 +606,6 @@
 				278E53F52A18E83000DCD159 /* CommunityDetail */,
 			);
 			path = View;
-			sourceTree = "<group>";
-		};
-		2754F6412B1359B300F4BF2E /* View */ = {
-			isa = PBXGroup;
-			children = (
-				2754F6422B1359BE00F4BF2E /* Tab */,
-			);
-			path = View;
-			sourceTree = "<group>";
-		};
-		2754F6422B1359BE00F4BF2E /* Tab */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Tab;
 			sourceTree = "<group>";
 		};
 		276F9F452A2A604D00020B1B /* Post */ = {
@@ -1216,7 +872,7 @@
 			path = Model;
 			sourceTree = "<group>";
 		};
-		279283C42B0D29C900094683 /* ForumateVision */ = {
+		279283C42B0D29C900094683 /* visionOS */ = {
 			isa = PBXGroup;
 			children = (
 				279283C82B0D29C900094683 /* ForumateApp.swift */,
@@ -1224,7 +880,7 @@
 				279283CC2B0D29CA00094683 /* Assets.xcassets */,
 				279284892B0D2E0300094683 /* InfoPlist.xcstrings */,
 			);
-			path = ForumateVision;
+			path = visionOS;
 			sourceTree = "<group>";
 		};
 		27BC5EFD2B110D4A00A64707 /* Acknowledgements */ = {
@@ -1273,18 +929,10 @@
 			path = Model;
 			sourceTree = "<group>";
 		};
-		27E661242B0FC16800C8366C /* View */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = View;
-			sourceTree = "<group>";
-		};
 		27E661282B0FC2B500C8366C /* Scene */ = {
 			isa = PBXGroup;
 			children = (
 				27BC5EFD2B110D4A00A64707 /* Acknowledgements */,
-				27E661292B0FC2BC00C8366C /* Settings */,
 			);
 			path = Scene;
 			sourceTree = "<group>";
@@ -1308,10 +956,8 @@
 				2728E0282B0D343F0074CDAC /* Configs */,
 				27C8789E2A3F6E7E00AECD06 /* TestFlight */,
 				27C878982A3F45F800AECD06 /* README.md */,
-				273C10F12A2CBFDC001537E2 /* Packages */,
-				278E53E22A18E83000DCD159 /* Shared */,
-				2722B94A2B0C7B1200D24617 /* Forumate */,
-				2726053D2A1A005C0018B908 /* ForumateTests */,
+				34880FD70A4D4FB1AFC38AD2 /* Sources */,
+				90176BF3C2624EA39234F452 /* Tests */,
 				27EEA08729EFCD1B00ADA5BE /* Products */,
 				2747FD2F2A18BDD0003CB67B /* Frameworks */,
 			);
@@ -1323,9 +969,6 @@
 				27EEA08629EFCD1B00ADA5BE /* Forumate.app */,
 				2726053C2A1A005C0018B908 /* ForumateTests.xctest */,
 				273AFBE72A1A94E100DD08F5 /* ForumateWatch.app */,
-				2722B9282B0C7A5E00D24617 /* Forumate.app */,
-				2722B93A2B0C7A8B00D24617 /* Forumate.app */,
-				279283C32B0D29C800094683 /* Forumate.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -1338,65 +981,26 @@
 			path = Web;
 			sourceTree = "<group>";
 		};
+		34880FD70A4D4FB1AFC38AD2 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				2722B94A2B0C7B1200D24617 /* Forumate */,
+				273C10F12A2CBFDC001537E2 /* Packages */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		90176BF3C2624EA39234F452 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				2726053D2A1A005C0018B908 /* ForumateTests */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		2722B9272B0C7A5E00D24617 /* ForumateTV */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 2722B9352B0C7A5F00D24617 /* Build configuration list for PBXNativeTarget "ForumateTV" */;
-			buildPhases = (
-				2722B9242B0C7A5E00D24617 /* Sources */,
-				2722B9252B0C7A5E00D24617 /* Frameworks */,
-				2722B9262B0C7A5E00D24617 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = ForumateTV;
-			packageProductDependencies = (
-				279284732B0D2C8500094683 /* HtmlText */,
-				279284752B0D2C8500094683 /* Flow */,
-				279284772B0D2C8500094683 /* AcknowKit */,
-				279284792B0D2C8500094683 /* DiscourseKit */,
-				2792847B2B0D2C8500094683 /* SimpleToast */,
-				2792847D2B0D2C8500094683 /* SDWebImageSwiftUI */,
-				2792847F2B0D2C8500094683 /* SDWebImageSVGCoder */,
-				279284812B0D2C8500094683 /* LoremSwiftum */,
-				27DFFCF02A2B1EFF005661BD /* LookInsideServer */,
-			);
-			productName = ForumateTV;
-			productReference = 2722B9282B0C7A5E00D24617 /* Forumate.app */;
-			productType = "com.apple.product-type.application";
-		};
-		2722B9392B0C7A8B00D24617 /* ForumateMac */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 2722B9462B0C7A8C00D24617 /* Build configuration list for PBXNativeTarget "ForumateMac" */;
-			buildPhases = (
-				2722B9362B0C7A8B00D24617 /* Sources */,
-				2722B9372B0C7A8B00D24617 /* Frameworks */,
-				2722B9382B0C7A8B00D24617 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = ForumateMac;
-			packageProductDependencies = (
-				279284632B0D2C6600094683 /* HtmlText */,
-				279284652B0D2C6600094683 /* Flow */,
-				279284672B0D2C6600094683 /* AcknowKit */,
-				279284692B0D2C6600094683 /* DiscourseKit */,
-				2792846B2B0D2C6600094683 /* SimpleToast */,
-				2792846D2B0D2C6600094683 /* SDWebImageSwiftUI */,
-				2792846F2B0D2C6600094683 /* SDWebImageSVGCoder */,
-				279284712B0D2C6600094683 /* LoremSwiftum */,
-				27DFFCEE2A2B1EFF005661BD /* LookInsideServer */,
-			);
-			productName = ForumateMac;
-			productReference = 2722B93A2B0C7A8B00D24617 /* Forumate.app */;
-			productType = "com.apple.product-type.application";
-		};
 		2726053B2A1A005C0018B908 /* ForumateTests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 272605442A1A005C0018B908 /* Build configuration list for PBXNativeTarget "ForumateTests" */;
@@ -1443,36 +1047,9 @@
 			productReference = 273AFBE72A1A94E100DD08F5 /* ForumateWatch.app */;
 			productType = "com.apple.product-type.application";
 		};
-		279283C22B0D29C800094683 /* ForumateVision */ = {
+		27EEA08529EFCD1B00ADA5BE /* Forumate */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 279283D22B0D29CA00094683 /* Build configuration list for PBXNativeTarget "ForumateVision" */;
-			buildPhases = (
-				279283BF2B0D29C800094683 /* Sources */,
-				279283C02B0D29C800094683 /* Frameworks */,
-				279283C12B0D29C800094683 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = ForumateVision;
-			packageProductDependencies = (
-				279284512B0D2BAD00094683 /* HtmlText */,
-				279284532B0D2BAD00094683 /* Flow */,
-				279284552B0D2BAD00094683 /* AcknowKit */,
-				279284572B0D2BAD00094683 /* DiscourseKit */,
-				2792845B2B0D2BAD00094683 /* SimpleToast */,
-				2792845D2B0D2BFF00094683 /* SDWebImageSwiftUI */,
-				2792845F2B0D2BFF00094683 /* SDWebImageSVGCoder */,
-				279284612B0D2C0A00094683 /* LoremSwiftum */,
-			);
-			productName = ForumateVision;
-			productReference = 279283C32B0D29C800094683 /* Forumate.app */;
-			productType = "com.apple.product-type.application";
-		};
-		27EEA08529EFCD1B00ADA5BE /* ForumateiOS */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 27EEA09529EFCD1C00ADA5BE /* Build configuration list for PBXNativeTarget "ForumateiOS" */;
+			buildConfigurationList = 27EEA09529EFCD1C00ADA5BE /* Build configuration list for PBXNativeTarget "Forumate" */;
 			buildPhases = (
 				27EEA08229EFCD1B00ADA5BE /* Sources */,
 				27EEA08329EFCD1B00ADA5BE /* Frameworks */,
@@ -1484,7 +1061,7 @@
 			dependencies = (
 				270808FB2A9F99050089E5DC /* PBXTargetDependency */,
 			);
-			name = ForumateiOS;
+			name = Forumate;
 			packageProductDependencies = (
 				273AFBC52A1A3DFE00DD08F5 /* Flow */,
 				273AFBDD2A1A8CF100DD08F5 /* AcknowKit */,
@@ -1510,21 +1087,12 @@
 				LastSwiftUpdateCheck = 1510;
 				LastUpgradeCheck = 1500;
 				TargetAttributes = {
-					2722B9272B0C7A5E00D24617 = {
-						CreatedOnToolsVersion = 15.0;
-					};
-					2722B9392B0C7A8B00D24617 = {
-						CreatedOnToolsVersion = 15.0;
-					};
 					2726053B2A1A005C0018B908 = {
 						CreatedOnToolsVersion = 14.3.1;
 						TestTargetID = 27EEA08529EFCD1B00ADA5BE;
 					};
 					273AFBE62A1A94E100DD08F5 = {
 						CreatedOnToolsVersion = 14.3.1;
-					};
-					279283C22B0D29C800094683 = {
-						CreatedOnToolsVersion = 15.1;
 					};
 					27EEA08529EFCD1B00ADA5BE = {
 						CreatedOnToolsVersion = 14.3;
@@ -1554,43 +1122,14 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				27EEA08529EFCD1B00ADA5BE /* ForumateiOS */,
+				27EEA08529EFCD1B00ADA5BE /* Forumate */,
 				273AFBE62A1A94E100DD08F5 /* ForumateWatch */,
-				2722B9272B0C7A5E00D24617 /* ForumateTV */,
-				2722B9392B0C7A8B00D24617 /* ForumateMac */,
-				279283C22B0D29C800094683 /* ForumateVision */,
 				2726053B2A1A005C0018B908 /* ForumateTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		2722B9262B0C7A5E00D24617 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				279284842B0D2DD100094683 /* InfoPlist.xcstrings in Resources */,
-				2722B94C2B0C7BB800D24617 /* Preview Assets.xcassets in Resources */,
-				2722B9BF2B0C7EA000D24617 /* Localizable.xcstrings in Resources */,
-				2722B92F2B0C7A5F00D24617 /* Assets.xcassets in Resources */,
-				2722B9BB2B0C7E9200D24617 /* Shared.xcassets in Resources */,
-				2722B9B12B0C7E7500D24617 /* styleSheet.css in Resources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		2722B9382B0C7A8B00D24617 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				279284882B0D2DFA00094683 /* InfoPlist.xcstrings in Resources */,
-				2722B94D2B0C7BB900D24617 /* Preview Assets.xcassets in Resources */,
-				2722B9BD2B0C7E9F00D24617 /* Localizable.xcstrings in Resources */,
-				2722B9412B0C7A8C00D24617 /* Assets.xcassets in Resources */,
-				2722B9BC2B0C7E9200D24617 /* Shared.xcassets in Resources */,
-				2722B9B22B0C7E7600D24617 /* styleSheet.css in Resources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		2726053A2A1A005C0018B908 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -1611,18 +1150,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		279283C12B0D29C800094683 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				279283CD2B0D29CA00094683 /* Assets.xcassets in Resources */,
-				2792848A2B0D2E0300094683 /* InfoPlist.xcstrings in Resources */,
-				279284502B0D2B3F00094683 /* Shared.xcassets in Resources */,
-				279284492B0D2AE100094683 /* styleSheet.css in Resources */,
-				2792844E2B0D2AED00094683 /* Localizable.xcstrings in Resources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		27EEA08429EFCD1B00ADA5BE /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -1633,184 +1160,18 @@
 				271808C62A32496D008B1970 /* Localizable.xcstrings in Resources */,
 				279283BC2B0D285A00094683 /* Assets.xcassets in Resources */,
 				27FDBEA22AADDC3500A3448C /* styleSheet.css in Resources */,
+				279284882B0D2DFA00094683 /* InfoPlist.xcstrings in Resources */,
+				2722B9412B0C7A8C00D24617 /* Assets.xcassets in Resources */,
+				279284842B0D2DD100094683 /* InfoPlist.xcstrings in Resources */,
+				2722B92F2B0C7A5F00D24617 /* Assets.xcassets in Resources */,
+				279283CD2B0D29CA00094683 /* Assets.xcassets in Resources */,
+				2792848A2B0D2E0300094683 /* InfoPlist.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		2722B9242B0C7A5E00D24617 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				2722B9512B0C7CC000D24617 /* AppDelegate.swift in Sources */,
-				279284312B0D2AC300094683 /* PrivacyPolicySection.swift in Sources */,
-				2722B9972B0C7E5A00D24617 /* ThemeManager.swift in Sources */,
-				2792842E2B0D2AC300094683 /* GeneralSection.swift in Sources */,
-				2722B9552B0C7CD500D24617 /* AppInfo.swift in Sources */,
-				2722B9592B0C7CEB00D24617 /* StarterIntroCardView.swift in Sources */,
-				279283F82B0D2A9800094683 /* InboxTab.swift in Sources */,
-				2722B9582B0C7CE800D24617 /* PlaceholderView.swift in Sources */,
-				279284392B0D2AC300094683 /* ForumatePlusSection.swift in Sources */,
-				27A960002B11E58500638032 /* APIKeyManager.swift in Sources */,
-				2722B9A62B0C7E6E00D24617 /* EqualHeightHStackLayout.swift in Sources */,
-				2722B9B62B0C7E7C00D24617 /* Topic+Preview.swift in Sources */,
-				2722B9782B0C7D0300D24617 /* CommunityDetail.swift in Sources */,
-				2722B95A2B0C7CEB00D24617 /* StarterIntroCard.swift in Sources */,
-				2722B9A32B0C7E6E00D24617 /* Toast.swift in Sources */,
-				2722B9792B0C7D0300D24617 /* CategoryListView.swift in Sources */,
-				279284362B0D2AC300094683 /* AcknowSection.swift in Sources */,
-				27A960192B1200B000638032 /* SignInViewModel.swift in Sources */,
-				2722B98C2B0C7D1000D24617 /* PostActionCodeView.swift in Sources */,
-				2722B9632B0C7CF900D24617 /* CommunityManager.swift in Sources */,
-				2722B9602B0C7CED00D24617 /* TopicsTabRoot.swift in Sources */,
-				2728E0332B0D3A5B0074CDAC /* TopicsTab.swift in Sources */,
-				2722B9802B0C7D0800D24617 /* CategoryLabel.swift in Sources */,
-				2722B98B2B0C7D1000D24617 /* PostView.swift in Sources */,
-				2722B9A12B0C7E6E00D24617 /* PreviewChecker.swift in Sources */,
-				2722B9672B0C7CF900D24617 /* RecommendCommunityLabel.swift in Sources */,
-				2722B9772B0C7D0300D24617 /* CommunitySectionHeader.swift in Sources */,
-				2722B99D2B0C7E6E00D24617 /* ColorToImageText.swift in Sources */,
-				279284322B0D2AC300094683 /* SettingIcon.swift in Sources */,
-				279284292B0D2AC300094683 /* ThemeSection.swift in Sources */,
-				2722B9752B0C7D0000D24617 /* AccountMenuButton.swift in Sources */,
-				279284332B0D2AC300094683 /* PickerStyleType.swift in Sources */,
-				2722B9962B0C7E5A00D24617 /* PlusManager.swift in Sources */,
-				279284352B0D2AC300094683 /* BoolSetting.swift in Sources */,
-				2722B9852B0C7D0C00D24617 /* TagView.swift in Sources */,
-				2722B9B32B0C7E7C00D24617 /* Community+Preview.swift in Sources */,
-				2722B92D2B0C7A5E00D24617 /* ContentView.swift in Sources */,
-				2722B9662B0C7CF900D24617 /* CommunityList.swift in Sources */,
-				2722B92B2B0C7A5E00D24617 /* ForumateApp.swift in Sources */,
-				2722B9982B0C7E5A00D24617 /* AppState.swift in Sources */,
-				2722B97A2B0C7D0300D24617 /* LatestTopicsView.swift in Sources */,
-				2792842C2B0D2AC300094683 /* OpenLinkType.swift in Sources */,
-				2722B9542B0C7CD000D24617 /* AppViewModifier.swift in Sources */,
-				2722B98F2B0C7D1400D24617 /* TopicsTabState.swift in Sources */,
-				2722B99E2B0C7E6E00D24617 /* Image+Platform.swift in Sources */,
-				2722B9682B0C7CF900D24617 /* RecommendCommunity.swift in Sources */,
-				2722B9A22B0C7E6E00D24617 /* JSONRawRepresentable.swift in Sources */,
-				2722B9762B0C7D0000D24617 /* ViewByMenuButton.swift in Sources */,
-				2722B9B52B0C7E7C00D24617 /* Category+Preview.swift in Sources */,
-				2728E02E2B0D395B0074CDAC /* SettingsTab.swift in Sources */,
-				279284302B0D2AC300094683 /* SupportSection.swift in Sources */,
-				2722B9B42B0C7E7C00D24617 /* PreviewContainer.swift in Sources */,
-				2722B9652B0C7CF900D24617 /* CommunityLabel.swift in Sources */,
-				2722B95B2B0C7CEB00D24617 /* StarterIntro.swift in Sources */,
-				2722B9942B0C7E4A00D24617 /* TopicDetailWindowModel.swift in Sources */,
-				2722B9642B0C7CF900D24617 /* Community.swift in Sources */,
-				2722B9872B0C7D0C00D24617 /* TopicLabel.swift in Sources */,
-				279283FF2B0D2A9F00094683 /* SettingsTabRoot.swift in Sources */,
-				279283F52B0D2A9300094683 /* Account.swift in Sources */,
-				2722B9862B0C7D0C00D24617 /* TopicDetail.swift in Sources */,
-				2722B97F2B0C7D0800D24617 /* CategoryText.swift in Sources */,
-				2722B9812B0C7D0800D24617 /* CategoryDetail.swift in Sources */,
-				2792842A2B0D2AC300094683 /* ContributorView.swift in Sources */,
-				2792842B2B0D2AC300094683 /* Setting.swift in Sources */,
-				2722B9A52B0C7E6E00D24617 /* HexToColor.swift in Sources */,
-				2722B99F2B0C7E6E00D24617 /* Text+Date.swift in Sources */,
-				279284342B0D2AC300094683 /* ShowMenuBarExtra.swift in Sources */,
-				2722B9A42B0C7E6E00D24617 /* Logger+Extension.swift in Sources */,
-				2722B9692B0C7CF900D24617 /* NewCommunity.swift in Sources */,
-				279284012B0D2AA600094683 /* SettingsTabDestination.swift in Sources */,
-				279284372B0D2AC300094683 /* ShowRecommendCommunity.swift in Sources */,
-				2792842F2B0D2AC300094683 /* IconSelectorSection.swift in Sources */,
-				2722B9712B0C7CFC00D24617 /* CommunityDetailState.swift in Sources */,
-				2792842D2B0D2AC300094683 /* ForumateSubscriptionView.swift in Sources */,
-				279284022B0D2AA600094683 /* SettingsTabState.swift in Sources */,
-				2722B9A02B0C7E6E00D24617 /* View+Size.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		2722B9362B0C7A8B00D24617 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				2722B9522B0C7CC100D24617 /* AppDelegate.swift in Sources */,
-				279284202B0D2AC200094683 /* PrivacyPolicySection.swift in Sources */,
-				2722B99A2B0C7E5B00D24617 /* ThemeManager.swift in Sources */,
-				27E661312B0FCD3F00C8366C /* SupportSettingTab.swift in Sources */,
-				2722B9562B0C7CD500D24617 /* AppInfo.swift in Sources */,
-				2722B95C2B0C7CEB00D24617 /* StarterIntroCardView.swift in Sources */,
-				279283F92B0D2A9800094683 /* InboxTab.swift in Sources */,
-				2722B9572B0C7CE700D24617 /* PlaceholderView.swift in Sources */,
-				279284282B0D2AC200094683 /* ForumatePlusSection.swift in Sources */,
-				2722B9B02B0C7E6F00D24617 /* EqualHeightHStackLayout.swift in Sources */,
-				2722B9BA2B0C7E7C00D24617 /* Topic+Preview.swift in Sources */,
-				27E661352B0FCD5600C8366C /* ThemeSettingTab.swift in Sources */,
-				2722B97C2B0C7D0400D24617 /* CommunityDetail.swift in Sources */,
-				2722B95D2B0C7CEB00D24617 /* StarterIntroCard.swift in Sources */,
-				2722B9AD2B0C7E6F00D24617 /* Toast.swift in Sources */,
-				2722B97D2B0C7D0400D24617 /* CategoryListView.swift in Sources */,
-				279284252B0D2AC200094683 /* AcknowSection.swift in Sources */,
-				2722B98E2B0C7D1100D24617 /* PostActionCodeView.swift in Sources */,
-				2722B96A2B0C7CFA00D24617 /* CommunityManager.swift in Sources */,
-				279284272B0D2AC200094683 /* SplitViewStyleType.swift in Sources */,
-				2722B9622B0C7CEE00D24617 /* TopicsTabRoot.swift in Sources */,
-				2722B9832B0C7D0900D24617 /* CategoryLabel.swift in Sources */,
-				2722B98D2B0C7D1100D24617 /* PostView.swift in Sources */,
-				2722B9AB2B0C7E6F00D24617 /* PreviewChecker.swift in Sources */,
-				2722B96E2B0C7CFA00D24617 /* RecommendCommunityLabel.swift in Sources */,
-				2722B97B2B0C7D0400D24617 /* CommunitySectionHeader.swift in Sources */,
-				2722B9A72B0C7E6F00D24617 /* ColorToImageText.swift in Sources */,
-				279284212B0D2AC200094683 /* SettingIcon.swift in Sources */,
-				279284182B0D2AC200094683 /* ThemeSection.swift in Sources */,
-				27E661262B0FC18000C8366C /* SettingView.swift in Sources */,
-				279284222B0D2AC200094683 /* PickerStyleType.swift in Sources */,
-				2722B9992B0C7E5B00D24617 /* PlusManager.swift in Sources */,
-				27E661362B0FD08200C8366C /* GeneralSection.swift in Sources */,
-				279284242B0D2AC200094683 /* BoolSetting.swift in Sources */,
-				2722B9882B0C7D0D00D24617 /* TagView.swift in Sources */,
-				2722B9B72B0C7E7C00D24617 /* Community+Preview.swift in Sources */,
-				27E661382B0FD6C500C8366C /* PlusSettingTab.swift in Sources */,
-				2722B93F2B0C7A8B00D24617 /* ContentView.swift in Sources */,
-				2722B96D2B0C7CFA00D24617 /* CommunityList.swift in Sources */,
-				2722B93D2B0C7A8B00D24617 /* ForumateApp.swift in Sources */,
-				2722B99B2B0C7E5B00D24617 /* AppState.swift in Sources */,
-				2722B97E2B0C7D0400D24617 /* LatestTopicsView.swift in Sources */,
-				2792841B2B0D2AC200094683 /* OpenLinkType.swift in Sources */,
-				2722B9532B0C7CCF00D24617 /* AppViewModifier.swift in Sources */,
-				2722B9902B0C7D1400D24617 /* TopicsTabState.swift in Sources */,
-				2722B9A82B0C7E6F00D24617 /* Image+Platform.swift in Sources */,
-				2722B96F2B0C7CFA00D24617 /* RecommendCommunity.swift in Sources */,
-				2722B9AC2B0C7E6F00D24617 /* JSONRawRepresentable.swift in Sources */,
-				27E661332B0FCD4900C8366C /* PrivacySettingTab.swift in Sources */,
-				27A960012B11E58500638032 /* APIKeyManager.swift in Sources */,
-				2722B9742B0C7D0000D24617 /* ViewByMenuButton.swift in Sources */,
-				2722B9B92B0C7E7C00D24617 /* Category+Preview.swift in Sources */,
-				27A9601A2B1200B000638032 /* SignInViewModel.swift in Sources */,
-				2792841F2B0D2AC200094683 /* SupportSection.swift in Sources */,
-				2722B9B82B0C7E7C00D24617 /* PreviewContainer.swift in Sources */,
-				2722B96C2B0C7CFA00D24617 /* CommunityLabel.swift in Sources */,
-				2722B95E2B0C7CEB00D24617 /* StarterIntro.swift in Sources */,
-				2722B9952B0C7E4B00D24617 /* TopicDetailWindowModel.swift in Sources */,
-				27BC5EFF2B110D6900A64707 /* AcknowledgementsWindowView.swift in Sources */,
-				2722B96B2B0C7CFA00D24617 /* Community.swift in Sources */,
-				2722B98A2B0C7D0D00D24617 /* TopicLabel.swift in Sources */,
-				279283FE2B0D2A9F00094683 /* SettingsTabRoot.swift in Sources */,
-				279283F62B0D2A9300094683 /* Account.swift in Sources */,
-				2722B9892B0C7D0D00D24617 /* TopicDetail.swift in Sources */,
-				2722B9822B0C7D0900D24617 /* CategoryText.swift in Sources */,
-				2722B9842B0C7D0900D24617 /* CategoryDetail.swift in Sources */,
-				279284192B0D2AC200094683 /* ContributorView.swift in Sources */,
-				2792841A2B0D2AC200094683 /* Setting.swift in Sources */,
-				2722B9AF2B0C7E6F00D24617 /* HexToColor.swift in Sources */,
-				2722B9A92B0C7E6F00D24617 /* Text+Date.swift in Sources */,
-				279284232B0D2AC200094683 /* ShowMenuBarExtra.swift in Sources */,
-				2722B9AE2B0C7E6F00D24617 /* Logger+Extension.swift in Sources */,
-				27E6612B2B0FC2E900C8366C /* GeneralSettingTab.swift in Sources */,
-				2722B9702B0C7CFA00D24617 /* NewCommunity.swift in Sources */,
-				279284032B0D2AA700094683 /* SettingsTabDestination.swift in Sources */,
-				279284262B0D2AC200094683 /* ShowRecommendCommunity.swift in Sources */,
-				2792841E2B0D2AC200094683 /* IconSelectorSection.swift in Sources */,
-				2722B9612B0C7CEE00D24617 /* TopicsTab.swift in Sources */,
-				2722B9722B0C7CFD00D24617 /* CommunityDetailState.swift in Sources */,
-				2792841C2B0D2AC200094683 /* ForumateSubscriptionView.swift in Sources */,
-				279284042B0D2AA700094683 /* SettingsTabState.swift in Sources */,
-				2722B9AA2B0C7E6F00D24617 /* View+Size.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		272605382A1A005C0018B908 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -1904,90 +1265,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		279283BF2B0D29C800094683 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				279283F02B0D2A8B00094683 /* CategoryLabel.swift in Sources */,
-				279283EA2B0D2A8B00094683 /* CategoryDetail.swift in Sources */,
-				279283E12B0D2A7E00094683 /* Community.swift in Sources */,
-				2792843E2B0D2AD600094683 /* PlusManager.swift in Sources */,
-				279283E22B0D2A7E00094683 /* CommunityManager.swift in Sources */,
-				279283FA2B0D2A9900094683 /* InboxTab.swift in Sources */,
-				279284162B0D2AC000094683 /* SplitViewStyleType.swift in Sources */,
-				279283CB2B0D29C900094683 /* ContentView.swift in Sources */,
-				2792840B2B0D2AC000094683 /* ForumateSubscriptionView.swift in Sources */,
-				27A9601B2B1200B000638032 /* SignInViewModel.swift in Sources */,
-				2792843C2B0D2AD600094683 /* ThemeManager.swift in Sources */,
-				279284172B0D2AC000094683 /* ForumatePlusSection.swift in Sources */,
-				2792844B2B0D2AE600094683 /* Category+Preview.swift in Sources */,
-				279283E02B0D2A7E00094683 /* RecommendCommunityLabel.swift in Sources */,
-				279283E62B0D2A8B00094683 /* CategoryText.swift in Sources */,
-				279283FD2B0D2A9C00094683 /* SettingsTab.swift in Sources */,
-				279283D62B0D2A6300094683 /* AppInfo.swift in Sources */,
-				279283D92B0D2A6C00094683 /* StarterIntro.swift in Sources */,
-				279284472B0D2ADB00094683 /* Image+Platform.swift in Sources */,
-				279284092B0D2AC000094683 /* Setting.swift in Sources */,
-				279284132B0D2AC000094683 /* BoolSetting.swift in Sources */,
-				279284412B0D2ADB00094683 /* HexToColor.swift in Sources */,
-				279284052B0D2AA800094683 /* SettingsTabDestination.swift in Sources */,
-				2792840C2B0D2AC000094683 /* GeneralSection.swift in Sources */,
-				2792843B2B0D2AD100094683 /* TopicDetailWindowModel.swift in Sources */,
-				279283DE2B0D2A7600094683 /* TopicsTabRoot.swift in Sources */,
-				279283D82B0D2A6C00094683 /* StarterIntroCard.swift in Sources */,
-				2792840E2B0D2AC000094683 /* SupportSection.swift in Sources */,
-				279284082B0D2AC000094683 /* ContributorView.swift in Sources */,
-				2792840D2B0D2AC000094683 /* IconSelectorSection.swift in Sources */,
-				279284422B0D2ADB00094683 /* Text+Date.swift in Sources */,
-				279284122B0D2AC000094683 /* ShowMenuBarExtra.swift in Sources */,
-				279284112B0D2AC000094683 /* PickerStyleType.swift in Sources */,
-				279284452B0D2ADB00094683 /* PreviewChecker.swift in Sources */,
-				279284072B0D2AC000094683 /* ThemeSection.swift in Sources */,
-				2792843F2B0D2ADB00094683 /* Logger+Extension.swift in Sources */,
-				2792844A2B0D2AE600094683 /* Topic+Preview.swift in Sources */,
-				279283EF2B0D2A8B00094683 /* LatestTopicsView.swift in Sources */,
-				279283F12B0D2A8B00094683 /* CommunitySectionHeader.swift in Sources */,
-				279283E72B0D2A8B00094683 /* TopicDetail.swift in Sources */,
-				279284462B0D2ADB00094683 /* ColorToImageText.swift in Sources */,
-				279283E82B0D2A8B00094683 /* CommunityDetail.swift in Sources */,
-				279284402B0D2ADB00094683 /* Toast.swift in Sources */,
-				279283DD2B0D2A7600094683 /* CommunityList.swift in Sources */,
-				279283E52B0D2A8B00094683 /* PostView.swift in Sources */,
-				279283C92B0D29C900094683 /* ForumateApp.swift in Sources */,
-				2792844D2B0D2AE600094683 /* Community+Preview.swift in Sources */,
-				279283E92B0D2A8B00094683 /* TopicLabel.swift in Sources */,
-				279284152B0D2AC000094683 /* ShowRecommendCommunity.swift in Sources */,
-				279284142B0D2AC000094683 /* AcknowSection.swift in Sources */,
-				279283D72B0D2A6300094683 /* AppDelegate.swift in Sources */,
-				279283F72B0D2A9400094683 /* Account.swift in Sources */,
-				279283F32B0D2A8B00094683 /* AccountMenuButton.swift in Sources */,
-				279283F42B0D2A9000094683 /* TopicsTabState.swift in Sources */,
-				279283ED2B0D2A8B00094683 /* TagView.swift in Sources */,
-				279283DA2B0D2A6C00094683 /* PlaceholderView.swift in Sources */,
-				2792844C2B0D2AE600094683 /* PreviewContainer.swift in Sources */,
-				279284482B0D2ADB00094683 /* View+Size.swift in Sources */,
-				279283EC2B0D2A8B00094683 /* CommunityDetailState.swift in Sources */,
-				279283EB2B0D2A8B00094683 /* PostActionCodeView.swift in Sources */,
-				279284102B0D2AC000094683 /* SettingIcon.swift in Sources */,
-				279283F22B0D2A8B00094683 /* ViewByMenuButton.swift in Sources */,
-				2792840F2B0D2AC000094683 /* PrivacyPolicySection.swift in Sources */,
-				279284002B0D2AA000094683 /* SettingsTabRoot.swift in Sources */,
-				279283D52B0D2A6300094683 /* AppViewModifier.swift in Sources */,
-				279284442B0D2ADB00094683 /* JSONRawRepresentable.swift in Sources */,
-				2792843D2B0D2AD600094683 /* AppState.swift in Sources */,
-				279283DB2B0D2A6C00094683 /* StarterIntroCardView.swift in Sources */,
-				279284062B0D2AA800094683 /* SettingsTabState.swift in Sources */,
-				27A960022B11E58500638032 /* APIKeyManager.swift in Sources */,
-				279284432B0D2ADB00094683 /* EqualHeightHStackLayout.swift in Sources */,
-				279283E42B0D2A7E00094683 /* RecommendCommunity.swift in Sources */,
-				2792840A2B0D2AC000094683 /* OpenLinkType.swift in Sources */,
-				279283DC2B0D2A7600094683 /* TopicsTab.swift in Sources */,
-				279283E32B0D2A7E00094683 /* NewCommunity.swift in Sources */,
-				279283EE2B0D2A8B00094683 /* CategoryListView.swift in Sources */,
-				279283DF2B0D2A7E00094683 /* CommunityLabel.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		27EEA08229EFCD1B00ADA5BE /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -2069,6 +1346,21 @@
 				276F9F472A2A606600020B1B /* PostView.swift in Sources */,
 				27D219042A756E7900501849 /* Logger+Extension.swift in Sources */,
 				278E540D2A18E83000DCD159 /* TopicsTabRoot.swift in Sources */,
+				27E661312B0FCD3F00C8366C /* SupportSettingTab.swift in Sources */,
+				27E661352B0FCD5600C8366C /* ThemeSettingTab.swift in Sources */,
+				27E661262B0FC18000C8366C /* SettingView.swift in Sources */,
+				27E661382B0FD6C500C8366C /* PlusSettingTab.swift in Sources */,
+				2722B93F2B0C7A8B00D24617 /* ContentView.swift in Sources */,
+				2722B93D2B0C7A8B00D24617 /* ForumateApp.swift in Sources */,
+				27E661332B0FCD4900C8366C /* PrivacySettingTab.swift in Sources */,
+				27BC5EFF2B110D6900A64707 /* AcknowledgementsWindowView.swift in Sources */,
+				27E6612B2B0FC2E900C8366C /* GeneralSettingTab.swift in Sources */,
+				2728E0332B0D3A5B0074CDAC /* TopicsTab.swift in Sources */,
+				2722B92D2B0C7A5E00D24617 /* ContentView.swift in Sources */,
+				2722B92B2B0C7A5E00D24617 /* ForumateApp.swift in Sources */,
+				2728E02E2B0D395B0074CDAC /* SettingsTab.swift in Sources */,
+				279283CB2B0D29C900094683 /* ContentView.swift in Sources */,
+				279283C92B0D29C900094683 /* ForumateApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2083,132 +1375,12 @@
 		};
 		272605412A1A005C0018B908 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 27EEA08529EFCD1B00ADA5BE /* ForumateiOS */;
+			target = 27EEA08529EFCD1B00ADA5BE /* Forumate */;
 			targetProxy = 272605402A1A005C0018B908 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		2722B9332B0C7A5F00D24617 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 2728E02A2B0D343F0074CDAC /* Debug.xcconfig */;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = VB7MJ8R223;
-				ENABLE_PREVIEWS = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Forumate/ForumateTV/Info.plist;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.social-networking";
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UIUserInterfaceStyle = Automatic;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = top.kyleye.Forumate;
-				SDKROOT = appletvos;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 3;
-			};
-			name = Debug;
-		};
-		2722B9342B0C7A5F00D24617 /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 2728E02B2B0D343F0074CDAC /* Release.xcconfig */;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = VB7MJ8R223;
-				ENABLE_PREVIEWS = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Forumate/ForumateTV/Info.plist;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.social-networking";
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UIUserInterfaceStyle = Automatic;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = top.kyleye.Forumate;
-				SDKROOT = appletvos;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 3;
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
-		2722B9472B0C7A8C00D24617 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 2728E02A2B0D343F0074CDAC /* Debug.xcconfig */;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = VB7MJ8R223;
-				ENABLE_HARDENED_RUNTIME = YES;
-				ENABLE_INCOMING_NETWORK_CONNECTIONS = YES;
-				ENABLE_PREVIEWS = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Shared/Other/Info.plist;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.social-networking";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright ©️ 2023 YEXULEI. All rights reserved";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = top.kyleye.Forumate;
-				SDKROOT = macosx;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-			};
-			name = Debug;
-		};
-		2722B9482B0C7A8C00D24617 /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 2728E02B2B0D343F0074CDAC /* Release.xcconfig */;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = VB7MJ8R223;
-				ENABLE_HARDENED_RUNTIME = YES;
-				ENABLE_PREVIEWS = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Shared/Other/Info.plist;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.social-networking";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright ©️ 2023 YEXULEI. All rights reserved";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = top.kyleye.Forumate;
-				SDKROOT = macosx;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-			};
-			name = Release;
-		};
 		272605422A1A005C0018B908 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 2728E02A2B0D343F0074CDAC /* Debug.xcconfig */;
@@ -2269,7 +1441,7 @@
 				DEVELOPMENT_TEAM = VB7MJ8R223;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Shared/Other/Info.plist;
+				INFOPLIST_FILE = Sources/Forumate/Shared/Other/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "$(FORUMATE_APP_NAME)";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = top.kyleye.Forumate;
@@ -2300,7 +1472,7 @@
 				DEVELOPMENT_TEAM = VB7MJ8R223;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Shared/Other/Info.plist;
+				INFOPLIST_FILE = Sources/Forumate/Shared/Other/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "$(FORUMATE_APP_NAME)";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = top.kyleye.Forumate;
@@ -2318,61 +1490,6 @@
 				TARGETED_DEVICE_FAMILY = 4;
 				VALIDATE_PRODUCT = YES;
 				WATCHOS_DEPLOYMENT_TARGET = 27.0;
-			};
-			name = Release;
-		};
-		279283D32B0D29CA00094683 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 2728E02A2B0D343F0074CDAC /* Debug.xcconfig */;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = VB7MJ8R223;
-				ENABLE_PREVIEWS = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Shared/Other/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = top.kyleye.Forumate;
-				SDKROOT = xros;
-				SUPPORTED_PLATFORMS = "xros xrsimulator";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,7";
-			};
-			name = Debug;
-		};
-		279283D42B0D29CA00094683 /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 2728E02B2B0D343F0074CDAC /* Release.xcconfig */;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = VB7MJ8R223;
-				ENABLE_PREVIEWS = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Shared/Other/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = top.kyleye.Forumate;
-				SDKROOT = xros;
-				SUPPORTED_PLATFORMS = "xros xrsimulator";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,7";
-				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
@@ -2511,42 +1628,47 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 2728E02A2B0D343F0074CDAC /* Debug.xcconfig */;
 			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				"ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES[sdk=iphone*]" = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=appletv*]" = "App Icon & Top Shelf Image";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				"ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS[sdk=appletv*]" = NO;
 				CODE_SIGN_STYLE = Automatic;
+				"COMBINE_HIDPI_IMAGES[sdk=macosx*]" = YES;
 				CURRENT_PROJECT_VERSION = 1;
-				DEAD_CODE_STRIPPING = YES;
-				DEVELOPMENT_ASSET_PATHS = "\"Shared/Preview Content\"";
 				DEVELOPMENT_TEAM = VB7MJ8R223;
-				ENABLE_HARDENED_RUNTIME = YES;
+				"ENABLE_HARDENED_RUNTIME[sdk=iphone*]" = YES;
+				"ENABLE_HARDENED_RUNTIME[sdk=macosx*]" = YES;
+				"ENABLE_INCOMING_NETWORK_CONNECTIONS[sdk=macosx*]" = YES;
 				ENABLE_PREVIEWS = YES;
+				"GCC_C_LANGUAGE_STANDARD[sdk=appletv*]" = gnu17;
+				"GCC_C_LANGUAGE_STANDARD[sdk=macosx*]" = gnu17;
+				"GCC_C_LANGUAGE_STANDARD[sdk=xr*]" = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Shared/Other/Info.plist;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.social-networking";
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
-				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
-				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
-				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
-				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
-				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
-				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
-				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
-				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				INFOPLIST_FILE = Sources/Forumate/Shared/Other/Info.plist;
+				"INFOPLIST_FILE[sdk=appletv*]" = Sources/Forumate/tvOS/Info.plist;
+				"INFOPLIST_FILE[sdk=iphone*]" = Sources/Forumate/iOS/Info.plist;
+				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=appletv*]" = "public.app-category.social-networking";
+				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=iphone*]" = "public.app-category.social-networking";
+				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=macosx*]" = "public.app-category.social-networking";
+				"INFOPLIST_KEY_NSHumanReadableCopyright[sdk=macosx*]" = "Copyright ©️ 2023 YEXULEI. All rights reserved";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphone*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=appletv*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphone*]" = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				"LOCALIZATION_PREFERS_STRING_CATALOGS[sdk=appletv*]" = YES;
+				"LOCALIZATION_PREFERS_STRING_CATALOGS[sdk=macosx*]" = YES;
+				"LOCALIZATION_PREFERS_STRING_CATALOGS[sdk=xr*]" = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = top.kyleye.Forumate;
 				SDKROOT = auto;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx appletvos appletvsimulator xros xrsimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = "1,2,3,7";
 			};
 			name = Debug;
 		};
@@ -2554,66 +1676,54 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 2728E02B2B0D343F0074CDAC /* Release.xcconfig */;
 			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				"ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES[sdk=iphone*]" = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=appletv*]" = "App Icon & Top Shelf Image";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				"ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS[sdk=appletv*]" = NO;
 				CODE_SIGN_STYLE = Automatic;
+				"COMBINE_HIDPI_IMAGES[sdk=macosx*]" = YES;
 				CURRENT_PROJECT_VERSION = 1;
-				DEAD_CODE_STRIPPING = YES;
-				DEVELOPMENT_ASSET_PATHS = "\"Shared/Preview Content\"";
 				DEVELOPMENT_TEAM = VB7MJ8R223;
-				ENABLE_HARDENED_RUNTIME = YES;
+				"ENABLE_HARDENED_RUNTIME[sdk=iphone*]" = YES;
+				"ENABLE_HARDENED_RUNTIME[sdk=macosx*]" = YES;
 				ENABLE_PREVIEWS = YES;
+				"GCC_C_LANGUAGE_STANDARD[sdk=appletv*]" = gnu17;
+				"GCC_C_LANGUAGE_STANDARD[sdk=macosx*]" = gnu17;
+				"GCC_C_LANGUAGE_STANDARD[sdk=xr*]" = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Shared/Other/Info.plist;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.social-networking";
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
-				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
-				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
-				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
-				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
-				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
-				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
-				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
-				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				INFOPLIST_FILE = Sources/Forumate/Shared/Other/Info.plist;
+				"INFOPLIST_FILE[sdk=appletv*]" = Sources/Forumate/tvOS/Info.plist;
+				"INFOPLIST_FILE[sdk=iphone*]" = Sources/Forumate/iOS/Info.plist;
+				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=appletv*]" = "public.app-category.social-networking";
+				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=iphone*]" = "public.app-category.social-networking";
+				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=macosx*]" = "public.app-category.social-networking";
+				"INFOPLIST_KEY_NSHumanReadableCopyright[sdk=macosx*]" = "Copyright ©️ 2023 YEXULEI. All rights reserved";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphone*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=appletv*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphone*]" = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				"LOCALIZATION_PREFERS_STRING_CATALOGS[sdk=appletv*]" = YES;
+				"LOCALIZATION_PREFERS_STRING_CATALOGS[sdk=macosx*]" = YES;
+				"LOCALIZATION_PREFERS_STRING_CATALOGS[sdk=xr*]" = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = top.kyleye.Forumate;
 				SDKROOT = auto;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx appletvos appletvsimulator xros xrsimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = "1,2,3,7";
+				"VALIDATE_PRODUCT[sdk=appletv*]" = YES;
+				"VALIDATE_PRODUCT[sdk=xr*]" = YES;
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		2722B9352B0C7A5F00D24617 /* Build configuration list for PBXNativeTarget "ForumateTV" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				2722B9332B0C7A5F00D24617 /* Debug */,
-				2722B9342B0C7A5F00D24617 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		2722B9462B0C7A8C00D24617 /* Build configuration list for PBXNativeTarget "ForumateMac" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				2722B9472B0C7A8C00D24617 /* Debug */,
-				2722B9482B0C7A8C00D24617 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		272605442A1A005C0018B908 /* Build configuration list for PBXNativeTarget "ForumateTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -2632,15 +1742,6 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		279283D22B0D29CA00094683 /* Build configuration list for PBXNativeTarget "ForumateVision" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				279283D32B0D29CA00094683 /* Debug */,
-				279283D42B0D29CA00094683 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		27EEA08129EFCD1B00ADA5BE /* Build configuration list for PBXProject "Forumate" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -2650,7 +1751,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		27EEA09529EFCD1C00ADA5BE /* Build configuration list for PBXNativeTarget "ForumateiOS" */ = {
+		27EEA09529EFCD1C00ADA5BE /* Build configuration list for PBXNativeTarget "Forumate" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				27EEA09629EFCD1C00ADA5BE /* Debug */,
@@ -2756,120 +1857,6 @@
 			package = 2754829D2AAD8D980050E65D /* XCRemoteSwiftPackageReference "SDWebImageSwiftUI" */;
 			productName = SDWebImageSwiftUI;
 		};
-		279284512B0D2BAD00094683 /* HtmlText */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = HtmlText;
-		};
-		279284532B0D2BAD00094683 /* Flow */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 273AFBC42A1A3DFD00DD08F5 /* XCRemoteSwiftPackageReference "SwiftUI-Flow" */;
-			productName = Flow;
-		};
-		279284552B0D2BAD00094683 /* AcknowKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 273AFBDC2A1A8CF100DD08F5 /* XCRemoteSwiftPackageReference "AcknowKit" */;
-			productName = AcknowKit;
-		};
-		279284572B0D2BAD00094683 /* DiscourseKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = DiscourseKit;
-		};
-		2792845B2B0D2BAD00094683 /* SimpleToast */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 270CD6792AA228D5004DBD1D /* XCRemoteSwiftPackageReference "SimpleToast" */;
-			productName = SimpleToast;
-		};
-		2792845D2B0D2BFF00094683 /* SDWebImageSwiftUI */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 2754829D2AAD8D980050E65D /* XCRemoteSwiftPackageReference "SDWebImageSwiftUI" */;
-			productName = SDWebImageSwiftUI;
-		};
-		2792845F2B0D2BFF00094683 /* SDWebImageSVGCoder */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 27AFDC932AADB22A0040C4F1 /* XCRemoteSwiftPackageReference "SDWebImageSVGCoder" */;
-			productName = SDWebImageSVGCoder;
-		};
-		279284612B0D2C0A00094683 /* LoremSwiftum */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 27FDBEA42AADE9B600A3448C /* XCRemoteSwiftPackageReference "LoremSwiftum" */;
-			productName = LoremSwiftum;
-		};
-		279284632B0D2C6600094683 /* HtmlText */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = HtmlText;
-		};
-		279284652B0D2C6600094683 /* Flow */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 273AFBC42A1A3DFD00DD08F5 /* XCRemoteSwiftPackageReference "SwiftUI-Flow" */;
-			productName = Flow;
-		};
-		279284672B0D2C6600094683 /* AcknowKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 273AFBDC2A1A8CF100DD08F5 /* XCRemoteSwiftPackageReference "AcknowKit" */;
-			productName = AcknowKit;
-		};
-		279284692B0D2C6600094683 /* DiscourseKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = DiscourseKit;
-		};
-		2792846B2B0D2C6600094683 /* SimpleToast */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 270CD6792AA228D5004DBD1D /* XCRemoteSwiftPackageReference "SimpleToast" */;
-			productName = SimpleToast;
-		};
-		2792846D2B0D2C6600094683 /* SDWebImageSwiftUI */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 2754829D2AAD8D980050E65D /* XCRemoteSwiftPackageReference "SDWebImageSwiftUI" */;
-			productName = SDWebImageSwiftUI;
-		};
-		2792846F2B0D2C6600094683 /* SDWebImageSVGCoder */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 27AFDC932AADB22A0040C4F1 /* XCRemoteSwiftPackageReference "SDWebImageSVGCoder" */;
-			productName = SDWebImageSVGCoder;
-		};
-		279284712B0D2C6600094683 /* LoremSwiftum */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 27FDBEA42AADE9B600A3448C /* XCRemoteSwiftPackageReference "LoremSwiftum" */;
-			productName = LoremSwiftum;
-		};
-		279284732B0D2C8500094683 /* HtmlText */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = HtmlText;
-		};
-		279284752B0D2C8500094683 /* Flow */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 273AFBC42A1A3DFD00DD08F5 /* XCRemoteSwiftPackageReference "SwiftUI-Flow" */;
-			productName = Flow;
-		};
-		279284772B0D2C8500094683 /* AcknowKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 273AFBDC2A1A8CF100DD08F5 /* XCRemoteSwiftPackageReference "AcknowKit" */;
-			productName = AcknowKit;
-		};
-		279284792B0D2C8500094683 /* DiscourseKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = DiscourseKit;
-		};
-		2792847B2B0D2C8500094683 /* SimpleToast */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 270CD6792AA228D5004DBD1D /* XCRemoteSwiftPackageReference "SimpleToast" */;
-			productName = SimpleToast;
-		};
-		2792847D2B0D2C8500094683 /* SDWebImageSwiftUI */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 2754829D2AAD8D980050E65D /* XCRemoteSwiftPackageReference "SDWebImageSwiftUI" */;
-			productName = SDWebImageSwiftUI;
-		};
-		2792847F2B0D2C8500094683 /* SDWebImageSVGCoder */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 27AFDC932AADB22A0040C4F1 /* XCRemoteSwiftPackageReference "SDWebImageSVGCoder" */;
-			productName = SDWebImageSVGCoder;
-		};
-		279284812B0D2C8500094683 /* LoremSwiftum */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 27FDBEA42AADE9B600A3448C /* XCRemoteSwiftPackageReference "LoremSwiftum" */;
-			productName = LoremSwiftum;
-		};
 		27AFDC942AADB2380040C4F1 /* SDWebImageSVGCoder */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 27AFDC932AADB22A0040C4F1 /* XCRemoteSwiftPackageReference "SDWebImageSVGCoder" */;
@@ -2894,16 +1881,6 @@
 			productName = Flow;
 		};
 		27DFFCEC2A2B1EFF005661BD /* LookInsideServer */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 27DFFCEB2A2B1EFF005661BD /* XCRemoteSwiftPackageReference "LookInside-Release" */;
-			productName = LookInsideServer;
-		};
-		27DFFCEE2A2B1EFF005661BD /* LookInsideServer */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 27DFFCEB2A2B1EFF005661BD /* XCRemoteSwiftPackageReference "LookInside-Release" */;
-			productName = LookInsideServer;
-		};
-		27DFFCF02A2B1EFF005661BD /* LookInsideServer */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 27DFFCEB2A2B1EFF005661BD /* XCRemoteSwiftPackageReference "LookInside-Release" */;
 			productName = LookInsideServer;
