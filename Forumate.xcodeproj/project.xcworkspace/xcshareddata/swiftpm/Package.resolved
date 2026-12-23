@@ -1,5 +1,5 @@
 {
-  "originHash" : "543893f5a5eefd67cafb2a05a077309cc3bb24820f9c47a0153568c2076deb12",
+  "originHash" : "f6f11c333148b10c8ad6e2efd82ca5c408a745f11604371e672d40cc7db9da99",
   "pins" : [
     {
       "identity" : "acknowkit",
@@ -20,66 +20,12 @@
       }
     },
     {
-      "identity" : "loremswiftum",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/lukaskubanek/LoremSwiftum.git",
-      "state" : {
-        "branch" : "master",
-        "revision" : "4b26c1d946f8fbb76c2a8d4e701ba099cab7b79d"
-      }
-    },
-    {
-      "identity" : "sdwebimage",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/SDWebImage/SDWebImage.git",
-      "state" : {
-        "revision" : "2de3a496eaf6df9a1312862adcfd54acd73c39c0",
-        "version" : "5.21.7"
-      }
-    },
-    {
-      "identity" : "sdwebimagesvgcoder",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/SDWebImage/SDWebImageSVGCoder.git",
-      "state" : {
-        "revision" : "85b5d58ad02c207c496fa34426dc6560d6ae32f0",
-        "version" : "1.8.0"
-      }
-    },
-    {
-      "identity" : "sdwebimageswiftui",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/SDWebImage/SDWebImageSwiftUI.git",
-      "state" : {
-        "revision" : "0e331457ca9af2f0b08bcaa138a91ffb907b004f",
-        "version" : "3.1.4"
-      }
-    },
-    {
-      "identity" : "simpletoast",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/sanzaru/SimpleToast.git",
-      "state" : {
-        "revision" : "4ce5fa4a3412642e15aa09d4b5f3a58a5516cd44",
-        "version" : "0.12.0"
-      }
-    },
-    {
       "identity" : "swift-http-types",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-http-types.git",
       "state" : {
         "revision" : "622ede3abceeb0e842ff67f711a945042e6b911f",
         "version" : "1.9.0"
-      }
-    },
-    {
-      "identity" : "swiftui-flow",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/tevelee/SwiftUI-Flow.git",
-      "state" : {
-        "revision" : "733c317daaf900d1bb513bcdc70f463ccb9180ef",
-        "version" : "1.7.0"
       }
     }
   ],

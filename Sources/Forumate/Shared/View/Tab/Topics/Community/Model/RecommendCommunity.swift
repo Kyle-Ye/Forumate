@@ -51,16 +51,12 @@ extension [RecommendCommunity] {
         .init("Rust Internals", "https://internals.rust-lang.org", .lang),
         .init("Discourse Meta", "https://meta.discourse.org", .other),
         .init("OpenAI Developer Forum", "https://community.openai.com", .ai),
-        .init("Figma Community Forum", "https://forum.figma.com", .design),
         .init("Netlify Support Forums", "https://answers.netlify.com", .web),
     ]
     
-    static let recommended: [RecommendCommunity] = [RecommendCommunity.Kind: [RecommendCommunity]](
-        grouping: all,
-        by: \.kind
-    )
-    .compactMapValues { $0.randomElement() }
-    .reduce(into: [RecommendCommunity]()) { partialResult, element in
-        partialResult.append(element.value)
-    }
+    /// One community of each kind, in the order of ``all``.
+    static let recommended: [RecommendCommunity] = {
+        let picks = Dictionary(grouping: all, by: \.kind).compactMapValues { $0.randomElement()?.id }
+        return all.filter { picks[$0.kind] == $0.id }
+    }()
 }

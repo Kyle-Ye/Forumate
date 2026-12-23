@@ -7,7 +7,7 @@
 
 import Foundation
 
-public struct Topic: Codable, Hashable {
+public struct Topic: Codable, Hashable, Identifiable {
     public let id: Int
     /// `nil` for private messages
     public let categoryID: Int?

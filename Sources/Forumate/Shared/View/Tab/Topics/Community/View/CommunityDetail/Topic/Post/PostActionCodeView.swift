@@ -10,39 +10,29 @@ import HtmlText
 import SwiftUI
 
 struct PostActionCodeView: View {
+    @Environment(CommunityDetailState.self) private var state
     let post: Post
-    
+
     var body: some View {
         VStack(alignment: .leading) {
             HStack {
-                Image(systemName: iconName).imageScale(.large)
-                AsyncImage(url: state.avatarURL(for: post)) { image in
-                    image.resizable()
-                        .aspectRatio(contentMode: .fit)
-                } placeholder: {
-                    Color.gray
+                if let iconName {
+                    Image(systemName: iconName)
+                        .imageScale(.large)
                 }
-                .clipShape(Circle())
-                .frame(width: smallAvatarSize, height: smallAvatarSize)
-                .padding(.horizontal, padding)
-                text.textCase(.uppercase)
+                AvatarView(url: state.avatarURL(for: post), size: 20)
+                text
+                    .textCase(.uppercase)
                     .bold()
-                Spacer()
             }
-            .foregroundStyle(.gray)
-            // FIXME: The link may be relative to the community host. (eg. "/t/30038")
-            AttributedText(rawHtml: post.cooked)
+            .foregroundStyle(.secondary)
+            if !post.cooked.isEmpty {
+                HtmlText(post.cooked, baseURL: state.community.host)
+            }
         }
     }
-    
-    @EnvironmentObject private var state: CommunityDetailState
 
-    @ScaledMetric
-    private var smallAvatarSize = 20
-
-    private var padding: Double { 2 }
-    
-    private var iconName: String {
+    private var iconName: String? {
         if post.isPinned {
             "pin.fill"
         } else if post.isClosed {
@@ -50,10 +40,10 @@ struct PostActionCodeView: View {
         } else if post.isSplit {
             "arrow.triangle.branch"
         } else {
-            ""
+            nil
         }
     }
-    
+
     private var text: Text {
         if post.isPinned {
             Text("Pinned \(post.createdAt.formattedText)")
@@ -62,7 +52,7 @@ struct PostActionCodeView: View {
         } else if post.isSplit {
             Text("Split this topic \(post.createdAt.formattedText)")
         } else {
-            Text("\(post.createdAt.formattedText)")
+            post.createdAt.formattedText
         }
     }
 }
@@ -115,8 +105,5 @@ struct PostActionCodeView: View {
         Divider()
         PostActionCodeView(post: splitPost)
     }
-    .environmentObject(CommunityDetailState(community: .swift))
-    #if os(iOS) || os(macOS)
-        .environment(ThemeManager())
-    #endif
+    .environment(CommunityDetailState(community: .swift))
 }

@@ -8,43 +8,39 @@
 import SwiftUI
 
 struct ViewByMenuButton: View {
-    @EnvironmentObject private var state: CommunityDetailState
+    @Environment(CommunityDetailState.self) private var state
 
     var body: some View {
-        #if os(iOS) || os(visionOS) || os(macOS) || os(tvOS)
-        Menu {
-            Picker(selection: $state.viewByType) {
-                ForEach(CommunityDetailState.ViewByType.allCases, id: \.rawValue) { type in
-                    Text(type.rawValue.capitalized).tag(type)
-                }
-            } label: {
-                Text("View By Type")
-            }
-        } label: {
-            Image(systemName: "line.3.horizontal.decrease.circle.fill")
-                .symbolRenderingMode(.hierarchical)
-        }
-        #elseif os(watchOS)
-        Picker(selection: $state.viewByType) {
-            ForEach(CommunityDetailState.ViewByType.allCases, id: \.rawValue) { type in
-                Text(type.rawValue.capitalized).tag(type)
-            }
-        } label: {
-            Label {
-                Text("View By Type")
-            } icon: {
-                Image(systemName: "line.3.horizontal.decrease.circle.fill")
+        @Bindable var state = state
+        let picker = Picker("View By Type", systemImage: "line.3.horizontal.decrease", selection: $state.viewByType) {
+            ForEach(CommunityDetailState.ViewByType.allCases, id: \.self) { type in
+                Text(type.title).tag(type)
             }
         }
-        .pickerStyle(.navigationLink)
+        #if os(watchOS)
+        picker.pickerStyle(.navigationLink)
         #else
-        EmptyView()
+        Menu("View By Type", systemImage: "line.3.horizontal.decrease") {
+            picker.pickerStyle(.inline)
+        }
         #endif
+    }
+}
+
+extension CommunityDetailState.ViewByType {
+    var title: LocalizedStringKey {
+        switch self {
+        case .categories: "Categories"
+        case .latest: "Latest"
+        case .top: "Top"
+        case .new: "New"
+        case .unread: "Unread"
+        case .bookmarks: "Bookmarks"
+        }
     }
 }
 
 #Preview {
     ViewByMenuButton()
-        .buttonStyle(.borderedProminent)
-        .environmentObject(CommunityDetailState(community: .swift))
+        .environment(CommunityDetailState(community: .swift))
 }

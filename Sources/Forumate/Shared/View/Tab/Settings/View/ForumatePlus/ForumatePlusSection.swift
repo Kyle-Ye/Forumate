@@ -32,12 +32,12 @@ struct ForumatePlusSection: View {
                 }
             }
             Section {
-                Text("App Icon Replacement") + Text(verbatim: " *")
-                Text("Theme Color Customization") + Text(verbatim: " *")
+                Text("\(Text("App Icon Replacement")) *")
+                Text("\(Text("Theme Color Customization")) *")
             } header: {
                 Text("Exclusive features")
             } footer: {
-                Text(verbatim: "* ") + Text("Only avaiable on supported platforms")
+                Text("* \(Text("Only avaiable on supported platforms"))")
             }
             Section {
                 Text("Forumate's most feature is free and its source code is avaiable on GitHub.")
@@ -85,7 +85,7 @@ struct ForumatePlusSectionSheet: View {
                 dismiss()
             }
         }
-        #if canImport(AppKit)
+        #if os(macOS)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
                 Button {
@@ -100,15 +100,13 @@ struct ForumatePlusSectionSheet: View {
 }
 
 #Preview {
-    @State var plusManager = PlusManager()
-    return NavigationStack {
+    NavigationStack {
         ForumatePlusSection()
     }
-    .environment(plusManager)
+    .environment(PlusManager())
 }
 
 #Preview("Sheet") {
-    @State var plusManager = PlusManager()
-    return ForumatePlusSectionSheet()
-        .environment(plusManager)
+    ForumatePlusSectionSheet()
+        .environment(PlusManager())
 }

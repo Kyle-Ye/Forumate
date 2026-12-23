@@ -6,31 +6,26 @@
 //
 
 import DiscourseKit
-import Flow
 import SwiftUI
 
 struct TopicDetail: View {
-    @EnvironmentObject private var appState: AppState
-    @EnvironmentObject private var state: CommunityDetailState
-    
+    @Environment(CommunityDetailState.self) private var state
     #if os(iOS) || os(visionOS) || os(macOS)
     @Environment(\.supportsMultipleWindows) private var supportsMultipleWindows
     @Environment(\.openWindow) private var openWindow
-    @Environment(\.openURL) private var openURL
-    private var topicURL: URL {
-        state.community.host.appending(components: "t", topic.id.description)
-    }
     #endif
-    @State var topic: Topic
-    
+    @State private var loadFailed = false
+    let topicID: Topic.ID
+
     var body: some View {
+        let topic = state.topic(for: topicID)
         ScrollView {
             LazyVStack(alignment: .leading) {
-                categoryInfo
-                titleInfo
-                tagInfo
-                if let postStream = topic.postStream {
-                    ForEach(postStream.posts, id: \.id) { post in
+                if let topic {
+                    header(topic)
+                }
+                if let posts = topic?.postStream?.posts {
+                    ForEach(posts) { post in
                         Divider().padding(.vertical)
                         if post.actionCode.isEmpty {
                             PostView(post: post)
@@ -38,37 +33,33 @@ struct TopicDetail: View {
                             PostActionCodeView(post: post)
                         }
                     }
+                    #if os(tvOS)
+                    .focusable()
+                    #endif
+                } else {
+                    LoadingRow(failed: loadFailed, retry: load)
                 }
             }
             .padding(.horizontal)
         }
-        .navigationTitle("\(topic.replyCount) Replies")
+        #if !os(tvOS)
+        .navigationTitle(topic.map { Text("\(max($0.postsCount - 1, 0)) Replies") } ?? Text(verbatim: ""))
+        #endif
         #if os(iOS) || os(visionOS) || os(watchOS)
             .navigationBarTitleDisplayMode(.inline)
         #endif
-            .task {
-                if topic.postStream == nil,
-                   let newTopic = try? await state.fetchTopicDetail(id: topic.id) {
-                    await MainActor.run {
-                        topic = newTopic
-                    }
-                }
-            }
+            .task { await load() }
         #if os(iOS) || os(visionOS) || os(macOS)
             .toolbar(id: "topic") {
                 if supportsMultipleWindows {
                     ToolbarItem(id: "openWindow", placement: .secondaryAction) {
-                        Button {
-                            openWindow(value: TopicDetailWindowModel(topic: topic, communityID: state.community.persistentModelID))
-                        } label: {
-                            Label("Open In New Window", systemImage: "macwindow.badge.plus")
+                        Button("Open In New Window", systemImage: "macwindow.badge.plus") {
+                            openWindow(value: TopicRoute(communityID: state.community.id, topicID: topicID))
                         }
                     }
                 }
                 ToolbarItem(id: "openLink", placement: .secondaryAction) {
-                    Button {
-                        openURL(topicURL)
-                    } label: {
+                    Link(destination: state.url(forTopic: topicID)) {
                         Label("Open Topic's Link", systemImage: "link")
                     }
                 }
@@ -76,65 +67,40 @@ struct TopicDetail: View {
             }
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
-                    ShareLink(item: topicURL)
+                    ShareLink(item: state.url(forTopic: topicID))
                 }
             }
-        #if os(iOS)
-            .toolbarRole(.browser)
         #endif
-        #endif
-    }
-    
-    @ViewBuilder
-    var categoryInfo: some View {
-        if let category = state.category(appState: appState, for: topic.categoryID) {
-            CategoryText(category: category)
-                .lineLimit(1)
-                .foregroundStyle(.secondary)
-                .padding(.bottom)
-        }
-    }
-    
-    func getTopicTitle(_ topic: Topic) -> Text {
-        var images: [String] = []
-        if topic.closed {
-            images.append("lock.fill")
-        }
-        if topic.pinned || topic.pinnedGlobally {
-            images.append("pin.fill")
-        }
-        return images.reduce(Text("")) { partialResult, image in
-            partialResult + Text(Image(systemName: image))
-        } + Text(topic.title)
     }
 
-    var titleInfo: some View {
-        getTopicTitle(topic)
-            .bold()
-            .font(.title)
-    }
-    
-    var tagInfo: some View {
-        HFlow(spacing: 2) {
-            ForEach(topic.tags, id: \.self) { tag in
-                TagView(tag.name)
+    private func header(_ topic: Topic) -> some View {
+        VStack(alignment: .leading) {
+            if let category = state.category(for: topic.categoryID) {
+                CategoryText(category: category)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
             }
+            TopicTitleText(topic: topic)
+                .font(.title)
+                .bold()
+            TopicTagsText(tags: topic.tags)
+        }
+    }
+
+    private func load() async {
+        loadFailed = false
+        do {
+            try await state.updateTopicDetail(id: topicID)
+        } catch {
+            loadFailed = !Task.isCancelled
         }
     }
 }
 
-struct TopicDetail_Previews: PreviewProvider {
-    static var previews: some View {
-        Group {
-            NavigationStack {
-                TopicDetail(topic: .detail(for: 2))
-            }
-            NavigationStack {
-                TopicDetail(topic: .detail(for: 8))
-            }
-        }
-        .environmentObject(AppState())
-        .environmentObject(TopicsTabState())
-        .environmentObject(CommunityDetailState(community: .swift))
+#Preview {
+    NavigationStack {
+        TopicDetail(topicID: 8)
     }
+    .environment(CommunityDetailState(community: .swift))
+    .environment(ThemeManager())
 }

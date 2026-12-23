@@ -7,7 +7,7 @@
 
 import Foundation
 
-public struct Post: Codable, Hashable {
+public struct Post: Codable, Hashable, Identifiable {
     public let id: Int
     public let name: String?
     public let username: String

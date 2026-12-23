@@ -7,28 +7,6 @@
 
 import SwiftUI
 
-#if os(macOS)
-extension NSColor {
-    convenience init?(hex string: String, opacity: Double = 1.0) {
-        if let color = Color(hex: string, opacity: opacity) {
-            self.init(color)
-        } else {
-            return nil
-        }
-    }
-}
-#else
-extension UIColor {
-    convenience init?(hex string: String, opacity: Double = 1.0) {
-        if let color = Color(hex: string, opacity: opacity) {
-            self.init(color)
-        } else {
-            return nil
-        }
-    }
-}
-#endif
-
 extension Color {
     init?(hex string: String, opacity: Double = 1.0) {
         // Remove the prefix
@@ -87,5 +65,16 @@ extension Color {
             blue: Double((rgba & 0xFF00) >> 8) / 255.0,
             opacity: Double(rgba & 0xFF) / 255.0
         )
+    }
+
+    /// The color in sRGB as `RRGGBBAA`, readable by ``init(hex:opacity:)``.
+    var hexRGBA: String {
+        let resolved = resolve(in: EnvironmentValues())
+        return [resolved.red, resolved.green, resolved.blue, resolved.opacity]
+            .map { component in
+                let value = Int((min(max(component, 0), 1) * 255).rounded())
+                return (value < 16 ? "0" : "") + String(value, radix: 16, uppercase: true)
+            }
+            .joined()
     }
 }

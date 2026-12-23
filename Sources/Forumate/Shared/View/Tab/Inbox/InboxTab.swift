@@ -9,12 +9,10 @@ import SwiftUI
 
 struct InboxTab: View {
     var body: some View {
-        Text("TODO")
+        ContentUnavailableView("Unimplemented Feature", systemImage: "tray")
     }
 }
 
-struct InboxTab_Previews: PreviewProvider {
-    static var previews: some View {
-        InboxTab()
-    }
+#Preview {
+    InboxTab()
 }

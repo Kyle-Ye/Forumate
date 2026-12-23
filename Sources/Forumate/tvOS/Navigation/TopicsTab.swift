@@ -1,35 +1,40 @@
 //
 //  TopicsTab.swift
-//  ForumateTV
+//  Forumate
 //
 //  Created by Kyle on 2023/11/22.
 //
 
 import SwiftUI
 
+/// tvOS can't move focus into the sidebar of a split view inside a tab, so columns are presented as a stack.
 struct TopicsTab: View {
-    @StateObject var tabState = TopicsTabState()
+    @Environment(AppState.self) private var appState
+    @State private var tabState = TopicsTabState()
 
     var body: some View {
-        TopicsTabRoot()
-            .environmentObject(tabState)
-            .navigationDestination(item: $tabState.selectedCommunity) { community in
-                CommunityDetail(community: community)
-                    .navigationDestination(for: Category.self) { category in
-                        CategoryDetail(category: category)
-                            .environmentObject(CommunityDetailState(community: community))
+        NavigationStack(path: $tabState.stackPath) {
+            TopicsTabRoot()
+                .navigationDestination(for: TopicsTabState.Destination.self) { destination in
+                    if let community = tabState.selectedCommunity {
+                        Group {
+                            switch destination {
+                            case .community: CommunityDetail()
+                            case let .category(category): CategoryDetail(category: category)
+                            case let .topic(route): TopicDetail(topicID: route.topicID)
+                            }
+                        }
+                        .environment(appState.state(for: community))
                     }
-                    .navigationDestination(item: $tabState.selectedTopic) { topic in
-                        TopicDetail(topic: topic)
-                            .environmentObject(CommunityDetailState(community: community))
-                            .id(topic.id)
-                    }
-                    .id(community.id)
-            }
+                }
+        }
+        .environment(tabState)
     }
 }
 
 #Preview {
     TopicsTab()
-        .environmentObject(AppState())
+        .environment(AppState())
+        .environment(ThemeManager())
+        .modelContainer(previewContainer)
 }

@@ -36,8 +36,8 @@ struct GeneralSection: View {
         Form {
             Section {
                 Picker("Default View By Type", selection: $defaultViewByType) {
-                    ForEach(CommunityDetailState.ViewByType.allCases, id: \.rawValue) { type in
-                        Text(type.rawValue.capitalized).tag(type)
+                    ForEach(CommunityDetailState.ViewByType.allCases, id: \.self) { type in
+                        Text(type.title).tag(type)
                     }
                 }
             } header: {
@@ -92,7 +92,7 @@ struct GeneralSection: View {
             #endif
         }
         .formStyle(.grouped)
-        .pickerStyleType(PickerStyleTypeSetting.value)
+        .pickerStyleType(pickerStyle)
     }
 }
 

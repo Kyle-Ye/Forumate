@@ -57,8 +57,8 @@ struct StarterIntro: View {
 }
 
 #Preview("Sheet") {
-    @State var present = true
-    return Button("Show Starter Intro") {
+    @Previewable @State var present = true
+    Button("Show Starter Intro") {
         present.toggle()
     }
     .sheet(isPresented: $present) {
