@@ -25,6 +25,10 @@ struct TopicRows: View {
             NavigationLink(value: route) {
                 TopicLabel(topic: topic, showCategory: showCategory)
             }
+            #if os(iOS)
+            .navigationLinkIndicatorVisibility(.hidden)
+            .readingListRow(divider: topic.id != topics.last?.id, bottom: 14)
+            #endif
             #if os(iOS) || os(visionOS) || os(macOS)
             .modifier(TopicContextMenu(route: route))
             #endif
@@ -32,6 +36,36 @@ struct TopicRows: View {
         }
     }
 }
+
+#if os(iOS)
+// A plain List adds a top rule and a full-point separator. Use only the
+// bottom edge between rows, scaled to one physical pixel on any display.
+private struct ReadingListRow: ViewModifier {
+    @Environment(\.pixelLength) private var pixelLength
+    @Environment(\.colorScheme) private var colorScheme
+    let divider: Bool
+    let bottom: CGFloat
+
+    func body(content: Content) -> some View {
+        content
+            .listRowInsets(EdgeInsets(top: 15, leading: 18, bottom: bottom, trailing: 18))
+            .listRowSeparator(.hidden)
+            .listRowBackground(Color.clear.overlay(alignment: .bottom) {
+                if divider {
+                    Color(rgb: colorScheme == .dark ? 0x323235 : 0xE5E5EA)
+                        .frame(height: pixelLength)
+                        .padding(.horizontal, 18)
+                }
+            })
+    }
+}
+
+extension View {
+    func readingListRow(divider: Bool, bottom: CGFloat = 15) -> some View {
+        modifier(ReadingListRow(divider: divider, bottom: bottom))
+    }
+}
+#endif
 
 #if os(iOS) || os(visionOS) || os(macOS)
 private struct TopicContextMenu: ViewModifier {

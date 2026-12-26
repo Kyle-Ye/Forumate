@@ -78,3 +78,18 @@ extension Color {
             .joined()
     }
 }
+
+#if os(iOS)
+extension Color {
+    static let readingSecondary = readingColor(light: 0x6E6E73, dark: 0xB5B5BF)
+    static let readingTag = readingColor(light: 0x65656B, dark: 0xB5B5BF)
+    static let readingError = readingColor(light: 0xB42323, dark: 0xFF807B)
+
+    private static func readingColor(light: UInt32, dark: UInt32) -> Color {
+        Color(uiColor: UIColor { traits in
+            if traits.accessibilityContrast == .high { return .label }
+            return UIColor(Color(rgb: traits.userInterfaceStyle == .dark ? dark : light))
+        })
+    }
+}
+#endif

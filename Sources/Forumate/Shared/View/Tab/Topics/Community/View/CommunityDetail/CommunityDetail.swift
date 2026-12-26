@@ -5,70 +5,117 @@
 //  Created by Kyle on 2023/5/20.
 //
 
-import DiscourseKit
 import SwiftUI
 
 struct CommunityDetail: View {
     @Environment(TopicsTabState.self) private var tabState
     @Environment(CommunityDetailState.self) private var state
-    @State private var loadFailed = false
+    @State private var categoriesFailed = false
+    @State private var topicsFailed = false
 
     var body: some View {
         @Bindable var tabState = tabState
         List(selection: $tabState.selectedTopic) {
+            if hasRefreshError {
+                RefreshErrorRow(retry: load)
+            }
             switch state.viewByType {
             case .categories:
-                Section("Categories") {
+                Section {
                     if let categories = state.categories {
-                        CategoryRows(categories: categories)
+                        if categories.isEmpty {
+                            ContentUnavailableView("No Categories", systemImage: "square.grid.2x2")
+                        } else {
+                            CategoryRows(categories: categories)
+                        }
                     } else {
-                        LoadingRow(failed: loadFailed, retry: load)
+                        LoadingRow(failed: categoriesFailed, retry: loadCategories, label: "Categories")
+                    }
+                } header: {
+                    #if !os(iOS)
+                    Text("Categories")
+                    #endif
+                }
+                if state.latestTopics != nil || topicsFailed || state.categories != nil {
+                    Section("Latest Topics") {
+                        #if os(iOS)
+                        latestTopics(showCategory: true)
+                        #else
+                        latestTopics(showCategory: false)
+                        #endif
                     }
                 }
-                latestTopics(showCategory: false)
             case .latest:
+                #if os(iOS)
                 latestTopics(showCategory: true)
+                #else
+                Section("Latest Topics") { latestTopics(showCategory: true) }
+                #endif
+            #if !os(iOS)
             case .top, .new, .unread, .bookmarks:
                 ContentUnavailableView("Unimplemented Feature", systemImage: "hammer")
+            #endif
             }
         }
         #if !os(watchOS) && !os(tvOS)
         .listStyle(.plain)
         #endif
         .navigationTitle(state.community.title)
-        #if os(iOS) || os(visionOS)
-            .navigationBarTitleDisplayMode(.inline)
+        #if os(iOS)
+        .navigationBarTitleDisplayMode(.large)
+        #elseif os(visionOS)
+        .navigationBarTitleDisplayMode(.inline)
         #endif
-            .toolbar {
-//                #if !os(macOS)
-//                AccountMenuButton()
-//                #endif
-                ViewByMenuButton()
-            }
-            .task { await load() }
+        .toolbar { ViewByMenuButton() }
+        .task {
+            // Returning from a thread should not re-rank the list under the reader.
+            if state.categories == nil || state.latestTopics == nil { await load() }
+        }
         #if !os(tvOS)
-            .refreshable { await load() }
+        .refreshable { await load() }
         #endif
     }
 
+    private var hasRefreshError: Bool {
+        (categoriesFailed && (state.categories != nil || state.viewByType == .latest))
+            || (topicsFailed && state.latestTopics != nil)
+    }
+
+    @ViewBuilder
     private func latestTopics(showCategory: Bool) -> some View {
-        Section("Latest Topics") {
-            if let topics = state.latestTopics {
-                TopicRows(topics: topics, showCategory: showCategory)
+        if let topics = state.latestTopics {
+            if topics.isEmpty {
+                ContentUnavailableView("No Topics", systemImage: "doc.text.image")
             } else {
-                LoadingRow(failed: loadFailed, retry: load)
+                TopicRows(topics: topics, showCategory: showCategory)
             }
+        } else {
+            LoadingRow(failed: topicsFailed, retry: loadTopics, label: "Latest Topics")
         }
     }
 
     private func load() async {
-        loadFailed = false
+        // A failed category request must not cancel the independently useful topic list.
+        async let categories: Void = loadCategories()
+        async let topics: Void = loadTopics()
+        _ = await (categories, topics)
+    }
+
+    private func loadCategories() async {
+        categoriesFailed = false
         do {
-            async let categories: Void = state.updateCategories()
-            async let topics: Void = state.updateLatestTopics()
-            _ = try await (categories, topics)
+            try await state.updateCategories()
         } catch {
-            loadFailed = !Task.isCancelled
+            categoriesFailed = !Task.isCancelled
+        }
+    }
+
+    private func loadTopics() async {
+        topicsFailed = false
+        do {
+            try await state.updateLatestTopics()
+        } catch {
+            topicsFailed = !Task.isCancelled
         }
     }
 }

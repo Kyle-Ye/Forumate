@@ -17,7 +17,22 @@ struct ViewByMenuButton: View {
                 Text(type.title).tag(type)
             }
         }
-        #if os(watchOS)
+        #if os(iOS)
+        Menu {
+            picker.pickerStyle(.inline)
+        } label: {
+            HStack(spacing: 5) {
+                Text(state.viewByType.title).font(.subheadline.weight(.semibold))
+                Image(systemName: "chevron.down").font(.caption.weight(.semibold))
+                    .accessibilityHidden(true)
+            }
+            .fixedSize(horizontal: true, vertical: false)
+            .frame(minWidth: 44, minHeight: 44)
+            .foregroundStyle(.tint)
+        }
+        .accessibilityLabel("View By Type")
+        .accessibilityValue(Text(state.viewByType.title))
+        #elseif os(watchOS)
         picker.pickerStyle(.navigationLink)
         #else
         Menu("View By Type", systemImage: "line.3.horizontal.decrease") {
@@ -32,10 +47,12 @@ extension CommunityDetailState.ViewByType {
         switch self {
         case .categories: "Categories"
         case .latest: "Latest"
+        #if !os(iOS)
         case .top: "Top"
         case .new: "New"
         case .unread: "Unread"
         case .bookmarks: "Bookmarks"
+        #endif
         }
     }
 }

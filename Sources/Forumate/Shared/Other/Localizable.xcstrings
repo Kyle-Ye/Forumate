@@ -1,6 +1,34 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%lld Likes" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Like"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Likes"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 个赞"
+          }
+        }
+      }
+    },
     "* %@" : {
 
     },
@@ -69,10 +97,28 @@
     },
     "%lld Replies" : {
       "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Reply"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Replies"
+                }
+              }
+            }
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld个回复"
+            "value" : "%lld 条回复"
           }
         }
       }
@@ -160,6 +206,16 @@
         }
       }
     },
+    "Author: %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "作者：%@"
+          }
+        }
+      }
+    },
     "Bookmarks" : {
       "localizations" : {
         "zh-Hans" : {
@@ -219,6 +275,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "类别"
+          }
+        }
+      }
+    },
+    "Category: %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "类别：%@"
           }
         }
       }
@@ -515,6 +581,44 @@
         }
       }
     },
+    "Jump to %lld Replies" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Jump to %lld Reply"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Jump to %lld Replies"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跳到 %lld 条回复"
+          }
+        }
+      }
+    },
+    "Last activity: %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近活动：%@"
+          }
+        }
+      }
+    },
     "Latest" : {
       "localizations" : {
         "zh-Hans" : {
@@ -561,6 +665,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "浅色"
+          }
+        }
+      }
+    },
+    "Loading" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加载中"
+          }
+        }
+      }
+    },
+    "Locked" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已锁定"
           }
         }
       }
@@ -628,6 +752,16 @@
         }
       }
     },
+    "No Categories" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暂无类别"
+          }
+        }
+      }
+    },
     "No Communities" : {
       "localizations" : {
         "zh-Hans" : {
@@ -644,6 +778,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无选择的社区"
+          }
+        }
+      }
+    },
+    "No Replies" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暂无回复"
           }
         }
       }
@@ -674,6 +818,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无选择的话题"
+          }
+        }
+      }
+    },
+    "No Topics" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暂无话题"
           }
         }
       }
@@ -799,6 +953,16 @@
         }
       }
     },
+    "Pinned" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "置顶"
+          }
+        }
+      }
+    },
     "Pinned %@" : {
       "localizations" : {
         "zh-Hans" : {
@@ -835,6 +999,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "推荐论坛"
+          }
+        }
+      }
+    },
+    "Refresh Failed. Retry" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刷新失败，点此重试"
+          }
+        }
+      }
+    },
+    "Replies" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回复"
           }
         }
       }

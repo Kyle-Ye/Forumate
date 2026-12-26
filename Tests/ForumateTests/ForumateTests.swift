@@ -61,6 +61,23 @@ final class ForumateTests: XCTestCase {
         XCTAssertNotIdentical(appState.state(for: community), appState.state(for: makeCommunity("b.example.com")))
     }
 
+    func testBrowsingModeIsRestoredPerCommunity() throws {
+        let first = makeCommunity("one.example.com")
+        let second = makeCommunity("two.example.com")
+        defer {
+            for community in [first, second] {
+                UserDefaults.standard.removePersistentDomain(forName: community.id.uuidString)
+            }
+        }
+        CommunityDetailState(community: first).viewByType = .latest
+        CommunityDetailState(community: second).viewByType = .categories
+        XCTAssertEqual(CommunityDetailState(community: first).viewByType, .latest)
+        XCTAssertEqual(CommunityDetailState(community: second).viewByType, .categories)
+        #if os(iOS)
+        XCTAssertEqual(Set(CommunityDetailState.ViewByType.allCases), [.latest, .categories])
+        #endif
+    }
+
     // MARK: - Community URL
 
     func testCommunityURL() {

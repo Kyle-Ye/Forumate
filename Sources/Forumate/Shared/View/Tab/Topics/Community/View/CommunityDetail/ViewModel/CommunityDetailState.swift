@@ -35,10 +35,12 @@ final class CommunityDetailState {
     enum ViewByType: String, Hashable, CaseIterable, Unspecifiable {
         case categories
         case latest
+        #if !os(iOS)
         case top
         case new
         case unread
         case bookmarks
+        #endif
 
         static var unspecified: ViewByType { categories }
     }
@@ -96,6 +98,15 @@ final class CommunityDetailState {
         topicDetails[id]
             ?? latestTopics?.first { $0.id == id }
             ?? categoryTopics.values.lazy.flatMap(\.self).first { $0.id == id }
+    }
+
+    /// A detail request can return more recent activity than the row that opened it.
+    /// Keep the row's author and tags, but use the freshest available total on both screens.
+    func displayReplyCount(for topic: Topic) -> Int? {
+        if let detail = topicDetails[topic.id], detail.lastPostedAt >= topic.lastPostedAt {
+            return detail.displayReplyCount
+        }
+        return topic.displayReplyCount
     }
 
     func url(forTopic id: Topic.ID) -> URL {
