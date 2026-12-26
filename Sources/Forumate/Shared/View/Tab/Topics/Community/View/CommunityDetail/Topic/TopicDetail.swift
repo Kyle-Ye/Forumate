@@ -18,6 +18,7 @@ struct TopicDetail: View {
     #if os(iOS)
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AccessibilityFocusState private var repliesFocused: Bool
+    @State private var hasViewport = false
     #endif
     let topicID: Topic.ID
     var loadsOnAppearance = true
@@ -58,7 +59,7 @@ struct TopicDetail: View {
 
     private var reader: some View {
         let topic = state.topic(for: topicID)
-        let pages = state.topicDetails[topicID]
+        let pages = hasViewport ? state.topicDetails[topicID] : nil
         let count = pages.flatMap { state.displayReplyCount(for: $0.topic) }
         let hasReplies = pages.map { $0.posts.count > 1 || $0.nextID != nil } ?? false
         return ScrollViewReader { proxy in
@@ -84,6 +85,14 @@ struct TopicDetail: View {
                         replySection(pages, count: count)
                     }
                 }
+            }
+            // A compact split view may build cached rows before attaching its
+            // detail column. Mount their HTML and image tasks once the scroll
+            // view has a viewport, without waiting for a network refresh.
+            .onScrollGeometryChange(for: Bool.self) { geometry in
+                geometry.containerSize.width > 0 && geometry.containerSize.height > 0
+            } action: { _, ready in
+                if ready { hasViewport = true }
             }
             .contentMargins(.horizontal, 20, for: .scrollContent)
             .contentMargins(.top, 10, for: .scrollContent)
