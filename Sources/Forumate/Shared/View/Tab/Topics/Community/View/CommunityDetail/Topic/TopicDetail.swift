@@ -67,16 +67,12 @@ struct TopicDetail: View {
                     if let topic {
                         TopicDetailHeader(topic: topic, category: state.category(for: topic.categoryID))
                     }
-                    if let topic, let posts = topic.postStream?.posts {
-                        if let opener = posts.first {
-                            let count = state.displayReplyCount(for: topic)
-                            let replies = posts.dropFirst()
-                            postRow(opener, replyCount: count, jump: replies.isEmpty ? nil : { jumpToReplies(using: proxy) })
-                            if !replies.isEmpty {
-                                replySection(replies, count: count)
-                            }
-                        } else {
-                            ContentUnavailableView("No Topic Detail", systemImage: "doc.text.image")
+                    if let pages = state.topicDetails[topicID], let opener = pages.posts.first {
+                        let count = state.displayReplyCount(for: pages.topic)
+                        let hasReplies = pages.posts.count > 1 || pages.nextID != nil
+                        postRow(opener, replyCount: count, jump: hasReplies ? { jumpToReplies(using: proxy) } : nil)
+                        if hasReplies {
+                            replySection(pages, count: count)
                         }
                     } else {
                         LoadingRow(failed: loadFailed, retry: load, label: "Topic Detail")
@@ -86,7 +82,7 @@ struct TopicDetail: View {
                 .padding(.top, 10)
                 .padding(.bottom, 24)
             }
-            .refreshable { await load() }
+            .refreshable { await state.loadTopicDetail(id: topicID, refresh: true) }
         }
         .navigationTitle(state.community.title)
         .navigationBarTitleDisplayMode(.inline)
@@ -101,9 +97,10 @@ struct TopicDetail: View {
         }
     }
 
-    private func replySection(_ replies: ArraySlice<Post>, count: Int?) -> some View {
+    private func replySection(_ pages: TopicPages, count: Int?) -> some View {
+        let replies = pages.posts.dropFirst()
         // Keep the scroll and VoiceOver target mounted even while the posts below it are lazy.
-        VStack(alignment: .leading, spacing: 18) {
+        return VStack(alignment: .leading, spacing: 18) {
             Divider()
             if count != 0 {
                 let title = count.map { Text("\($0) Replies") } ?? Text("Replies")
@@ -120,6 +117,10 @@ struct TopicDetail: View {
                         }
                         postRow(post)
                     }
+                }
+                if let nextID = pages.nextID {
+                    MoreRepliesRow(pages: pages)
+                        .id(nextID)
                 }
             }
         }
@@ -189,6 +190,58 @@ struct TopicDetail: View {
 }
 
 #if os(iOS)
+private struct MoreRepliesRow: View {
+    let pages: TopicPages
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+
+    var body: some View {
+        VStack(spacing: 0) {
+            if pages.posts.count > 1 { Divider() }
+            Group {
+                if pages.failed {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 4) { errorAndRetry }
+                            .fixedSize(horizontal: true, vertical: false)
+                        VStack(spacing: 4) { errorAndRetry }
+                    }
+                } else {
+                    HStack(spacing: 8) {
+                        ProgressView().controlSize(.small).accessibilityHidden(true)
+                        Text("Loading more replies…")
+                    }
+                }
+            }
+            .font(.subheadline)
+            .multilineTextAlignment(.center)
+            .foregroundStyle(reduceTransparency ? Color.primary : Color.readingSecondary)
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .padding(.vertical, 8)
+        }
+        // A lazy stack may construct off-screen rows while HTML is sizing.
+        // Only paginate once this particular gap reaches the viewport.
+        .onScrollVisibilityChange(threshold: 0.01) { visible in
+            if visible { Task { await pages.loadNext() } }
+        }
+        .id(ObjectIdentifier(pages))
+    }
+
+    @ViewBuilder
+    private var errorAndRetry: some View {
+        Text("Couldn’t load more replies")
+        Button {
+            Task { await pages.loadNext(retry: true) }
+        } label: {
+            Text("Retry")
+                .fontWeight(.semibold)
+                .foregroundStyle(.tint)
+                .padding(.horizontal, 8)
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+    }
+}
+
 private struct TopicDetailHeader: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency

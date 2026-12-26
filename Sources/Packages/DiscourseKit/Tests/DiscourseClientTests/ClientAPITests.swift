@@ -61,6 +61,42 @@ final class ClientAPITests: XCTestCase {
         XCTAssertTrue(Set(postStream.posts.map(\.id)).isSubset(of: postStream.stream))
     }
 
+    func testTopicPostsPreservesBasePathAndDecodesPostsWithoutStream() async throws {
+        let client = Client(baseURL: URL(string: "https://example.org/forum")!, session: .stubbed)
+        let url = URL(string: "https://example.org/forum/t/8/posts.json?post_ids%5B%5D=35&post_ids%5B%5D=21")!
+        let data = Data("""
+        {
+            "post_stream": {
+                "posts": [{
+                    "id": 21, "username": "alice", "avatar_template": "/avatar/{size}.png",
+                    "created_at": "2026-12-21T08:00:00.000Z", "cooked": "<p>Reply</p>", "actions_summary": []
+                }]
+            }
+        }
+        """.utf8)
+        StubURLProtocol.register(.init(data: data), for: url)
+
+        let posts = try await client.fetchTopicPosts(id: 8, postIDs: [35, 21])
+        XCTAssertEqual(posts.map(\.id), [21])
+        XCTAssertEqual(posts.first?.cooked, "<p>Reply</p>")
+    }
+
+    func testTopicPostsSkipsEmptyRequest() async throws {
+        let posts = try await client.fetchTopicPosts(id: 8, postIDs: [])
+        XCTAssertTrue(posts.isEmpty)
+    }
+
+    func testTopicPostsPropagatesStatusCode() async throws {
+        let url = URL(string: "https://forums.swift.org/t/8/posts.json?post_ids%5B%5D=21")!
+        StubURLProtocol.register(.init(statusCode: 403), for: url)
+        do {
+            _ = try await client.fetchTopicPosts(id: 8, postIDs: [21])
+            XCTFail("Expected an error")
+        } catch {
+            XCTAssertEqual(error as? ClientError, .unexpectedStatusCode(403))
+        }
+    }
+
     // MARK: - User API key API
 
     func testUserAPIKeyAPI() async throws {

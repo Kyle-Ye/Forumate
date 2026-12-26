@@ -116,6 +116,177 @@ final class ForumateTests: XCTestCase {
         XCTAssertEqual(state.displayReplyCount(for: detailed), 3)
     }
 
+    // MARK: - Topic paging
+
+    private func pagingTopic(
+        _ posts: [Int], stream: [Int]? = nil, topicID: Int = 1,
+        postsCount: Int? = nil, splitID: Int? = nil, cooked: String = "Original"
+    ) throws -> Topic {
+        let date = "2026-12-20T00:00:00.000Z"
+        let rows = posts.map { id -> [String: Any] in
+            let split = id == splitID
+            return [
+                "id": id, "post_number": split ? 2 : id, "post_type": split ? 3 : 1,
+                "username": "tester", "avatar_template": "", "created_at": date, "cooked": cooked,
+                "actions_summary": [], "action_code": split ? "split_topic" : "",
+            ]
+        }
+        var page: [String: Any] = ["posts": rows]
+        page["stream"] = stream
+        let topic: [String: Any] = [
+            "id": topicID, "title": "Topic", "fancy_title": "Topic", "created_at": date,
+            "post_stream": page, "posts_count": postsCount ?? stream?.count ?? posts.count,
+        ]
+        return try JSONDecoder.discourse.decode(Topic.self, from: JSONSerialization.data(withJSONObject: topic))
+    }
+
+    private func pagingPosts(_ ids: [Int]) throws -> [Post] {
+        try XCTUnwrap(pagingTopic(ids).postStream?.posts)
+    }
+
+    func testTopicPagesFollowStreamPastSplitAndPostNumberGaps() async throws {
+        let first = [1, 90] + Array(9...18) + Array(20...27)
+        let last = Array(28...37)
+        let topic = try pagingTopic(first, stream: first + last, postsCount: 29, splitID: 90)
+        let pages = try XCTUnwrap(TopicPages(topic: topic) { ids in
+            XCTAssertEqual(ids, last)
+            return try self.pagingPosts(Array(ids.reversed()))
+        })
+        XCTAssertEqual(pages.posts.map(\.id), first)
+        XCTAssertEqual(pages.posts.filter(\.isSplit).map(\.id), [90])
+        XCTAssertEqual(pages.nextID, 28)
+        await pages.loadNext()
+        XCTAssertEqual(pages.posts.map(\.id), first + last)
+        XCTAssertNil(pages.nextID)
+    }
+
+    func testTopicPagesRetryMiddleBatchThenStopAtEnd() async throws {
+        let order = Array(1...67)
+        let topic = try pagingTopic(Array(1...20), stream: order)
+        var requests: [[Int]] = []
+        let pages = try XCTUnwrap(TopicPages(topic: topic) { ids in
+            requests.append(ids)
+            if requests.count == 2 { throw URLError(.timedOut) }
+            return try self.pagingPosts(ids)
+        })
+        await pages.loadNext()
+        await pages.loadNext()
+        XCTAssertTrue(pages.failed)
+        XCTAssertEqual(pages.posts.map(\.id), Array(1...40))
+        await pages.loadNext()
+        XCTAssertEqual(requests.count, 2)
+        await pages.loadNext(retry: true)
+        XCTAssertFalse(pages.failed)
+        XCTAssertEqual(pages.nextID, 61)
+        await pages.loadNext()
+        XCTAssertNil(pages.nextID)
+        await pages.loadNext()
+        XCTAssertEqual(requests, [Array(21...40), Array(41...60), Array(41...60), Array(61...67)])
+        XCTAssertEqual(pages.posts.map(\.id), order)
+    }
+
+    func testTopicPagesBufferBeyondGapAndRetryOnlyMissingIDsAfterEmptyResponse() async throws {
+        let topic = try pagingTopic([1, 1, 3], stream: [1, 7, 7, 4, 3, 9] + Array(10...28))
+        var requests: [[Int]] = []
+        let pages = try XCTUnwrap(TopicPages(topic: topic) { ids in
+            requests.append(ids)
+            switch requests.count {
+            case 1: return try self.pagingPosts([9, 9, 7, 99])
+            case 2: return []
+            default: return try self.pagingPosts(ids)
+            }
+        })
+        XCTAssertEqual(pages.posts.map(\.id), [1])
+        await pages.loadNext()
+        XCTAssertTrue(pages.failed)
+        XCTAssertEqual(pages.posts.map(\.id), [1, 7])
+        await pages.loadNext(retry: true)
+        XCTAssertTrue(pages.failed)
+        await pages.loadNext()
+        XCTAssertEqual(requests.count, 2)
+        await pages.loadNext(retry: true)
+        let retry = [4] + Array(10...28)
+        XCTAssertEqual(requests, [[7, 4, 9] + Array(10...26), retry, retry])
+        XCTAssertEqual(pages.posts.map(\.id), [1, 7, 4, 3, 9] + Array(10...28))
+        XCTAssertFalse(pages.failed)
+    }
+
+    func testTopicPagesOnlySkipConfirmedRemovalAfterRetry() async throws {
+        let topic = try pagingTopic([1], stream: [1, 2, 3, 4])
+        var visible = [1, 2, 3, 4]
+        let pages = try XCTUnwrap(TopicPages(topic: topic, recheckStream: { visible }) { ids in
+            try self.pagingPosts(ids.filter { $0 != 2 })
+        })
+        await pages.loadNext()
+        await pages.loadNext(retry: true)
+        XCTAssertTrue(pages.failed)
+        XCTAssertEqual(pages.posts.map(\.id), [1])
+        visible = [1, 3, 4]
+        await pages.loadNext(retry: true)
+        XCTAssertFalse(pages.failed)
+        XCTAssertEqual(pages.posts.map(\.id), visible)
+        XCTAssertNil(pages.nextID)
+    }
+
+    func testTopicPagesRecoverMissingOpenerBeforeDisplayingReplies() async throws {
+        let topic = try pagingTopic([2, 3], stream: [1, 2, 3])
+        let pages = try XCTUnwrap(TopicPages(topic: topic) { ids in
+            XCTAssertEqual(ids, [1])
+            return try self.pagingPosts(ids)
+        })
+        XCTAssertTrue(pages.posts.isEmpty)
+        await pages.loadNext()
+        XCTAssertEqual(pages.posts.map(\.id), [1, 2, 3])
+    }
+
+    func testTopicPagesRequireInitialPostsAndNeverInventIDs() async throws {
+        let empty = try pagingTopic([], stream: [1])
+        XCTAssertNil(TopicPages(topic: empty) { _ in [] })
+        for topic in try [pagingTopic([1], stream: [1]), pagingTopic([1, 3], postsCount: 25)] {
+            let pages = try XCTUnwrap(TopicPages(topic: topic) { _ in
+                XCTFail("No missing IDs to request")
+                return []
+            })
+            await pages.loadNext()
+            XCTAssertEqual(pages.posts, topic.postStream?.posts)
+            XCTAssertNil(pages.nextID)
+        }
+    }
+
+    func testTopicPagesRefreshReordersRetainedRowsAndReplacesFirstPage() async throws {
+        let topic = try pagingTopic([1], stream: [1, 2, 3, 4])
+        let old = try XCTUnwrap(TopicPages(topic: topic) { try self.pagingPosts($0) })
+        await old.loadNext()
+        let updated = try pagingTopic([1], stream: [1, 4, 2, 5], cooked: "Revised")
+        let pages = try XCTUnwrap(TopicPages(topic: updated, previous: old) { ids in
+            XCTAssertEqual(ids, [5])
+            return try self.pagingPosts(ids)
+        })
+        XCTAssertEqual(pages.posts.map(\.id), [1, 4, 2])
+        XCTAssertEqual(pages.posts.first?.cooked, "Revised")
+        await pages.loadNext()
+        XCTAssertEqual(pages.posts.map(\.id), [1, 4, 2, 5])
+        let restored = try pagingTopic([1], stream: [1, 3])
+        XCTAssertEqual(TopicPages(topic: restored, previous: pages) { _ in [] }?.nextID, 3)
+        let other = try pagingTopic([1], stream: [1, 4], topicID: 2)
+        XCTAssertEqual(TopicPages(topic: other, previous: pages) { _ in [] }?.nextID, 4)
+    }
+
+    func testTopicPagesConcurrentLoadsRequestRemainingIDsOnce() async throws {
+        let topic = try pagingTopic(Array(1...20), stream: Array(1...35))
+        var requests: [[Int]] = []
+        let pages = try XCTUnwrap(TopicPages(topic: topic) { ids in
+            requests.append(ids)
+            await Task.yield()
+            return try self.pagingPosts(ids)
+        })
+        let first = Task.immediate { await pages.loadNext() }
+        await pages.loadNext()
+        await first.value
+        XCTAssertEqual(requests, [Array(21...35)])
+        XCTAssertEqual(pages.posts.map(\.id), Array(1...35))
+    }
+
     // MARK: - Community URL
 
     func testCommunityURL() {

@@ -102,7 +102,7 @@ final class CommunityDetailState {
 
     private(set) var latestTopics: [Topic]?
     private(set) var categoryTopics: [Category.ID: [Topic]] = [:]
-    private var topicDetails: [Topic.ID: Topic] = [:]
+    private(set) var topicDetails: [Topic.ID: TopicPages] = [:]
     private var replyTotals: [Topic.ID: (activity: Date, count: Int?)] = [:]
 
     func loadLatestTopics() async {
@@ -149,19 +149,29 @@ final class CommunityDetailState {
 
     // The context-menu preview and reader share a request. Closing either view
     // must not cancel the other one's load or replace a successful refresh.
-    func loadTopicDetail(id: Topic.ID) async {
+    func loadTopicDetail(id: Topic.ID, refresh: Bool = false) async {
         if let pending = topicLoads[id] { return await pending.value }
         failedTopics.remove(id)
         let request = Task {
             defer { topicLoads[id] = nil }
             do {
                 let topic = try await client.fetchTopicDetail(id: id)
-                guard topic.postStream?.posts.isEmpty == false else {
-                    failedTopics.insert(id)
-                    return
-                }
+                let pages = TopicPages(
+                    topic: topic,
+                    previous: refresh ? nil : topicDetails[id],
+                    recheckStream: { [client] in
+                        let latest = try await client.fetchTopicDetail(id: id)
+                        guard latest.id == id else { throw ClientError.invalidResponse }
+                        return latest.postStream?.stream ?? []
+                    },
+                    fetch: { [client] ids in try await client.fetchTopicPosts(id: id, postIDs: ids) }
+                )
+                guard topic.id == id, let pages else { throw ClientError.invalidResponse }
+                // A partial first response must not promote a reply to opener.
+                if pages.posts.isEmpty { await pages.loadNext() }
+                guard !pages.posts.isEmpty else { throw ClientError.invalidResponse }
                 rememberTotals(in: [topic])
-                topicDetails[id] = topic
+                topicDetails[id] = pages
             } catch {
                 failedTopics.insert(id)
             }
@@ -172,7 +182,7 @@ final class CommunityDetailState {
 
     /// The most detailed version of the topic loaded so far.
     func topic(for id: Topic.ID) -> Topic? {
-        topicDetails[id]
+        topicDetails[id]?.topic
             ?? latestTopics?.first { $0.id == id }
             ?? categoryTopics.values.lazy.flatMap(\.self).first { $0.id == id }
     }
