@@ -58,30 +58,36 @@ struct TopicDetail: View {
 
     private var reader: some View {
         let topic = state.topic(for: topicID)
+        let pages = state.topicDetails[topicID]
+        let count = pages.flatMap { state.displayReplyCount(for: $0.topic) }
+        let hasReplies = pages.map { $0.posts.count > 1 || $0.nextID != nil } ?? false
         return ScrollViewReader { proxy in
             ScrollView {
-                VStack(alignment: .leading, spacing: 17) {
-                    if loadFailed, topic?.postStream != nil {
-                        RefreshErrorRow(retry: load)
-                    }
-                    if let topic {
-                        TopicDetailHeader(topic: topic, category: state.category(for: topic.categoryID))
-                    }
-                    if let pages = state.topicDetails[topicID], let opener = pages.posts.first {
-                        let count = state.displayReplyCount(for: pages.topic)
-                        let hasReplies = pages.posts.count > 1 || pages.nextID != nil
-                        postRow(opener, replyCount: count, jump: hasReplies ? { jumpToReplies(using: proxy) } : nil)
-                        if hasReplies {
-                            replySection(pages, count: count)
+                // Let the scroll view own the lazy stack's changing extent as
+                // each HTML post reports its height. A nested lazy stack can
+                // leave the last row below the scrollable edge after a bounce.
+                LazyVStack(alignment: .leading, spacing: 18) {
+                    VStack(alignment: .leading, spacing: 17) {
+                        if loadFailed, topic?.postStream != nil {
+                            RefreshErrorRow(retry: load)
                         }
-                    } else {
-                        LoadingRow(failed: loadFailed, retry: load, label: "Topic Detail")
+                        if let topic {
+                            TopicDetailHeader(topic: topic, category: state.category(for: topic.categoryID))
+                        }
+                        if let opener = pages?.posts.first {
+                            postRow(opener, replyCount: count, jump: hasReplies ? { jumpToReplies(using: proxy) } : nil)
+                        } else {
+                            LoadingRow(failed: loadFailed, retry: load, label: "Topic Detail")
+                        }
+                    }
+                    if let pages, hasReplies {
+                        replySection(pages, count: count)
                     }
                 }
-                .padding(.horizontal, 20)
-                .padding(.top, 10)
-                .padding(.bottom, 24)
             }
+            .contentMargins(.horizontal, 20, for: .scrollContent)
+            .contentMargins(.top, 10, for: .scrollContent)
+            .contentMargins(.bottom, 24, for: .scrollContent)
             .refreshable { await state.loadTopicDetail(id: topicID, refresh: true) }
         }
         .navigationTitle(state.community.title)
@@ -97,10 +103,12 @@ struct TopicDetail: View {
         }
     }
 
+    @ViewBuilder
     private func replySection(_ pages: TopicPages, count: Int?) -> some View {
         let replies = pages.posts.dropFirst()
-        // Keep the scroll and VoiceOver target mounted even while the posts below it are lazy.
-        return VStack(alignment: .leading, spacing: 18) {
+        // Anchor the jump and accessibility focus to the heading, not the
+        // entire group of variable-height replies below it.
+        VStack(alignment: .leading, spacing: 18) {
             Divider()
             if count != 0 {
                 let title = count.map { Text("\($0) Replies") } ?? Text("Replies")
@@ -109,23 +117,21 @@ struct TopicDetail: View {
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityFocused($repliesFocused)
             }
-            LazyVStack(alignment: .leading, spacing: 18) {
-                ForEach(replies) { post in
-                    VStack(alignment: .leading, spacing: 18) {
-                        if post.id != replies.first?.id {
-                            Divider()
-                        }
-                        postRow(post)
-                    }
+        }
+        .padding(.top, 5)
+        .id(SectionID.replies)
+        ForEach(replies) { post in
+            VStack(alignment: .leading, spacing: 18) {
+                if post.id != replies.first?.id {
+                    Divider()
                 }
-                if let nextID = pages.nextID {
-                    MoreRepliesRow(pages: pages)
-                        .id(nextID)
-                }
+                postRow(post)
             }
         }
-        .padding(.top, 6)
-        .id(SectionID.replies)
+        if let nextID = pages.nextID {
+            MoreRepliesRow(pages: pages)
+                .id(nextID)
+        }
     }
 
     private func jumpToReplies(using proxy: ScrollViewProxy) {
