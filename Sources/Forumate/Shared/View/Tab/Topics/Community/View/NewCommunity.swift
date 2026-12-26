@@ -43,7 +43,7 @@ struct NewCommunity: View {
                     urlField
                         .listRowInsets(EdgeInsets(top: 0, leading: 15, bottom: 0, trailing: 4))
                 } header: {
-                    CommunitySectionHeader(title: "Community URL")
+                    CommunitySectionHeader(title: "Community URL", textColor: .communitySheetCaption)
                         .accessibilityHidden(true)
                 } footer: {
                     feedback(for: saved)
@@ -149,6 +149,7 @@ struct NewCommunity: View {
                         .foregroundStyle(Color.primary)
                     Text("Saved in \(group).")
                         .font(.footnote)
+                        .foregroundStyle(reduceTransparency ? Color.primary : Color.communitySheetCaption)
                 }
             }
             .accessibilityElement(children: .combine)

@@ -253,13 +253,14 @@ struct CommunityList: View {
 #if os(iOS)
 struct CommunitySectionHeader: View {
     let title: LocalizedStringKey
+    var textColor: Color = .readingTag
     @ScaledMetric(relativeTo: .footnote) private var size: CGFloat = 14
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
     var body: some View {
         Text(title)
             .font(.system(size: size, weight: .medium))
-            .foregroundStyle(reduceTransparency ? Color.primary : Color.readingTag)
+            .foregroundStyle(reduceTransparency ? Color.primary : textColor)
             .textCase(nil)
             .lineLimit(nil)
             .frame(minHeight: 20, alignment: .leading)

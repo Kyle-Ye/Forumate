@@ -83,6 +83,7 @@ extension Color {
 extension Color {
     static let readingSecondary = readingColor(light: 0x6E6E73, dark: 0xB5B5BF)
     static let readingTag = readingColor(light: 0x65656B, dark: 0xB5B5BF)
+    static let communitySheetCaption = readingColor(light: 0x54545A, dark: 0xB5B5BF)
     static let readingError = readingColor(light: 0xB42323, dark: 0xFF807B)
 
     private static func readingColor(light: UInt32, dark: UInt32) -> Color {
