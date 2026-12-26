@@ -44,25 +44,38 @@ private struct ReadingListRow: ViewModifier {
     @Environment(\.pixelLength) private var pixelLength
     @Environment(\.colorScheme) private var colorScheme
     let divider: Bool
-    let bottom: CGFloat
+    let insets: EdgeInsets
+    var grouped = false
 
     func body(content: Content) -> some View {
         content
-            .listRowInsets(EdgeInsets(top: 15, leading: 18, bottom: bottom, trailing: 18))
+            .listRowInsets(insets)
             .listRowSeparator(.hidden)
-            .listRowBackground(Color.clear.overlay(alignment: .bottom) {
+            .listRowBackground((grouped ? Color(uiColor: .secondarySystemGroupedBackground) : .clear).overlay(alignment: .bottom) {
                 if divider {
                     Color(rgb: colorScheme == .dark ? 0x323235 : 0xE5E5EA)
                         .frame(height: pixelLength)
-                        .padding(.horizontal, 18)
+                        .padding(.leading, insets.leading + (grouped ? 40 : 0))
+                        .padding(.trailing, insets.trailing)
                 }
             })
     }
 }
 
 extension View {
-    func readingListRow(divider: Bool, bottom: CGFloat = 15) -> some View {
-        modifier(ReadingListRow(divider: divider, bottom: bottom))
+    func groupedReadingRow(divider: Bool) -> some View {
+        modifier(ReadingListRow(
+            divider: divider,
+            insets: EdgeInsets(top: 10, leading: 15, bottom: 10, trailing: 15),
+            grouped: true
+        ))
+    }
+
+    func readingListRow(divider: Bool, top: CGFloat = 15, bottom: CGFloat = 15, horizontal: CGFloat = 18) -> some View {
+        modifier(ReadingListRow(
+            divider: divider,
+            insets: EdgeInsets(top: top, leading: horizontal, bottom: bottom, trailing: horizontal)
+        ))
     }
 }
 #endif

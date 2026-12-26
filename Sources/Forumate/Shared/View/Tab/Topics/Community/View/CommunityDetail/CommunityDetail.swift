@@ -10,8 +10,7 @@ import SwiftUI
 struct CommunityDetail: View {
     @Environment(TopicsTabState.self) private var tabState
     @Environment(CommunityDetailState.self) private var state
-    @State private var categoriesFailed = false
-    @State private var topicsFailed = false
+    var loadsOnAppearance = true
 
     var body: some View {
         @Bindable var tabState = tabState
@@ -29,21 +28,25 @@ struct CommunityDetail: View {
                             CategoryRows(categories: categories)
                         }
                     } else {
-                        LoadingRow(failed: categoriesFailed, retry: loadCategories, label: "Categories")
+                        LoadingRow(failed: state.categoriesFailed, retry: state.loadCategories, label: "Categories")
                     }
                 } header: {
                     #if !os(iOS)
                     Text("Categories")
                     #endif
                 }
-                if state.latestTopics != nil || topicsFailed || state.categories != nil {
-                    Section("Latest Topics") {
+                if let topics = state.latestTopics, !topics.isEmpty {
+                    Section {
                         #if os(iOS)
-                        latestTopics(showCategory: true)
+                        TopicRows(topics: topics, showCategory: true)
                         #else
-                        latestTopics(showCategory: false)
+                        TopicRows(topics: topics)
                         #endif
+                    } header: {
+                        TopicSectionHeading(title: "Latest Topics")
                     }
+                } else if state.topicsFailed || state.categories != nil || state.latestTopics != nil {
+                    latestTopics(showCategory: true)
                 }
             case .latest:
                 #if os(iOS)
@@ -67,9 +70,8 @@ struct CommunityDetail: View {
         .navigationBarTitleDisplayMode(.inline)
         #endif
         .toolbar { ViewByMenuButton() }
-        .task {
-            // Returning from a thread should not re-rank the list under the reader.
-            if state.categories == nil || state.latestTopics == nil { await load() }
+        .task(id: state.community.id) {
+            if loadsOnAppearance { await state.loadOverview() }
         }
         #if !os(tvOS)
         .refreshable { await load() }
@@ -77,8 +79,8 @@ struct CommunityDetail: View {
     }
 
     private var hasRefreshError: Bool {
-        (categoriesFailed && (state.categories != nil || state.viewByType == .latest))
-            || (topicsFailed && state.latestTopics != nil)
+        (state.categoriesFailed && (state.categories != nil || state.viewByType == .latest))
+            || (state.topicsFailed && state.latestTopics != nil)
     }
 
     @ViewBuilder
@@ -90,33 +92,25 @@ struct CommunityDetail: View {
                 TopicRows(topics: topics, showCategory: showCategory)
             }
         } else {
-            LoadingRow(failed: topicsFailed, retry: loadTopics, label: "Latest Topics")
+            LoadingRow(failed: state.topicsFailed, retry: state.loadLatestTopics, label: "Latest Topics")
         }
     }
 
     private func load() async {
-        // A failed category request must not cancel the independently useful topic list.
-        async let categories: Void = loadCategories()
-        async let topics: Void = loadTopics()
-        _ = await (categories, topics)
+        await state.loadOverview(refresh: true)
     }
+}
 
-    private func loadCategories() async {
-        categoriesFailed = false
-        do {
-            try await state.updateCategories()
-        } catch {
-            categoriesFailed = !Task.isCancelled
-        }
-    }
+/// Use the category description color while leaving the native section metrics intact.
+struct TopicSectionHeading: View {
+    let title: LocalizedStringKey
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
-    private func loadTopics() async {
-        topicsFailed = false
-        do {
-            try await state.updateLatestTopics()
-        } catch {
-            topicsFailed = !Task.isCancelled
-        }
+    var body: some View {
+        Text(title)
+            #if os(iOS)
+            .foregroundStyle(reduceTransparency ? Color.primary : Color.readingSecondary)
+            #endif
     }
 }
 

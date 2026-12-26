@@ -19,8 +19,14 @@ struct LoadingRow: View {
                 ContentUnavailableView {
                     Label("Failed to Load", systemImage: "arrow.clockwise")
                 } actions: {
-                    Button("Retry") {
+                    Button {
                         Task { await retry() }
+                    } label: {
+                        Text("Retry")
+                            #if os(iOS)
+                            .frame(minWidth: 64, minHeight: 44)
+                            .contentShape(.rect)
+                            #endif
                     }
                 }
             } else {

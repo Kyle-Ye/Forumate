@@ -51,16 +51,43 @@ final class CommunityDetailState {
         didSet { defaults?.set(viewByType.rawValue, forKey: Self.viewByTypeKey) }
     }
 
+    // MARK: - Community overview
+
+    private(set) var categoriesFailed = false
+    private(set) var topicsFailed = false
+    @ObservationIgnored private var categoryRequest: UUID?
+    @ObservationIgnored private var latestRequest: UUID?
+
+    func loadOverview(refresh: Bool = false) async {
+        // A partial retry must not reorder the other, already visible list.
+        let needsCategories = refresh || categories == nil
+        let needsTopics = refresh || latestTopics == nil
+        async let categoriesLoad: Void = needsCategories ? loadCategories() : ()
+        async let topicsLoad: Void = needsTopics ? loadLatestTopics() : ()
+        _ = await (categoriesLoad, topicsLoad)
+    }
+
     // MARK: - Category
 
     private(set) var categories: [Category]?
     private var siteCategories: [Category.ID: Category] = [:]
 
-    func updateCategories() async throws {
-        async let site = client.fetchSite()
-        async let categoryList = client.fetchCategories()
-        siteCategories = try await Dictionary(site.categories.map { ($0.id, $0) }) { first, _ in first }
-        categories = try await categoryList.categories
+    func loadCategories() async {
+        let request = UUID()
+        categoryRequest = request
+        categoriesFailed = false
+        do {
+            async let site = client.fetchSite()
+            async let categoryList = client.fetchCategories()
+            let (all, roots) = try await (site.categories, categoryList.categories)
+            try Task.checkCancellation()
+            guard categoryRequest == request else { return }
+            siteCategories = Dictionary(all.map { ($0.id, $0) }) { first, _ in first }
+            categories = roots
+        } catch {
+            guard categoryRequest == request else { return }
+            categoriesFailed = !Task.isCancelled || categories == nil
+        }
     }
 
     func category(for id: Category.ID?) -> Category? {
@@ -76,21 +103,71 @@ final class CommunityDetailState {
     private(set) var latestTopics: [Topic]?
     private(set) var categoryTopics: [Category.ID: [Topic]] = [:]
     private var topicDetails: [Topic.ID: Topic] = [:]
+    private var replyTotals: [Topic.ID: (activity: Date, count: Int?)] = [:]
 
-    func updateLatestTopics() async throws {
-        let latest = try await client.fetchLatest()
-        latestTopics = latest.topicList.topics
-        add(latest.users)
+    func loadLatestTopics() async {
+        let request = UUID()
+        latestRequest = request
+        topicsFailed = false
+        do {
+            let latest = try await client.fetchLatest()
+            try Task.checkCancellation()
+            guard latestRequest == request else { return }
+            rememberTotals(in: latest.topicList.topics)
+            latestTopics = latest.topicList.topics
+            add(latest.users)
+        } catch {
+            guard latestRequest == request else { return }
+            topicsFailed = !Task.isCancelled || latestTopics == nil
+        }
     }
 
-    func updateTopics(in category: Category) async throws {
-        let listing = try await client.fetchCategoryDetail(category)
-        categoryTopics[category.id] = listing.topicList.topics
-        add(listing.users)
+    private(set) var failedCategoryTopics = Set<Category.ID>()
+    @ObservationIgnored private var categoryLoads: [Category.ID: Task<Void, Never>] = [:]
+
+    func loadTopics(in category: Category) async {
+        let id = category.id
+        if let pending = categoryLoads[id] { return await pending.value }
+        failedCategoryTopics.remove(id)
+        let request = Task {
+            defer { categoryLoads[id] = nil }
+            do {
+                let listing = try await client.fetchCategoryDetail(category)
+                rememberTotals(in: listing.topicList.topics)
+                categoryTopics[id] = listing.topicList.topics
+                add(listing.users)
+            } catch {
+                failedCategoryTopics.insert(id)
+            }
+        }
+        categoryLoads[id] = request
+        await request.value
     }
 
-    func updateTopicDetail(id: Topic.ID) async throws {
-        topicDetails[id] = try await client.fetchTopicDetail(id: id)
+    private(set) var failedTopics = Set<Topic.ID>()
+    @ObservationIgnored private var topicLoads: [Topic.ID: Task<Void, Never>] = [:]
+
+    // The context-menu preview and reader share a request. Closing either view
+    // must not cancel the other one's load or replace a successful refresh.
+    func loadTopicDetail(id: Topic.ID) async {
+        if let pending = topicLoads[id] { return await pending.value }
+        failedTopics.remove(id)
+        let request = Task {
+            defer { topicLoads[id] = nil }
+            do {
+                let topic = try await client.fetchTopicDetail(id: id)
+                guard topic.postStream?.posts.isEmpty == false else {
+                    failedTopics.insert(id)
+                    return
+                }
+                rememberTotals(in: [topic])
+                topicDetails[id] = topic
+            } catch {
+                failedTopics.insert(id)
+            }
+        }
+        topicLoads[id] = request
+        await request.value
     }
 
     /// The most detailed version of the topic loaded so far.
@@ -100,13 +177,23 @@ final class CommunityDetailState {
             ?? categoryTopics.values.lazy.flatMap(\.self).first { $0.id == id }
     }
 
-    /// A detail request can return more recent activity than the row that opened it.
-    /// Keep the row's author and tags, but use the freshest available total on both screens.
-    func displayReplyCount(for topic: Topic) -> Int? {
-        if let detail = topicDetails[topic.id], detail.lastPostedAt >= topic.lastPostedAt {
-            return detail.displayReplyCount
+    /// A list refresh can be newer than a cached thread (or vice versa).
+    /// Keep one count for the same activity across all three entry points;
+    /// a missing total on the freshest response is unknown, not zero.
+    func rememberTotals(in topics: [Topic]) {
+        for topic in topics {
+            if let previous = replyTotals[topic.id] {
+                if previous.activity > topic.lastPostedAt { continue }
+                // A sparse listing for the same activity has no newer information.
+                if previous.activity == topic.lastPostedAt, topic.postsCount == nil { continue }
+            }
+            replyTotals[topic.id] = (topic.lastPostedAt, topic.displayReplyCount)
         }
-        return topic.displayReplyCount
+    }
+
+    func displayReplyCount(for topic: Topic) -> Int? {
+        guard let total = replyTotals[topic.id] else { return topic.displayReplyCount }
+        return total.count
     }
 
     func url(forTopic id: Topic.ID) -> URL {

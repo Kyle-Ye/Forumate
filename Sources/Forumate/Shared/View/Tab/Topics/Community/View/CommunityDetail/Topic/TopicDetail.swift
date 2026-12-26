@@ -19,12 +19,15 @@ struct TopicDetail: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AccessibilityFocusState private var repliesFocused: Bool
     #endif
-    @State private var loadFailed = false
     let topicID: Topic.ID
+    var loadsOnAppearance = true
+    private var loadFailed: Bool { state.failedTopics.contains(topicID) }
 
     var body: some View {
         reader
-            .task { await load() }
+            .task(id: topicID) {
+                if loadsOnAppearance { await load() }
+            }
         #if os(iOS) || os(visionOS) || os(macOS)
             .toolbar(id: "topic") {
                 if supportsMultipleWindows {
@@ -181,15 +184,7 @@ struct TopicDetail: View {
     #endif
 
     private func load() async {
-        loadFailed = false
-        do {
-            try await state.updateTopicDetail(id: topicID)
-            #if os(iOS)
-            loadFailed = state.topic(for: topicID)?.postStream == nil
-            #endif
-        } catch {
-            loadFailed = !Task.isCancelled
-        }
+        await state.loadTopicDetail(id: topicID)
     }
 }
 

@@ -20,6 +20,7 @@ struct PostView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @ScaledMetric(relativeTo: .body) private var bodySize: CGFloat = 17
+    @ScaledMetric(relativeTo: .title2) private var mainHeadingSize: CGFloat = 22
     @ScaledMetric(relativeTo: .title3) private var headingSize: CGFloat = 20
     var replyCount: Int? = nil
     var jumpToReplies: (() -> Void)? = nil
@@ -72,7 +73,7 @@ struct PostView: View {
 
     private var author: some View {
         HStack(spacing: 10) {
-            AvatarView(url: state.avatarURL(for: post), size: 36)
+            AvatarView(url: state.avatarURL(for: post), size: 36, name: post.username)
             VStack(alignment: .leading, spacing: 0) {
                 let username = Text(post.username).fontWeight(.semibold)
                 if let name = distinctDisplayName {
@@ -123,11 +124,10 @@ struct PostView: View {
         body > * + * { margin-block-start: 14px; }
         body > * + :is(h1, h2, h3, h4) { margin-block-start: 23px; }
         body > :is(h1, h2, h3, h4) + * { margin-block-start: 8px; }
-        h2 {
-            font-size: \(headingSize)px;
-            font-weight: 600;
-            line-height: 1.25;
-        }
+        h1, h2 { font-weight: 600; line-height: 1.25; }
+        h1 { font-size: \(mainHeadingSize)px; }
+        h2 { font-size: \(headingSize)px; }
+        :is(h1, h2) :is(strong, b) { font-weight: inherit; }
         a:any-link { text-decoration: underline; text-underline-offset: 0.12em; }
         ul, ol { padding-inline-start: 1.4em; }
         pre, table {

@@ -12,6 +12,42 @@ struct RecommendCommunityLabel: View {
     let recommendCommunity: RecommendCommunity
 
     @Environment(\.modelContext) private var context
+    #if os(iOS)
+    @State private var addition = CommunityAddition()
+
+    var body: some View {
+        let domain = recommendCommunity.host.host(percentEncoded: false)
+        Button {
+            addition.add(recommendCommunity.host, to: context)
+        } label: {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: 12) {
+                    CommunityIdentity(title: recommendCommunity.title, domain: domain)
+                    if addition.isAdding {
+                        ProgressView()
+                    } else {
+                        Image(systemName: "plus.circle.fill")
+                            .font(.title3)
+                            .foregroundStyle(.tint)
+                            .accessibilityHidden(true)
+                    }
+                }
+                if let error = addition.errorMessage {
+                    CommunityErrorLabel(message: error)
+                }
+            }
+            .contentShape(.rect)
+        }
+        .disabled(addition.isAdding)
+        .accessibilityLabel { _ in
+            Text("Add \(recommendCommunity.title)")
+            if let domain { Text(domain) }
+            if addition.isAdding { Text("Loading") }
+            if let error = addition.errorMessage { Text(error) }
+        }
+        .onDisappear(perform: addition.cancel)
+    }
+    #else
     @State private var loading = false
     @State private var loadingError = false
 
@@ -50,6 +86,7 @@ struct RecommendCommunityLabel: View {
             loading = false
         }
     }
+    #endif
 }
 
 #Preview {

@@ -31,6 +31,16 @@ final class CommunityManager {
         }
     }
 
+    /// Older records may have a mixed-case host, trailing slash or query. Match the
+    /// normalized roots, not just hosts: a server can serve several forum paths.
+    static func savedCommunity(at url: URL, in communities: [Community]) -> Community? {
+        guard let root = communityURL(from: url.absoluteString) else { return nil }
+        return communities.first { community in
+            guard let saved = community.host else { return false }
+            return communityURL(from: saved.absoluteString) == root
+        }
+    }
+
     /// Builds the root URL of a community from user input such as `forums.example.com`.
     static func communityURL(from input: String) -> URL? {
         let input = input.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -41,7 +51,11 @@ final class CommunityManager {
               host.contains(".")
         else { return nil }
         components.host = host.lowercased()
-        components.path = components.path.hasSuffix("/") ? String(components.path.dropLast()) : components.path
+        // This URL is checked again before insertion. Removing all terminal
+        // slashes in one pass keeps matching idempotent without decoding %2F.
+        var path = components.percentEncodedPath
+        while path.last == "/" { path.removeLast() }
+        components.percentEncodedPath = path
         components.query = nil
         components.fragment = nil
         return components.url
