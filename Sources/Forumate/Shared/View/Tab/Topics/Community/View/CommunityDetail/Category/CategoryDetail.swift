@@ -10,24 +10,38 @@ import SwiftUI
 struct CategoryDetail: View {
     @Environment(TopicsTabState.self) private var tabState
     @Environment(CommunityDetailState.self) private var state
-    @State private var loadFailed = false
+    private var loadFailed: Bool { state.failedCategoryTopics.contains(category.id) }
     let category: Category
 
     var body: some View {
         @Bindable var tabState = tabState
         let subcategories = state.subcategories(of: category)
+        let topics = state.categoryTopics[category.id]
         List(selection: $tabState.selectedTopic) {
+            if loadFailed, topics != nil { RefreshErrorRow(retry: load) }
             if !subcategories.isEmpty {
-                Section("Subcategories") {
+                Section {
+                    #if os(iOS)
+                    CategoryRows(categories: subcategories, isSubcategory: true)
+                    #else
                     CategoryRows(categories: subcategories)
+                    #endif
+                } header: {
+                    TopicSectionHeading(title: "Subcategories")
                 }
             }
-            Section("Latest Topics") {
-                if let topics = state.categoryTopics[category.id] {
-                    TopicRows(topics: topics)
+            if let topics {
+                if topics.isEmpty {
+                    ContentUnavailableView("No Topics", systemImage: "doc.text.image")
                 } else {
-                    LoadingRow(failed: loadFailed, retry: load)
+                    Section {
+                        TopicRows(topics: topics)
+                    } header: {
+                        TopicSectionHeading(title: "Latest Topics")
+                    }
                 }
+            } else {
+                LoadingRow(failed: loadFailed, retry: load, label: "Latest Topics")
             }
         }
         #if !os(watchOS) && !os(tvOS)
@@ -35,21 +49,18 @@ struct CategoryDetail: View {
         #endif
         .navigationTitle(category.name)
         #if os(iOS) || os(visionOS)
-            .navigationBarTitleDisplayMode(.inline)
+        .navigationBarTitleDisplayMode(.inline)
         #endif
-            .task { await load() }
+        .task(id: category.id) {
+            if topics == nil { await load() }
+        }
         #if !os(tvOS)
-            .refreshable { await load() }
+        .refreshable { await load() }
         #endif
     }
 
     private func load() async {
-        loadFailed = false
-        do {
-            try await state.updateTopics(in: category)
-        } catch {
-            loadFailed = !Task.isCancelled
-        }
+        await state.loadTopics(in: category)
     }
 }
 

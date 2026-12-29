@@ -34,7 +34,7 @@ class APICollectioin {
     
     func categories(includeSubcategories: Bool?) async throws -> CategoryList {
         try await decodableRequest(.categories, query: [
-            "include_subcategories": includeSubcategories?.description,
+            .init(name: "include_subcategories", value: includeSubcategories?.description),
         ])
     }
     
@@ -42,9 +42,9 @@ class APICollectioin {
 
     func latest(page: Int, order: Order? = nil, ascending: Bool? = nil) async throws -> Listing {
         try await decodableRequest(.latest, query: [
-            "page": page != 0 ? page.description : nil,
-            "order": order?.rawValue,
-            "ascending": ascending?.description,
+            .init(name: "page", value: page != 0 ? page.description : nil),
+            .init(name: "order", value: order?.rawValue),
+            .init(name: "ascending", value: ascending?.description),
         ])
     }
     
@@ -56,6 +56,13 @@ class APICollectioin {
     
     func topicDetail(id: Int) async throws -> Topic {
         try await decodableRequest(.topicDetail(id: id))
+    }
+
+    func topicPosts(id: Topic.ID, postIDs: [Post.ID]) async throws -> [Post] {
+        guard !postIDs.isEmpty else { return [] }
+        let query = postIDs.map { URLQueryItem(name: "post_ids[]", value: $0.description) }
+        let response = try await decodableRequest(.topicPosts(id: id), query: query)
+        return response.postStream.posts
     }
 
     // MARK: - User API Keys
@@ -73,7 +80,7 @@ class APICollectioin {
     
     private func decodableRequest<Value: Codable>(
         _ endpoint: Endpoint<Value>,
-        query: KeyValuePairs<String, String?> = [:]
+        query: [URLQueryItem] = []
     ) async throws -> Value {
         let (data, response) = try await send(endpoint, query: query)
         guard response.headerFields[.contentType]?.contains("application/json") == true else {
@@ -85,12 +92,10 @@ class APICollectioin {
     private func send(
         _ endpoint: Endpoint<some Codable>,
         method: HTTPRequest.Method = .get,
-        query: KeyValuePairs<String, String?> = [:]
+        query: [URLQueryItem] = []
     ) async throws -> (Data, HTTPResponse) {
         var url = baseURL.appending(path: endpoint.rawValue)
-        let queryItems = query.compactMap { name, value in
-            value.map { URLQueryItem(name: name, value: $0) }
-        }
+        let queryItems = query.filter { $0.value != nil }
         if !queryItems.isEmpty {
             url.append(queryItems: queryItems)
         }

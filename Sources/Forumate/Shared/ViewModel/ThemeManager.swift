@@ -77,8 +77,12 @@ final class ThemeManager {
     }
 
     private static func defaultAccentColor(for colorScheme: ColorScheme) -> Color {
+        #if os(iOS)
+        return Color(rgb: colorScheme == .dark ? 0xFF5179 : 0x0067D8)
+        #else
         var environment = EnvironmentValues()
         environment.colorScheme = colorScheme
         return Color(Color.accent.resolve(in: environment))
+        #endif
     }
 }

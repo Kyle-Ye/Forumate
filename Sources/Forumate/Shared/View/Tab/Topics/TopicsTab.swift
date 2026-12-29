@@ -24,7 +24,7 @@ struct TopicsTab: View {
         } content: {
             NavigationStack(path: $tabState.selectedCategories) {
                 if let community = tabState.selectedCommunity {
-                    CommunityDetail()
+                    CommunityDetail(loadsOnAppearance: false)
                         .navigationDestination(for: Category.self) { category in
                             CategoryDetail(category: category)
                                 .environment(appState.state(for: community))
@@ -50,7 +50,7 @@ struct TopicsTab: View {
         } detail: {
             NavigationStack {
                 if let community = tabState.selectedCommunity, let route = tabState.selectedTopic {
-                    TopicDetail(topicID: route.topicID)
+                    TopicDetail(topicID: route.topicID, loadsOnAppearance: false)
                         .environment(appState.state(for: community))
                         .id(route)
                 } else {
@@ -60,6 +60,18 @@ struct TopicsTab: View {
         }
         .navigationSplitViewStyleType(splitViewStyle)
         .environment(tabState)
+        // A compact split view can reuse either column without another appearance
+        // callback. Drive these loads from selection, not from the push animation.
+        .task(id: tabState.selectedCommunity?.id) {
+            guard let community = tabState.selectedCommunity else { return }
+            await appState.state(for: community).loadOverview()
+        }
+        .task(id: tabState.selectedTopic) {
+            guard let route = tabState.selectedTopic,
+                  let community = tabState.selectedCommunity,
+                  route.communityID == community.id else { return }
+            await appState.state(for: community).loadTopicDetail(id: route.topicID)
+        }
     }
 }
 

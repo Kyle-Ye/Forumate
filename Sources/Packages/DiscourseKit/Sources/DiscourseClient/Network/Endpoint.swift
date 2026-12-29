@@ -67,6 +67,20 @@ extension Endpoint where Value == Topic {
     }
 }
 
+struct TopicPostsResponse: Codable {
+    let postStream: PostStream
+
+    enum CodingKeys: String, CodingKey {
+        case postStream = "post_stream"
+    }
+}
+
+extension Endpoint where Value == TopicPostsResponse {
+    static func topicPosts(id: Topic.ID) -> Endpoint {
+        Endpoint(rawValue: "/t/\(id)/posts.json")
+    }
+}
+
 // MARK: - User API Key
 
 extension Endpoint where Value == UserAPINewHeadResponse {

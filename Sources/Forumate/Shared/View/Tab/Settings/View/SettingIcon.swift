@@ -16,9 +16,16 @@ struct SettingIcon<S: ShapeStyle>: View {
             .resizable()
             .aspectRatio(contentMode: .fit)
             .foregroundStyle(.white)
+            #if os(iOS)
+            .symbolRenderingMode(.monochrome)
+            .frame(width: 18, height: 18)
+            .frame(width: 28, height: 28)
+            .background(style, in: .rect(cornerRadius: 7))
+            #else
             .frame(width: 15, height: 15)
             .padding(5)
             .background(style, in: RoundedRectangle(cornerRadius: 5))
+            #endif
     }
 }
 

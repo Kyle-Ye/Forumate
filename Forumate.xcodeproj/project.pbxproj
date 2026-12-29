@@ -60,6 +60,7 @@
 		273AFC0F2A1A964500DD08F5 /* AcknowSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBDF2A1A8D1800DD08F5 /* AcknowSection.swift */; };
 		273AFC112A1A964C00DD08F5 /* TopicsTabState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53F22A18E83000DCD159 /* TopicsTabState.swift */; };
 		273AFC122A1A966900DD08F5 /* CommunityDetailState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53F72A18E83000DCD159 /* CommunityDetailState.swift */; };
+		6CADB60E0425469A8FA12F12 /* TopicPages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 364397EE24C144C7AD3057FB /* TopicPages.swift */; };
 		273AFC132A1A967300DD08F5 /* Community.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53FC2A18E83000DCD159 /* Community.swift */; };
 		273AFC142A1A967D00DD08F5 /* TopicRows.swift in Sources */ = {isa = PBXBuildFile; fileRef = 273AFBCC2A1A643700DD08F5 /* TopicRows.swift */; };
 		273AFC172A1A967D00DD08F5 /* CategoryLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 277C15BD2A18EF00007940C7 /* CategoryLabel.swift */; };
@@ -113,6 +114,7 @@
 		278E54092A18E83000DCD159 /* TopicsTabState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53F22A18E83000DCD159 /* TopicsTabState.swift */; };
 		278E540A2A18E83000DCD159 /* CommunityList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53F42A18E83000DCD159 /* CommunityList.swift */; };
 		278E540B2A18E83000DCD159 /* CommunityDetailState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53F72A18E83000DCD159 /* CommunityDetailState.swift */; };
+		79168A640AB249BA83D94C01 /* TopicPages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 364397EE24C144C7AD3057FB /* TopicPages.swift */; };
 		278E540C2A18E83000DCD159 /* CommunityDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53F82A18E83000DCD159 /* CommunityDetail.swift */; };
 		278E540D2A18E83000DCD159 /* TopicsTabRoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53F92A18E83000DCD159 /* TopicsTabRoot.swift */; };
 		278E540E2A18E83000DCD159 /* CommunityLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278E53FA2A18E83000DCD159 /* CommunityLabel.swift */; };
@@ -274,6 +276,7 @@
 		278E53F22A18E83000DCD159 /* TopicsTabState.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TopicsTabState.swift; sourceTree = "<group>"; };
 		278E53F42A18E83000DCD159 /* CommunityList.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CommunityList.swift; sourceTree = "<group>"; };
 		278E53F72A18E83000DCD159 /* CommunityDetailState.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CommunityDetailState.swift; sourceTree = "<group>"; };
+		364397EE24C144C7AD3057FB /* TopicPages.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TopicPages.swift; sourceTree = "<group>"; };
 		278E53F82A18E83000DCD159 /* CommunityDetail.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CommunityDetail.swift; sourceTree = "<group>"; };
 		278E53F92A18E83000DCD159 /* TopicsTabRoot.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TopicsTabRoot.swift; sourceTree = "<group>"; };
 		278E53FA2A18E83000DCD159 /* CommunityLabel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CommunityLabel.swift; sourceTree = "<group>"; };
@@ -747,6 +750,7 @@
 			isa = PBXGroup;
 			children = (
 				278E53F72A18E83000DCD159 /* CommunityDetailState.swift */,
+				364397EE24C144C7AD3057FB /* TopicPages.swift */,
 				27A960162B1200B000638032 /* SignInViewModel.swift */,
 			);
 			path = ViewModel;
@@ -1148,6 +1152,7 @@
 				27403B4E2AB6A11D00EF2008 /* AccountMenuButton.swift in Sources */,
 				273AFC1A2A1A967D00DD08F5 /* NewCommunity.swift in Sources */,
 				273AFC122A1A966900DD08F5 /* CommunityDetailState.swift in Sources */,
+				6CADB60E0425469A8FA12F12 /* TopicPages.swift in Sources */,
 				27C00A332A2CC4F400CA9ACD /* OpenLinkType.swift in Sources */,
 				27D219052A756E7900501849 /* Logger+Extension.swift in Sources */,
 				278F75892AAD715B003D61ED /* ShowRecommendCommunity.swift in Sources */,
@@ -1214,6 +1219,7 @@
 				278E540C2A18E83000DCD159 /* CommunityDetail.swift in Sources */,
 				277C15C12A18EF6B007940C7 /* CategoryDetail.swift in Sources */,
 				278E540B2A18E83000DCD159 /* CommunityDetailState.swift in Sources */,
+				79168A640AB249BA83D94C01 /* TopicPages.swift in Sources */,
 				278F75882AAD715B003D61ED /* ShowRecommendCommunity.swift in Sources */,
 				2779C07A2A34977B00CE4DF1 /* PreviewContainer.swift in Sources */,
 				277C15BE2A18EF00007940C7 /* CategoryLabel.swift in Sources */,

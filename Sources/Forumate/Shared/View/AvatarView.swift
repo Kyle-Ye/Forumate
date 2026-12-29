@@ -9,9 +9,11 @@ import SwiftUI
 
 struct AvatarView: View {
     private let url: URL?
+    private let initial: String?
     @ScaledMetric private var size: Double
 
-    init(url: URL?, size: Double) {
+    init(url: URL?, size: Double, name: String? = nil) {
+        initial = name?.first.map { String($0).uppercased() }
         self.url = url
         _size = ScaledMetric(wrappedValue: size)
     }
@@ -22,8 +24,15 @@ struct AvatarView: View {
                 .resizable()
                 .scaledToFit()
         } placeholder: {
-            Rectangle()
-                .fill(.quaternary)
+            if let initial {
+                Text(verbatim: initial)
+                    .font(.system(size: size * 0.48, weight: .medium))
+                    .foregroundStyle(.background)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(.primary)
+            } else {
+                Rectangle().fill(.quaternary)
+            }
         }
         .frame(width: size, height: size)
         .clipShape(.circle)

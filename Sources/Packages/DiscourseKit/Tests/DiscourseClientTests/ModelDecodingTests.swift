@@ -58,6 +58,21 @@ final class ModelDecodingTests: XCTestCase {
     
     // MARK: - Topic
     
+    func testDisplayReplyCountExcludesOpenerAndPreservesUnknownTotals() throws {
+        let samples: [(Int?, Int?)] = [(nil, nil), (-1, 0), (0, 0), (1, 0), (2, 1), (111, 110)]
+        for (posts, replies) in samples {
+            var json: [String: Any] = [
+                "id": 1, "created_at": "2026-12-21T08:00:00.000Z",
+                "title": "Hello", "fancy_title": "Hello", "reply_count": 7,
+            ]
+            json["posts_count"] = posts
+            let data = try JSONSerialization.data(withJSONObject: json)
+            let topic = try JSONDecoder.discourse.decode(Topic.self, from: data)
+            XCTAssertEqual(topic.displayReplyCount, replies)
+            XCTAssertEqual(topic.replyCount, 7, "Keep the service's reply_count as a separate field")
+        }
+    }
+
     func testPrivateMessageTopic() throws {
         let topic = try decode(Topic.self, json: """
         {

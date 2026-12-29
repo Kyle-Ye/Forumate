@@ -16,6 +16,135 @@ struct PostView: View {
     #endif
     let post: Post
 
+    #if os(iOS)
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @ScaledMetric(relativeTo: .body) private var bodySize: CGFloat = 17
+    @ScaledMetric(relativeTo: .title2) private var mainHeadingSize: CGFloat = 22
+    @ScaledMetric(relativeTo: .title3) private var headingSize: CGFloat = 20
+    var replyCount: Int? = nil
+    var jumpToReplies: (() -> Void)? = nil
+
+    private var secondary: Color { reduceTransparency ? .primary : .readingSecondary }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            if let replyCount {
+                if dynamicTypeSize.isAccessibilitySize {
+                    VStack(alignment: .leading, spacing: 4) {
+                        author
+                        replySummary(replyCount)
+                    }
+                } else {
+                    HStack(spacing: 12) {
+                        author.frame(maxWidth: .infinity, alignment: .leading)
+                        replySummary(replyCount).layoutPriority(1)
+                    }
+                }
+            } else {
+                author
+            }
+            if !post.cooked.isEmpty {
+                HtmlText(post.cooked, css: css + readingCSS, baseURL: state.community.host)
+            }
+            if post.likeCount > 0 {
+                HStack(spacing: 6) {
+                    Image(systemName: "heart")
+                    Text(post.likeCount, format: .number)
+                }
+                .font(.subheadline)
+                .foregroundStyle(secondary)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("\(post.likeCount) Likes")
+                .padding(.top, 6)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    // Avoid showing “Some_User Some User” as two names for the same person.
+    private var distinctDisplayName: String? {
+        guard let name = post.name?.trimmingCharacters(in: .whitespacesAndNewlines), !name.isEmpty else { return nil }
+        func compact(_ value: String) -> String {
+            value.lowercased().filter { $0.isLetter || $0.isNumber }
+        }
+        return compact(name) == compact(post.username) ? nil : name
+    }
+
+    private var author: some View {
+        HStack(spacing: 10) {
+            AvatarView(url: state.avatarURL(for: post), size: 36, name: post.username)
+            VStack(alignment: .leading, spacing: 0) {
+                let username = Text(post.username).fontWeight(.semibold)
+                if let name = distinctDisplayName {
+                    Text("\(username) \(Text(name).foregroundStyle(secondary))")
+                } else {
+                    username
+                }
+                Text(post.createdAt, format: .dateTime.year().month().day())
+                    .font(.footnote)
+                    .foregroundStyle(secondary)
+            }
+            .font(.callout)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    @ViewBuilder
+    private func replySummary(_ count: Int) -> some View {
+        let summary = HStack(spacing: 4) {
+            Image(systemName: "bubble.left").accessibilityHidden(true)
+            Text("\(count) Replies")
+        }
+        .font(.subheadline.weight(.medium))
+        .frame(minWidth: 44, minHeight: 44)
+        .contentShape(Rectangle())
+
+        if count > 0, let jumpToReplies {
+            Button(action: jumpToReplies) { summary }
+                .buttonStyle(.plain)
+                .foregroundStyle(.tint)
+                .accessibilityLabel("Jump to \(count) Replies")
+        } else {
+            summary.foregroundStyle(secondary)
+        }
+    }
+
+    // Keep the shared Discourse styles for quotes, media, emoji and themed links.
+    private var readingCSS: String {
+        """
+        body {
+            margin: 0;
+            font-size: \(bodySize)px;
+            line-height: 1.412;
+            overflow-wrap: anywhere;
+            -webkit-hyphens: manual;
+        }
+        body > * { margin-block: 0; }
+        body > * + * { margin-block-start: 14px; }
+        body > * + :is(h1, h2, h3, h4) { margin-block-start: 23px; }
+        body > :is(h1, h2, h3, h4) + * { margin-block-start: 8px; }
+        h1, h2 { font-weight: 600; line-height: 1.25; }
+        h1 { font-size: \(mainHeadingSize)px; }
+        h2 { font-size: \(headingSize)px; }
+        :is(h1, h2) :is(strong, b) { font-weight: inherit; }
+        a:any-link { text-decoration: underline; text-underline-offset: 0.12em; }
+        ul, ol { padding-inline-start: 1.4em; }
+        pre, table {
+            max-width: 100%;
+            overflow-x: auto;
+        }
+        table { display: block; }
+        pre { white-space: pre; overflow-wrap: normal; }
+        pre code {
+            overflow: visible;
+            box-sizing: border-box;
+            min-width: 100%;
+            width: max-content;
+        }
+        """
+    }
+    #else
     var body: some View {
         VStack(alignment: .leading) {
             HStack {
@@ -44,6 +173,7 @@ struct PostView: View {
             }
         }
     }
+    #endif
 
     private var css: String {
         let css = Self.defaultCSS + ":root { --content-margin: 0px; } body { background-color: transparent; }"

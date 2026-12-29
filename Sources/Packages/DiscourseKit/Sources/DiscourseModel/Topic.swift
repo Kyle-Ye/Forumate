@@ -14,8 +14,8 @@ public struct Topic: Codable, Hashable, Identifiable {
     public let createdAt: Date
     public let title: String
     public let fancyTitle: String
-    /// The total posts count
-    public let postsCount: Int
+    /// Includes the opening post. Some listings omit the total.
+    public let postsCount: Int?
     /// New posts count
     public let newPosts: Int
     public let tags: [Tag]
@@ -71,7 +71,7 @@ public struct Topic: Codable, Hashable, Identifiable {
         createdAt = try container.decode(Date.self, forKey: .createdAt)
         title = try container.decode(String.self, forKey: .title)
         fancyTitle = try container.decode(String.self, forKey: .fancyTitle)
-        postsCount = try container.decode(Int.self, forKey: .postsCount)
+        postsCount = try container.decodeIfPresent(Int.self, forKey: .postsCount)
         newPosts = try container.decodeIfPresent(Int.self, forKey: .newPosts) ?? 0
         tags = try container.decodeIfPresent([Tag].self, forKey: .tags) ?? []
         imageURL = try container.decodeIfPresent(URL.self, forKey: .imageURL)
@@ -89,6 +89,11 @@ public struct Topic: Codable, Hashable, Identifiable {
 }
 
 extension Topic {
+    /// Count every post after the opener, independently of the service’s reply_count field.
+    public var displayReplyCount: Int? {
+        postsCount.map { $0 > 0 ? $0 - 1 : 0 }
+    }
+
     public var op: Poster? {
         posters.first(where: \.isOP)
     }

@@ -25,6 +25,10 @@ struct TopicRows: View {
             NavigationLink(value: route) {
                 TopicLabel(topic: topic, showCategory: showCategory)
             }
+            #if os(iOS)
+            .navigationLinkIndicatorVisibility(.hidden)
+            .readingListRow(divider: topic.id != topics.last?.id, bottom: 14)
+            #endif
             #if os(iOS) || os(visionOS) || os(macOS)
             .modifier(TopicContextMenu(route: route))
             #endif
@@ -32,6 +36,49 @@ struct TopicRows: View {
         }
     }
 }
+
+#if os(iOS)
+// A plain List adds a top rule and a full-point separator. Use only the
+// bottom edge between rows, scaled to one physical pixel on any display.
+private struct ReadingListRow: ViewModifier {
+    @Environment(\.pixelLength) private var pixelLength
+    @Environment(\.colorScheme) private var colorScheme
+    let divider: Bool
+    let insets: EdgeInsets
+    var grouped = false
+
+    func body(content: Content) -> some View {
+        content
+            .listRowInsets(insets)
+            .listRowSeparator(.hidden)
+            .listRowBackground((grouped ? Color(uiColor: .secondarySystemGroupedBackground) : .clear).overlay(alignment: .bottom) {
+                if divider {
+                    Color(rgb: colorScheme == .dark ? 0x323235 : 0xE5E5EA)
+                        .frame(height: pixelLength)
+                        .padding(.leading, insets.leading + (grouped ? 40 : 0))
+                        .padding(.trailing, insets.trailing)
+                }
+            })
+    }
+}
+
+extension View {
+    func groupedReadingRow(divider: Bool) -> some View {
+        modifier(ReadingListRow(
+            divider: divider,
+            insets: EdgeInsets(top: 10, leading: 15, bottom: 10, trailing: 15),
+            grouped: true
+        ))
+    }
+
+    func readingListRow(divider: Bool, top: CGFloat = 15, bottom: CGFloat = 15, horizontal: CGFloat = 18) -> some View {
+        modifier(ReadingListRow(
+            divider: divider,
+            insets: EdgeInsets(top: top, leading: horizontal, bottom: bottom, trailing: horizontal)
+        ))
+    }
+}
+#endif
 
 #if os(iOS) || os(visionOS) || os(macOS)
 private struct TopicContextMenu: ViewModifier {
