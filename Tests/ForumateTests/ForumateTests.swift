@@ -38,6 +38,20 @@ final class ForumateTests: XCTestCase {
         XCTAssertEqual(OpenLinkType.modal.title, "In Forumate")
         XCTAssertEqual(OpenLinkType.safari.title, "Outside Forumate")
     }
+
+    func testOnlyPaletteUsesShortPreferenceLabels() {
+        XCTAssertEqual(SplitViewStyleType.prominentDetail.displayTitle(for: .palette), "Details First")
+        XCTAssertEqual(PickerStyleType.navigationLink.displayTitle(for: .palette), "Page")
+        XCTAssertEqual(PickerStyleType.palette.displayTitle(for: .palette), "Row")
+        for style in PickerStyleType.allCases where style != .palette {
+            for option in PickerStyleType.allCases {
+                XCTAssertEqual(option.displayTitle(for: style), option.title)
+            }
+            for layout in SplitViewStyleType.allCases {
+                XCTAssertEqual(layout.displayTitle(for: style), layout.title)
+            }
+        }
+    }
     #endif
 
     func testBundledEnglishAndChineseCounts() throws {

@@ -20,6 +20,13 @@ enum SplitViewStyleType: String, Hashable, CaseIterable {
         case .prominentDetail: "Prioritize Details"
         }
     }
+
+    func displayTitle(for style: PickerStyleType) -> LocalizedStringKey {
+        #if os(iOS) || os(visionOS) || os(macOS)
+        if style == .palette && self == .prominentDetail { return "Details First" }
+        #endif
+        return title
+    }
 }
 
 extension SplitViewStyleType: Unspecifiable {

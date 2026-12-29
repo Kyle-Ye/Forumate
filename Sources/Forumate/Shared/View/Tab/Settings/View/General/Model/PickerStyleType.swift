@@ -30,6 +30,18 @@ enum PickerStyleType: String, Hashable, CaseIterable {
         #endif
         }
     }
+
+    func displayTitle(for style: PickerStyleType) -> LocalizedStringKey {
+        #if os(iOS) || os(visionOS) || os(macOS)
+        if style == .palette {
+            #if os(iOS) || os(visionOS)
+            if self == .navigationLink { return "Page" }
+            #endif
+            if self == .palette { return "Row" }
+        }
+        #endif
+        return title
+    }
 }
 
 extension PickerStyleType: Unspecifiable {

@@ -531,6 +531,16 @@
         }
       }
     },
+    "Details First" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "详情优先"
+          }
+        }
+      }
+    },
     "Discuss Forumate on Discourse" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1112,6 +1122,16 @@
         }
       }
     },
+    "Page" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新页面"
+          }
+        }
+      }
+    },
     "Picker Style" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1238,6 +1258,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重试"
+          }
+        }
+      }
+    },
+    "Row" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "横向排列"
           }
         }
       }
