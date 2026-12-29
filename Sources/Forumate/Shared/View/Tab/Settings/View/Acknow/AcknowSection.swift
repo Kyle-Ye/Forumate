@@ -15,14 +15,14 @@ struct AcknowSection: View {
             .DiscourseKit,
             .HtmlText,
         ],
-        header: "Open Source Library used by Forumate"
+        header: "Open Source Libraries Used by Forumate"
     )
     
     @State private var discourseKitLibrary = AcknowLibrary(
         items: [
             .swift_http_types,
         ],
-        header: "Open Source Library used by DiscourseKit"
+        header: "Open Source Libraries Used by DiscourseKit"
     )
     
     var body: some View {

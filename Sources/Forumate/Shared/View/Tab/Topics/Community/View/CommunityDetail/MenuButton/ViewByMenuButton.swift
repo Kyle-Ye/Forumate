@@ -12,7 +12,7 @@ struct ViewByMenuButton: View {
 
     var body: some View {
         @Bindable var state = state
-        let picker = Picker("View By Type", systemImage: "line.3.horizontal.decrease", selection: $state.viewByType) {
+        let picker = Picker("View Mode", systemImage: "line.3.horizontal.decrease", selection: $state.viewByType) {
             ForEach(CommunityDetailState.ViewByType.allCases, id: \.self) { type in
                 Text(type.title).tag(type)
             }
@@ -30,12 +30,12 @@ struct ViewByMenuButton: View {
             .frame(minWidth: 44, minHeight: 44)
             .foregroundStyle(.tint)
         }
-        .accessibilityLabel("View By Type")
+        .accessibilityLabel("View Mode")
         .accessibilityValue(Text(state.viewByType.title))
         #elseif os(watchOS)
         picker.pickerStyle(.navigationLink)
         #else
-        Menu("View By Type", systemImage: "line.3.horizontal.decrease") {
+        Menu("View Mode", systemImage: "line.3.horizontal.decrease") {
             picker.pickerStyle(.inline)
         }
         #endif

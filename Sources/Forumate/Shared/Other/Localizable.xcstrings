@@ -11,34 +11,6 @@
         }
       }
     },
-    "%lld Items" : {
-      "localizations" : {
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld item"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld items"
-                }
-              }
-            }
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld 项"
-          }
-        }
-      }
-    },
     "%lld Likes" : {
       "localizations" : {
         "en" : {
@@ -189,16 +161,6 @@
         }
       }
     },
-    "Acknowledgement" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "致谢"
-          }
-        }
-      }
-    },
     "Acknowledgements" : {
       "localizations" : {
         "zh-Hans" : {
@@ -234,20 +196,57 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "添加%@"
+            "value" : "添加“%@”"
+          }
+        }
+      }
+    },
+    "Add a Discourse community to start reading topics." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加一个 Discourse 论坛，开始阅读话题。"
           }
         }
       }
     },
     "Add Account" : {
-
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加账号"
+          }
+        }
+      }
     },
     "Add Community" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "添加新论坛"
+            "value" : "添加论坛"
+          }
+        }
+      }
+    },
+    "Adding community…" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在添加论坛…"
+          }
+        }
+      }
+    },
+    "Alternate App Icons" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更换应用图标"
           }
         }
       }
@@ -258,16 +257,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "应用图标"
-          }
-        }
-      }
-    },
-    "App Icon Replacement" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "应用图标更换"
           }
         }
       }
@@ -292,6 +281,26 @@
         }
       }
     },
+    "Automatic" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自动"
+          }
+        }
+      }
+    },
+    "Balanced" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "均衡"
+          }
+        }
+      }
+    },
     "Bookmarks" : {
       "localizations" : {
         "zh-Hans" : {
@@ -301,39 +310,6 @@
           }
         }
       }
-    },
-    "Browse Forumate's source code" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "查看 Forumate 源代码"
-          }
-        }
-      }
-    },
-    "Bug Report" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "错误报告"
-          }
-        }
-      }
-    },
-    "Bug Report and Feature Suggestion" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "错误报告和功能建议"
-          }
-        }
-      }
-    },
-    "By adding an account, you can reply and create topic directly on Forumate. And we can remember exactly what you've read." : {
-
     },
     "Cancel" : {
       "localizations" : {
@@ -361,6 +337,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "类别：%@"
+          }
+        }
+      }
+    },
+    "Change the app icon on iPhone, iPad, and Apple TV. Customize theme colors on iPhone, iPad, and Mac." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone、iPad 和 Apple TV 支持更换应用图标。iPhone、iPad 和 Mac 支持自定义主题色。"
+          }
+        }
+      }
+    },
+    "Check your connection and the community URL, then try again." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请检查网络连接和论坛网址，然后重试。"
+          }
+        }
+      }
+    },
+    "Checking Forumate+ membership…" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在检查 Forumate+ 会员状态…"
           }
         }
       }
@@ -395,12 +401,12 @@
         }
       }
     },
-    "Closed %@" : {
+    "Column Layout" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "关闭于%@"
+            "value" : "分栏布局"
           }
         }
       }
@@ -415,7 +421,7 @@
         }
       }
     },
-    "Community Setting" : {
+    "Community Settings" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -430,7 +436,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "论坛链接"
+            "value" : "论坛网址"
           }
         }
       }
@@ -445,27 +451,17 @@
         }
       }
     },
-    "Contribute new App Icon" : {
+    "Contribute to Forumate" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "贡献新的应用图标"
+            "value" : "参与 Forumate 项目"
           }
         }
       }
     },
-    "Contribute to Forumate project" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "为 Forumate 项目做出贡献"
-          }
-        }
-      }
-    },
-    "Could not add community" : {
+    "Couldn’t Add Community" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -475,12 +471,22 @@
         }
       }
     },
-    "Could not verify this Discourse community. Check the URL and try again." : {
+    "Couldn’t add this community. Check your connection and the URL, then try again." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无法验证这个 Discourse 论坛，请检查网址后重试。"
+            "value" : "无法添加论坛。请检查网络连接和论坛网址，然后重试。"
+          }
+        }
+      }
+    },
+    "Couldn’t add this community. Try again." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加失败，请重试。"
           }
         }
       }
@@ -495,6 +501,16 @@
         }
       }
     },
+    "Custom Theme Colors" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自定义主题色"
+          }
+        }
+      }
+    },
     "Dark" : {
       "localizations" : {
         "zh-Hans" : {
@@ -505,7 +521,7 @@
         }
       }
     },
-    "Default View By Type" : {
+    "Default View" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -515,32 +531,12 @@
         }
       }
     },
-    "Delete" : {
+    "Discuss Forumate on Discourse" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "删除"
-          }
-        }
-      }
-    },
-    "Development Support Subscription" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "开发支持套餐"
-          }
-        }
-      }
-    },
-    "Discuss at Discourse Forum Topic" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在 Discourse 论坛的主题下讨论"
+            "value" : "在 Discourse 上讨论 Forumate"
           }
         }
       }
@@ -560,7 +556,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "例子： forums.example.com"
+            "value" : "例如：forums.example.com"
           }
         }
       }
@@ -585,22 +581,22 @@
         }
       }
     },
-    "Feature Suggestion" : {
+    "Feedback" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "功能建议"
+            "value" : "反馈"
           }
         }
       }
     },
-    "Follow me on Twitter" : {
+    "Follow @ForumateApp on X" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在 Twitter 上关注我"
+            "value" : "在 X 上关注 @ForumateApp"
           }
         }
       }
@@ -636,22 +632,12 @@
         }
       }
     },
-    "Forumate only supports communities built using the Discourse platform and running HTTPS. Please consult the support page for help regarding supported communities." : {
+    "Forumate only supports Discourse communities that use HTTPS." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Forumate 仅支持使用 Discourse 平台构建并运行 HTTPS 的社区。请参阅对应社区的支持页面来获取帮助。"
-          }
-        }
-      }
-    },
-    "Forumate's most feature is free and its source code is avaiable on GitHub." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Forumate 的大部分功能是免费的，其源代码可在 GitHub 上查看。"
+            "value" : "Forumate 仅支持使用 HTTPS 的 Discourse 论坛。"
           }
         }
       }
@@ -676,12 +662,32 @@
         }
       }
     },
-    "Highlighted Features" : {
+    "Get Started" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "特色功能"
+            "value" : "开始使用"
+          }
+        }
+      }
+    },
+    "Horizontal Row" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "横向排列"
+          }
+        }
+      }
+    },
+    "In Forumate" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在应用内打开"
           }
         }
       }
@@ -697,7 +703,17 @@
         }
       }
     },
-    "Join Forumate Discord Server" : {
+    "Interface" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "界面"
+          }
+        }
+      }
+    },
+    "Join Forumate on Discord" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -765,22 +781,22 @@
         }
       }
     },
-    "Learn more about Forumate+" : {
+    "Learn More About Forumate+" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "了解更多关于 Forumate+ 的信息"
+            "value" : "了解 Forumate+"
           }
         }
       }
     },
-    "Lifetime Plan" : {
+    "Lifetime Membership" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "永久套餐"
+            "value" : "永久会员"
           }
         }
       }
@@ -805,12 +821,42 @@
         }
       }
     },
+    "Loading categories…" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在加载类别…"
+          }
+        }
+      }
+    },
+    "Loading latest topics…" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在加载最新话题…"
+          }
+        }
+      }
+    },
     "Loading more replies…" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在加载更多回复…"
+          }
+        }
+      }
+    },
+    "Loading topic…" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在加载话题…"
           }
         }
       }
@@ -826,14 +872,41 @@
       }
     },
     "Log In" : {
-
-    },
-    "Multiple Window Support" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "多窗口支持"
+            "value" : "登录"
+          }
+        }
+      }
+    },
+    "Log in with your community account or create a new one." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用论坛账号登录，或注册新账号。"
+          }
+        }
+      }
+    },
+    "Menu" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "菜单"
+          }
+        }
+      }
+    },
+    "Most Forumate features are free. The source code is on GitHub." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forumate 的大部分功能都免费。你可以在 GitHub 上查看源代码。"
           }
         }
       }
@@ -848,42 +921,22 @@
         }
       }
     },
-    "Native Client with Multiple OS Support" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "支持多个操作系统的原生客户端"
-          }
-        }
-      }
-    },
-    "Navigation Split View Style" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "分割导航视图风格"
-          }
-        }
-      }
-    },
-    "Navigation Split View Style is used in Tabs" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "分割导航视图风格在 Tabs 中使用"
-          }
-        }
-      }
-    },
     "New" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "新"
+          }
+        }
+      }
+    },
+    "No active Forumate+ membership found." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未找到有效的 Forumate+ 会员资格。"
           }
         }
       }
@@ -908,16 +961,6 @@
         }
       }
     },
-    "No Community Selected" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "无选择的社区"
-          }
-        }
-      }
-    },
     "No Matching Communities" : {
       "localizations" : {
         "zh-Hans" : {
@@ -934,36 +977,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "暂无回复"
-          }
-        }
-      }
-    },
-    "No Setting Selected" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "无选择的设置项"
-          }
-        }
-      }
-    },
-    "No Topic Detail" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "无话题详情"
-          }
-        }
-      }
-    },
-    "No Topic Selected" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "无选择的话题"
           }
         }
       }
@@ -999,16 +1012,6 @@
         }
       }
     },
-    "Only avaiable on supported platforms" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "仅在受支持的平台上可用"
-          }
-        }
-      }
-    },
     "Open" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1024,12 +1027,12 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开%@"
+            "value" : "打开“%@”"
           }
         }
       }
     },
-    "Open In New Window" : {
+    "Open in New Window" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1049,7 +1052,7 @@
         }
       }
     },
-    "Open Source Library used by DiscourseKit" : {
+    "Open Source Libraries Used by DiscourseKit" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1059,7 +1062,7 @@
         }
       }
     },
-    "Open Source Library used by Forumate" : {
+    "Open Source Libraries Used by Forumate" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1069,12 +1072,22 @@
         }
       }
     },
-    "Open Topic's Link" : {
+    "Open Topic Link" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "打开话题链接"
+          }
+        }
+      }
+    },
+    "Open topics in separate windows." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在不同窗口中阅读话题。"
           }
         }
       }
@@ -1089,22 +1102,32 @@
         }
       }
     },
+    "Outside Forumate" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在应用外打开"
+          }
+        }
+      }
+    },
     "Picker Style" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "选择器风格"
+            "value" : "选项样式"
           }
         }
       }
     },
-    "Picker Style is used in Settings tab" : {
+    "Picker style changes how options appear in General." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "选择器风格用于设置页"
+            "value" : "选项样式只影响「通用」页。"
           }
         }
       }
@@ -1129,22 +1152,22 @@
         }
       }
     },
-    "Pinned %@" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "置顶于%@"
-          }
-        }
-      }
-    },
     "Pinned Communities" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "置顶论坛"
+          }
+        }
+      }
+    },
+    "Prioritize Details" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "详情优先"
           }
         }
       }
@@ -1179,12 +1202,32 @@
         }
       }
     },
+    "Remove from List" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从列表中移除"
+          }
+        }
+      }
+    },
     "Replies" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "回复"
+          }
+        }
+      }
+    },
+    "Report a Problem" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "报告问题"
           }
         }
       }
@@ -1204,7 +1247,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已在「%@」中，无需重复添加。"
+            "value" : "位于「%@」。"
           }
         }
       }
@@ -1215,6 +1258,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "搜索论坛"
+          }
+        }
+      }
+    },
+    "Select a Community" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择一个论坛"
+          }
+        }
+      }
+    },
+    "Select a Setting" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择一个设置项"
+          }
+        }
+      }
+    },
+    "Select a Topic to Read" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择一个话题开始阅读"
+          }
+        }
+      }
+    },
+    "Separate Page" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新页面"
           }
         }
       }
@@ -1239,7 +1322,7 @@
         }
       }
     },
-    "Show ForumateHelper in Menu Bar" : {
+    "Show Forumate Helper in the Menu Bar" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1249,12 +1332,12 @@
         }
       }
     },
-    "Show Recommend Communities" : {
+    "Show Recommended Communities" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "展示推荐论坛"
+            "value" : "显示推荐论坛"
           }
         }
       }
@@ -1271,7 +1354,14 @@
       }
     },
     "Sign Up" : {
-
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "注册"
+          }
+        }
+      }
     },
     "Source Code" : {
       "localizations" : {
@@ -1279,16 +1369,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "源代码"
-          }
-        }
-      }
-    },
-    "Split this topic %@" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "拆分此主题于%@"
           }
         }
       }
@@ -1313,22 +1393,42 @@
         }
       }
     },
-    "Subscription Plan" : {
+    "Submit an App Icon" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "订阅套餐"
+            "value" : "提交应用图标"
           }
         }
       }
     },
-    "Suggest new Recommend Forum item" : {
+    "Subscriptions" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "建议新的推荐论坛项目"
+            "value" : "订阅"
+          }
+        }
+      }
+    },
+    "Suggest a Community" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推荐一个论坛"
+          }
+        }
+      }
+    },
+    "Suggest a Feature" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提出功能建议"
           }
         }
       }
@@ -1343,22 +1443,22 @@
         }
       }
     },
-    "System UI Style" : {
+    "Support Forumate with a **subscription** or a **lifetime membership**." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "系统UI样式"
+            "value" : "你可以通过**订阅**或购买**永久会员**来支持 Forumate。"
           }
         }
       }
     },
-    "The community provided does not like a Discourse community." : {
+    "The column layout controls how the sidebar and details share the screen." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "提供的社区似乎不是一个 Discourse 服务器。"
+            "value" : "分栏布局决定侧栏和详情如何排列。"
           }
         }
       }
@@ -1368,17 +1468,28 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "主题"
+            "value" : "外观主题"
           }
         }
       }
     },
-    "Theme Color Customization" : {
+    "This feature requires Forumate+." : {
+      "comment" : "Plus only feature Description",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "定制主题色"
+            "value" : "此功能需要 Forumate+ 会员资格。"
+          }
+        }
+      }
+    },
+    "This view isn’t available yet. Choose Categories or Latest." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暂不支持此查看模式，请选择「类别」或「最新」。"
           }
         }
       }
@@ -1393,12 +1504,52 @@
         }
       }
     },
+    "Topic closed · %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "话题已关闭 · %@"
+          }
+        }
+      }
+    },
     "Topic Detail" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "话题详情"
+          }
+        }
+      }
+    },
+    "Topic pinned · %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "话题已置顶 · %@"
+          }
+        }
+      }
+    },
+    "Topic split · %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "话题已拆分 · %@"
+          }
+        }
+      }
+    },
+    "Topic Unavailable" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法显示此话题"
           }
         }
       }
@@ -1423,12 +1574,32 @@
         }
       }
     },
+    "Turning this off resets your colors for both Light and Dark modes." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭后会重置浅色和深色模式下的主题色。"
+          }
+        }
+      }
+    },
     "Unimplemented Feature" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "未实现的功能"
+          }
+        }
+      }
+    },
+    "Unlock with Forumate+" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用 Forumate+ 解锁"
           }
         }
       }
@@ -1453,7 +1624,17 @@
         }
       }
     },
-    "View By Type" : {
+    "Use Custom Theme Colors" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用自定义主题色"
+          }
+        }
+      }
+    },
+    "View Mode" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1463,12 +1644,32 @@
         }
       }
     },
-    "We do not collect any infomation from you and your device" : {
+    "View Source on GitHub" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "我们不会收集关于您和您设备的任何信息"
+            "value" : "在 GitHub 上查看源代码"
+          }
+        }
+      }
+    },
+    "View Subscriptions or Restore Purchases" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看订阅或恢复购买"
+          }
+        }
+      }
+    },
+    "We do not collect any information about you or your device." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我们不会收集有关你或你的设备的任何信息。"
           }
         }
       }
@@ -1483,63 +1684,32 @@
         }
       }
     },
-    "You can support this project by becoming a Forumate+ Member via **Subscription Plan** or **Lifetime Plan**" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "您可以通过**订阅套餐**或**永久套餐**成为 Forumate+ 会员来支持这个项目"
-          }
-        }
-      }
-    },
-    "You do not have any active Forumate+ subscription" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "您没有任何活跃的 Forumate+ 订阅"
-          }
-        }
-      }
-    },
     "You have a lifetime Forumate+ membership." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "您拥有永久 Forumate+ 会员身份。"
+            "value" : "你已是 Forumate+ 永久会员。"
           }
         }
       }
     },
-    "You have an active Forumate+ subscription. Thank you for your support." : {
+    "Your Forumate+ subscription has expired." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "您有一个活跃的 Forumate+ 订阅。感谢您的支持。"
+            "value" : "Forumate+ 订阅已过期。"
           }
         }
       }
     },
-    "You need an active Forumate+ membership to unlock this feature." : {
-      "comment" : "Plus only feature Description",
+    "Your Forumate+ subscription is active. Thank you for your support." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "您需要一个活跃的 Forumate+ 会员身份才能解锁此功能。"
-          }
-        }
-      }
-    },
-    "Your Forumate+ subscription is expired" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "您的 Forumate+ 订阅已过期"
+            "value" : "Forumate+ 订阅有效。感谢支持！"
           }
         }
       }

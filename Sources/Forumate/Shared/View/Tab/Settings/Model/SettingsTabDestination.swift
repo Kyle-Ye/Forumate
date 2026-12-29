@@ -38,7 +38,7 @@ enum SettingsTabDestination: Hashable {
         #endif
         case .support: "Support"
         case .privacy: "Privacy Policy"
-        case .acknowledgement: "Acknowledgement"
+        case .acknowledgement: "Acknowledgements"
         }
     }
 }

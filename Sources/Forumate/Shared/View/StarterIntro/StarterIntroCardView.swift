@@ -30,7 +30,7 @@ struct StarterIntroCardView<S: ShapeStyle>: View {
 
 #Preview {
     VStack {
-        StarterIntroCardView(card: StarterIntroCard(image: "macwindow.badge.plus", text: "Multiple Window Support", style: .blue.opacity(0.3)))
-        StarterIntroCardView(card: StarterIntroCard(image: "macwindow.badge.plus", text: "Multiple Window Support", style: .yellow.opacity(0.3)))
+        StarterIntroCardView(card: StarterIntroCard(image: "macwindow.badge.plus", text: "Open topics in separate windows.", style: .blue.opacity(0.3)))
+        StarterIntroCardView(card: StarterIntroCard(image: "macwindow.badge.plus", text: "Open topics in separate windows.", style: .yellow.opacity(0.3)))
     }
 }

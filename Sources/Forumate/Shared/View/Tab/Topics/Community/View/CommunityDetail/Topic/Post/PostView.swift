@@ -168,8 +168,9 @@ struct PostView: View {
             HtmlText(post.cooked, css: css, baseURL: state.community.host)
             if post.likeCount > 0 {
                 Text("\(Image(systemName: "heart")) \(post.likeCount)")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .accessibilityLabel("\(post.likeCount) Likes")
             }
         }
     }

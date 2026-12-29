@@ -147,6 +147,7 @@ struct TopicLabel: View {
             HStack(spacing: 8) {
                 if let replies = topic.displayReplyCount {
                     Text("\(Image(systemName: "message")) \(replies)")
+                        .accessibilityLabel("\(replies) Replies")
                 }
                 Text("\(Image(systemName: "clock")) \(topic.lastPostedAt.formattedText) · \(topic.lastPosterUsername)")
             }

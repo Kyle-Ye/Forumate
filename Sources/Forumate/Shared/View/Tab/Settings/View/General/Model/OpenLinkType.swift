@@ -6,11 +6,19 @@
 //
 
 import Foundation
+import SwiftUI
 
 #if os(iOS) || os(visionOS)
 enum OpenLinkType: String, Hashable, CaseIterable {
     case modal = "In-App Safari"
     case safari = "Safari App"
+
+    var title: LocalizedStringKey {
+        switch self {
+        case .modal: "In Forumate"
+        case .safari: "Outside Forumate"
+        }
+    }
 }
 
 extension OpenLinkType: Unspecifiable {

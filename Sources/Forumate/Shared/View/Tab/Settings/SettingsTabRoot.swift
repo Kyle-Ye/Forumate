@@ -78,7 +78,7 @@ struct SettingsTabRoot: View {
                 }
             } footer: {
                 Text(verbatim: """
-                \(AppInfo.name) v\(AppInfo.version) Build \(AppInfo.buildNumber)
+                \(AppInfo.name) \(AppInfo.version) (\(AppInfo.buildNumber))
                 \(AppInfo.OSVersion)
                 """)
                 .multilineTextAlignment(.leading)

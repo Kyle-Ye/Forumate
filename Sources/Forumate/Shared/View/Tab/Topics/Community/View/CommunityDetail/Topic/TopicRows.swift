@@ -92,12 +92,12 @@ private struct TopicContextMenu: ViewModifier {
         let topicURL = state.url(forTopic: route.topicID)
         content.contextMenu {
             if supportsMultipleWindows {
-                Button("Open In New Window", systemImage: "macwindow.badge.plus") {
+                Button("Open in New Window", systemImage: "macwindow.badge.plus") {
                     openWindow(value: route)
                 }
             }
             Link(destination: topicURL) {
-                Label("Open Topic's Link", systemImage: "link")
+                Label("Open Topic Link", systemImage: "link")
             }
             ShareLink(item: topicURL)
         } preview: {

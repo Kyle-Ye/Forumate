@@ -20,7 +20,7 @@ struct SettingsTab: View {
                 if let destination {
                     SettingsDetail(destination: destination)
                 } else {
-                    ContentUnavailableView("No Setting Selected", systemImage: "gearshape")
+                    ContentUnavailableView("Select a Setting", systemImage: "gearshape")
                 }
             }
             .id(destination)

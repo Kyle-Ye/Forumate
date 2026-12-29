@@ -12,6 +12,14 @@ enum SplitViewStyleType: String, Hashable, CaseIterable {
     case automatic = "Automatic"
     case balanced = "Balanced"
     case prominentDetail = "Prominent Detail"
+
+    var title: LocalizedStringKey {
+        switch self {
+        case .automatic: "Automatic"
+        case .balanced: "Balanced"
+        case .prominentDetail: "Prioritize Details"
+        }
+    }
 }
 
 extension SplitViewStyleType: Unspecifiable {

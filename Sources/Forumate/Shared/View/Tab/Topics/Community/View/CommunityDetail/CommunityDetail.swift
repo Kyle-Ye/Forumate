@@ -28,7 +28,7 @@ struct CommunityDetail: View {
                             CategoryRows(categories: categories)
                         }
                     } else {
-                        LoadingRow(failed: state.categoriesFailed, retry: state.loadCategories, label: "Categories")
+                        LoadingRow(failed: state.categoriesFailed, retry: state.loadCategories, label: "Loading categories…")
                     }
                 } header: {
                     #if !os(iOS)
@@ -56,7 +56,7 @@ struct CommunityDetail: View {
                 #endif
             #if !os(iOS)
             case .top, .new, .unread, .bookmarks:
-                ContentUnavailableView("Unimplemented Feature", systemImage: "hammer")
+                ContentUnavailableView("This view isn’t available yet. Choose Categories or Latest.", systemImage: "hammer")
             #endif
             }
         }
@@ -92,7 +92,7 @@ struct CommunityDetail: View {
                 TopicRows(topics: topics, showCategory: showCategory)
             }
         } else {
-            LoadingRow(failed: state.topicsFailed, retry: state.loadLatestTopics, label: "Latest Topics")
+            LoadingRow(failed: state.topicsFailed, retry: state.loadLatestTopics, label: "Loading latest topics…")
         }
     }
 

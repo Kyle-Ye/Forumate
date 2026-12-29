@@ -41,7 +41,7 @@ struct CategoryDetail: View {
                     }
                 }
             } else {
-                LoadingRow(failed: loadFailed, retry: load, label: "Latest Topics")
+                LoadingRow(failed: loadFailed, retry: load, label: "Loading latest topics…")
             }
         }
         #if !os(watchOS) && !os(tvOS)

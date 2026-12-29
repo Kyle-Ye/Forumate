@@ -26,7 +26,7 @@ struct TopicDetailWindow: View {
                 TopicDetail(topicID: route.topicID)
                     .environment(appState.state(for: community))
             } else {
-                ContentUnavailableView("No Topic Detail", systemImage: "doc.text.image")
+                ContentUnavailableView("Topic Unavailable", systemImage: "doc.text.image")
             }
         }
     }

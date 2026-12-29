@@ -35,36 +35,38 @@ struct GeneralSection: View {
     var body: some View {
         Form {
             Section {
-                Picker("Default View By Type", selection: $defaultViewByType) {
+                Picker("Default View", selection: $defaultViewByType) {
                     ForEach(CommunityDetailState.ViewByType.allCases, id: \.self) { type in
                         Text(type.title).tag(type)
                     }
                 }
             } header: {
-                Text("Community Setting")
+                Text("Community Settings")
             }
             Section {
                 #if os(iOS) || os(watchOS) || os(macOS) || os(visionOS)
-                Picker("Navigation Split View Style", selection: $navigationSplitViewStyle) {
+                Picker("Column Layout", selection: $navigationSplitViewStyle) {
                     ForEach(SplitViewStyleType.allCases, id: \.rawValue) { type in
-                        Text(type.rawValue).tag(type)
+                        Text(type.title).tag(type)
                     }
                 }
                 #endif
                 Picker("Picker Style", selection: $pickerStyle) {
                     ForEach(PickerStyleType.allCases, id: \.rawValue) { type in
-                        Text(type.rawValue).tag(type)
+                        Text(type.title).tag(type)
                     }
                 }
             } header: {
-                Text("System UI Style")
+                Text("Interface")
             } footer: {
                 #if os(macOS)
                 EmptyView()
                 #else
                 VStack(alignment: .leading) {
-                    Text("Navigation Split View Style is used in Tabs")
-                    Text("Picker Style is used in Settings tab")
+                    #if !os(tvOS)
+                    Text("The column layout controls how the sidebar and details share the screen.")
+                    #endif
+                    Text("Picker style changes how options appear in General.")
                 }
                 #endif
             }
@@ -72,16 +74,16 @@ struct GeneralSection: View {
                 #if os(iOS) || os(visionOS)
                 Picker("Open Link In", selection: $openLinkType) {
                     ForEach(OpenLinkType.allCases, id: \.rawValue) { type in
-                        Text(type.rawValue).tag(type)
+                        Text(type.title).tag(type)
                     }
                 }
                 #endif
                 Toggle(isOn: $showRecommendCommunity) {
-                    Text("Show Recommend Communities")
+                    Text("Show Recommended Communities")
                 }
                 #if os(macOS)
                 Toggle(isOn: $showMenuBarExtra) {
-                    Text("Show ForumateHelper in Menu Bar")
+                    Text("Show Forumate Helper in the Menu Bar")
                 }
                 #endif
             } header: {

@@ -56,7 +56,7 @@ struct IconSelectorSection: View {
         }
         .alert(isPresented: $showAlert, error: iconError) {
             Button("OK") {}
-            Button("Learn more about Forumate+") {
+            Button("Learn More About Forumate+") {
                 presentSubscription = true
             }
         }
