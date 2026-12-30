@@ -12,40 +12,40 @@ struct SupportSection: View {
         Form {
             Section {
                 Link(destination: URL(string: "https://github.com/Kyle-Ye/Forumate/issues/new?template=BUG_REPORT.yml")!) {
-                    Label("Bug Report", image: "github.fill")
+                    Label("Report a Problem", image: "github.fill")
                 }
                 Link(destination: URL(string: "https://github.com/Kyle-Ye/Forumate/issues/new?template=FEATURE_SUGGESTION.yml")!) {
-                    Label("Feature Suggestion", image: "github.fill")
+                    Label("Suggest a Feature", image: "github.fill")
                 }
                 Link(destination: URL(string: "https://meta.discourse.org/t/forumate-native-discourse-client-for-ios")!) {
-                    Label("Discuss at Discourse Forum Topic", image: "discourse.fill")
+                    Label("Discuss Forumate on Discourse", image: "discourse.fill")
                 }
                 Link(destination: URL(string: "https://discord.gg/ZHq5PzbGmE")!) {
-                    Label("Join Forumate Discord Server", image: "discord.fill")
+                    Label("Join Forumate on Discord", image: "discord.fill")
                 }
             } header: {
-                Text("Bug Report and Feature Suggestion")
+                Text("Feedback")
             }
             Section {
                 Link(destination: URL(string: "https://github.com/Kyle-Ye/Forumate/issues/new?template=RECOMMEND_FORUM.yml")!) {
-                    Label("Suggest new Recommend Forum item", image: "git.pullrequest")
+                    Label("Suggest a Community", image: "git.pullrequest")
                 }
                 Link(destination: URL(string: "https://github.com/Kyle-Ye/Forumate/issues/new?template=NEW_ICON.yml")!) {
-                    Label("Contribute new App Icon", image: "git.pullrequest")
+                    Label("Submit an App Icon", image: "git.pullrequest")
                 }
             } header: {
-                Text("Contribute to Forumate project")
+                Text("Contribute to Forumate")
             }
             Section {
                 Link(destination: URL(string: "https://github.com/Kyle-Ye/Forumate")!) {
-                    Label("Browse Forumate's source code", image: "logo.git.fill")
+                    Label("View Source on GitHub", image: "logo.git.fill")
                 }
             } header: {
                 Text("Source Code")
             }
             Section {
                 Link(destination: URL(string: "https://twitter.com/ForumateApp")!) {
-                    Label("Follow me on Twitter", image: "twitter")
+                    Label("Follow @ForumateApp on X", image: "twitter")
                 }
             } header: {
                 Text("Other")

@@ -15,42 +15,46 @@ struct ForumatePlusSection: View {
     var body: some View {
         Form {
             Section {
-                if plusManager.plusEntitlement {
-                    Text(verbatim: "✅")
-                }
-                if plusManager.lifeTimeEntitlement {
-                    Label("You have a lifetime Forumate+ membership.", systemImage: "crown.fill")
+                if plusManager.isLoadingEntitlements {
+                    Text("Checking Forumate+ membership…")
                 } else {
-                    switch plusManager.subscriptionStatus {
-                    case .notActive:
-                        Text("You do not have any active Forumate+ subscription")
-                    case .active:
-                        Text("You have an active Forumate+ subscription. Thank you for your support.")
-                    case .expired:
-                        Text("Your Forumate+ subscription is expired")
+                    if plusManager.plusEntitlement {
+                        Text(verbatim: "✅")
+                    }
+                    if plusManager.lifeTimeEntitlement {
+                        Label("You have a lifetime Forumate+ membership.", systemImage: "crown.fill")
+                    } else {
+                        switch plusManager.subscriptionStatus {
+                        case .notActive:
+                            Text("No active Forumate+ membership found.")
+                        case .active:
+                            Text("Your Forumate+ subscription is active. Thank you for your support.")
+                        case .expired:
+                            Text("Your Forumate+ subscription has expired.")
+                        }
                     }
                 }
             }
             Section {
-                Text("\(Text("App Icon Replacement")) *")
-                Text("\(Text("Theme Color Customization")) *")
+                Text("\(Text("Alternate App Icons")) *")
+                Text("\(Text("Custom Theme Colors")) *")
             } header: {
                 Text("Exclusive features")
             } footer: {
-                Text("* \(Text("Only avaiable on supported platforms"))")
+                Text("* \(Text("Change the app icon on iPhone, iPad, and Apple TV. Customize theme colors on iPhone, iPad, and Mac."))")
             }
             Section {
-                Text("Forumate's most feature is free and its source code is avaiable on GitHub.")
-                Text("You can support this project by becoming a Forumate+ Member via **Subscription Plan** or **Lifetime Plan**")
+                Text("Most Forumate features are free. The source code is on GitHub.")
+                Text("Support Forumate with a **subscription** or a **lifetime membership**.")
             }
             Section {
                 NavigationLink {
                     ForumateSubscriptionView()
                 } label: {
-                    Text("Development Support Subscription")
+                    Text("View Subscriptions or Restore Purchases")
                 }
             } header: {
-                Text("Subscription Plan")
+                Text("Subscriptions")
             }
             if !plusManager.lifeTimeEntitlement {
                 Section {
@@ -62,7 +66,7 @@ struct ForumatePlusSection: View {
                             .foregroundStyle(Color.accentColor)
                     }
                 } header: {
-                    Text("Lifetime Plan")
+                    Text("Lifetime Membership")
                 }
             }
         }

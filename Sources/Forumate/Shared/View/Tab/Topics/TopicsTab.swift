@@ -33,7 +33,7 @@ struct TopicsTab: View {
                         .id(community.id)
                 } else {
                     ContentUnavailableView {
-                        Label("No Community Selected", systemImage: "rectangle.3.group.bubble.left")
+                        Label("Select a Community", systemImage: "rectangle.3.group.bubble.left")
                     } actions: {
                         // The system collapses the sidebar at launch when it doesn't fit, e.g. on iPad in portrait.
                         if tabState.columnVisibility != .all {
@@ -54,7 +54,7 @@ struct TopicsTab: View {
                         .environment(appState.state(for: community))
                         .id(route)
                 } else {
-                    ContentUnavailableView("No Topic Selected", systemImage: "doc.text.image")
+                    ContentUnavailableView("Select a Topic to Read", systemImage: "doc.text.image")
                 }
             }
         }

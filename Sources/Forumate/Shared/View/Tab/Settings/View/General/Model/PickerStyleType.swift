@@ -17,6 +17,31 @@ enum PickerStyleType: String, Hashable, CaseIterable {
     case menu = "Menu"
     case palette = "Palette"
     #endif
+
+    var title: LocalizedStringKey {
+        switch self {
+        case .automatic: "Automatic"
+        #if os(iOS) || os(visionOS) || os(watchOS) || os(tvOS)
+        case .navigationLink: "Separate Page"
+        #endif
+        #if os(iOS) || os(visionOS) || os(macOS)
+        case .menu: "Menu"
+        case .palette: "Horizontal Row"
+        #endif
+        }
+    }
+
+    func displayTitle(for style: PickerStyleType) -> LocalizedStringKey {
+        #if os(iOS) || os(visionOS) || os(macOS)
+        if style == .palette {
+            #if os(iOS) || os(visionOS)
+            if self == .navigationLink { return "Page" }
+            #endif
+            if self == .palette { return "Row" }
+        }
+        #endif
+        return title
+    }
 }
 
 extension PickerStyleType: Unspecifiable {

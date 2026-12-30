@@ -25,13 +25,18 @@ struct ThemeSection: View {
                 .pickerStyle(.segmented)
                 .labelsHidden()
             }
-            Section("Theme Color Customization") {
+            Section("Custom Theme Colors") {
                 if plusManager.plusEntitlement {
                     Toggle(isOn: $themeManager.enableCustomColor) {
-                        Label("Forumate+", systemImage: "crown.fill")
+                        VStack(alignment: .leading) {
+                            Label("Use Custom Theme Colors", systemImage: "crown.fill")
+                            Text("Turning this off resets your colors for both Light and Dark modes.")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
                     }
                 } else {
-                    Button("Forumate+", systemImage: "lock.fill") {
+                    Button("Unlock with Forumate+", systemImage: "lock.fill") {
                         presentSubscription = true
                     }
                     .onChange(of: plusManager.isLoadingEntitlements, initial: true) { _, isLoading in

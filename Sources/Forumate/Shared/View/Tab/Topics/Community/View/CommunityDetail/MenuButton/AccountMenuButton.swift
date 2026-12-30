@@ -69,7 +69,7 @@ struct AccountMenuButton: View {
             Button("Cancel", role: .cancel) { 
             }
         } message: {
-            Text("By adding an account, you can reply and create topic directly on Forumate. And we can remember exactly what you've read.")
+            Text("Log in with your community account or create a new one.")
         }
         #if os(tvOS)
         .sheet(isPresented: $presentPopover) {

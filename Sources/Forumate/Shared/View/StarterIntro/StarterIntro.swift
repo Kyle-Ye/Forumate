@@ -25,13 +25,13 @@ struct StarterIntro: View {
                     #if os(iOS) || os(visionOS)
                         .padding(.top, verticalSizeClass == .regular ? 100 : 0)
                     #endif
-                    Text("Highlighted Features")
+                    Text("Get Started")
                         .font(.system(.title, design: .serif, weight: .bold))
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding()
-                    StarterIntroCardView(card: StarterIntroCard(image: "lasso.and.sparkles", text: "Native Client with Multiple OS Support", style: .pink.opacity(0.3)))
+                    StarterIntroCardView(card: StarterIntroCard(image: "lasso.and.sparkles", text: "Add a Discourse community to start reading topics.", style: .pink.opacity(0.3)))
                     if supportsMultipleWindows {
-                        StarterIntroCardView(card: StarterIntroCard(image: "macwindow.badge.plus", text: "Multiple Window Support", style: .blue.opacity(0.3)))
+                        StarterIntroCardView(card: StarterIntroCard(image: "macwindow.badge.plus", text: "Open topics in separate windows.", style: .blue.opacity(0.3)))
                     }
                 }
             }

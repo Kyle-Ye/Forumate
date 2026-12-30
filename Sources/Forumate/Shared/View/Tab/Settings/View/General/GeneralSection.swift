@@ -35,53 +35,59 @@ struct GeneralSection: View {
     var body: some View {
         Form {
             Section {
-                Picker("Default View By Type", selection: $defaultViewByType) {
+                settingPicker(Text("Default View"), selection: $defaultViewByType) {
                     ForEach(CommunityDetailState.ViewByType.allCases, id: \.self) { type in
                         Text(type.title).tag(type)
                     }
                 }
             } header: {
-                Text("Community Setting")
+                Text("Community Settings")
             }
             Section {
                 #if os(iOS) || os(watchOS) || os(macOS) || os(visionOS)
-                Picker("Navigation Split View Style", selection: $navigationSplitViewStyle) {
+                settingPicker(Text("Column Layout"), selection: $navigationSplitViewStyle) {
                     ForEach(SplitViewStyleType.allCases, id: \.rawValue) { type in
-                        Text(type.rawValue).tag(type)
+                        Text(type.displayTitle(for: pickerStyle))
+                            .accessibilityLabel(Text(type.title))
+                            .tag(type)
                     }
                 }
                 #endif
-                Picker("Picker Style", selection: $pickerStyle) {
+                settingPicker(Text("Picker Style"), selection: $pickerStyle) {
                     ForEach(PickerStyleType.allCases, id: \.rawValue) { type in
-                        Text(type.rawValue).tag(type)
+                        Text(type.displayTitle(for: pickerStyle))
+                            .accessibilityLabel(Text(type.title))
+                            .tag(type)
                     }
                 }
             } header: {
-                Text("System UI Style")
+                Text("Interface")
             } footer: {
                 #if os(macOS)
                 EmptyView()
                 #else
                 VStack(alignment: .leading) {
-                    Text("Navigation Split View Style is used in Tabs")
-                    Text("Picker Style is used in Settings tab")
+                    #if !os(tvOS)
+                    Text("The column layout controls how the sidebar and details share the screen.")
+                    #endif
+                    Text("Picker style changes how options appear in General.")
                 }
                 #endif
             }
             Section {
                 #if os(iOS) || os(visionOS)
-                Picker("Open Link In", selection: $openLinkType) {
+                settingPicker(Text("Open Link In"), selection: $openLinkType) {
                     ForEach(OpenLinkType.allCases, id: \.rawValue) { type in
-                        Text(type.rawValue).tag(type)
+                        Text(type.title).tag(type)
                     }
                 }
                 #endif
                 Toggle(isOn: $showRecommendCommunity) {
-                    Text("Show Recommend Communities")
+                    Text("Show Recommended Communities")
                 }
                 #if os(macOS)
                 Toggle(isOn: $showMenuBarExtra) {
-                    Text("Show ForumateHelper in Menu Bar")
+                    Text("Show Forumate Helper in the Menu Bar")
                 }
                 #endif
             } header: {
@@ -93,6 +99,29 @@ struct GeneralSection: View {
         }
         .formStyle(.grouped)
         .pickerStyleType(pickerStyle)
+    }
+
+    @ViewBuilder
+    private func settingPicker<Selection: Hashable, Options: View>(
+        _ title: Text,
+        selection: Binding<Selection>,
+        @ViewBuilder options: () -> Options
+    ) -> some View {
+        let picker = Picker(selection: selection, content: options) { title }
+        #if os(iOS) || os(visionOS) || os(macOS)
+        if pickerStyle == .palette {
+            // Palette shows the choices alone, so keep their question in the same row.
+            VStack(alignment: .leading, spacing: 8) {
+                title.accessibilityAddTraits(.isHeader)
+                picker.labelsHidden()
+            }
+            .padding(.vertical, 4)
+        } else {
+            picker
+        }
+        #else
+        picker
+        #endif
     }
 }
 

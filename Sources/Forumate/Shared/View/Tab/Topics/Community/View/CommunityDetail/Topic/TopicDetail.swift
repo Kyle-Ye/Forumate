@@ -33,14 +33,14 @@ struct TopicDetail: View {
             .toolbar(id: "topic") {
                 if supportsMultipleWindows {
                     ToolbarItem(id: "openWindow", placement: .secondaryAction) {
-                        Button("Open In New Window", systemImage: "macwindow.badge.plus") {
+                        Button("Open in New Window", systemImage: "macwindow.badge.plus") {
                             openWindow(value: TopicRoute(communityID: state.community.id, topicID: topicID))
                         }
                     }
                 }
                 ToolbarItem(id: "openLink", placement: .secondaryAction) {
                     // A `Link` is always tinted, unlike the other buttons in the toolbar.
-                    Button("Open Topic's Link", systemImage: "safari") {
+                    Button("Open Topic Link", systemImage: "safari") {
                         openURL(state.url(forTopic: topicID))
                     }
                 }
@@ -78,7 +78,7 @@ struct TopicDetail: View {
                         if let opener = pages?.posts.first {
                             postRow(opener, replyCount: count, jump: hasReplies ? { jumpToReplies(using: proxy) } : nil)
                         } else {
-                            LoadingRow(failed: loadFailed, retry: load, label: "Topic Detail")
+                            LoadingRow(failed: loadFailed, retry: load, label: "Loading topic…")
                         }
                     }
                     if let pages, hasReplies {
@@ -171,7 +171,7 @@ struct TopicDetail: View {
                     .focusable()
                     #endif
                 } else {
-                    LoadingRow(failed: loadFailed, retry: load)
+                    LoadingRow(failed: loadFailed, retry: load, label: "Loading topic…")
                 }
             }
             .padding(.horizontal)

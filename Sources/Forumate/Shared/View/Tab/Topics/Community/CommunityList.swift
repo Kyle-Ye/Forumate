@@ -279,7 +279,7 @@ private struct CommunityRow: View {
         Button { tabState.selectedCommunity = community } label: { CommunityLabel(community: community) }
             .contextMenu {
                 pinButton
-                Button("Delete", systemImage: "trash", role: .destructive, action: onDelete)
+                Button("Remove from List", systemImage: "trash", role: .destructive, action: onDelete)
             }
         #else
         NavigationLink(value: community) {
@@ -294,7 +294,7 @@ private struct CommunityRow: View {
         #if !os(watchOS)
         .contextMenu {
             pinButton
-            Button("Delete", systemImage: "trash", role: .destructive, action: onDelete)
+            Button("Remove from List", systemImage: "trash", role: .destructive, action: onDelete)
         }
         #endif
         #endif

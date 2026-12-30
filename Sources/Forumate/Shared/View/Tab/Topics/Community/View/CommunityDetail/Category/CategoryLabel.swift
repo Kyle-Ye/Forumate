@@ -57,11 +57,14 @@ struct CategoryLabel: View {
     @ViewBuilder
     private var count: some View {
         if childCount > 0 {
-            Text("\(childCount) Items")
-                .font(.footnote)
-                .foregroundStyle(secondary)
-                .fixedSize(horizontal: !stacked, vertical: true)
-                .accessibilityLabel("\(childCount) Subcategories")
+            ViewThatFits(in: .horizontal) {
+                Text("\(childCount) Subcategories")
+                Text(childCount, format: .number)
+                    .fixedSize()
+                    .accessibilityLabel("\(childCount) Subcategories")
+            }
+            .font(.footnote)
+            .foregroundStyle(secondary)
         }
     }
     #else

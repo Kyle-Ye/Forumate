@@ -19,6 +19,59 @@ final class ForumateTests: XCTestCase {
         Community(host: URL(string: "https://\(host)")!, title: host)
     }
 
+    // MARK: - Localization
+
+    #if os(iOS)
+    func testGeneralPreferencesStillReadTheirOriginalValues() {
+        // These strings are persisted by AppStorage. Changing a label must not reset a preference.
+        XCTAssertEqual(SplitViewStyleTypeSetting.key, "split_view_style_type")
+        XCTAssertEqual(PickerStyleTypeSetting.key, "picker_style_type")
+        XCTAssertEqual(OpenLinkTypeSetting.key, "open_link_type")
+        XCTAssertEqual(SplitViewStyleType(rawValue: "Prominent Detail"), .prominentDetail)
+        XCTAssertEqual(PickerStyleType(rawValue: "Navigation Link"), .navigationLink)
+        XCTAssertEqual(PickerStyleType(rawValue: "Palette"), .palette)
+        XCTAssertEqual(OpenLinkType(rawValue: "In-App Safari"), .modal)
+        XCTAssertEqual(OpenLinkType(rawValue: "Safari App"), .safari)
+        XCTAssertEqual(SplitViewStyleType.prominentDetail.title, "Prioritize Details")
+        XCTAssertEqual(PickerStyleType.navigationLink.title, "Separate Page")
+        XCTAssertEqual(PickerStyleType.palette.title, "Horizontal Row")
+        XCTAssertEqual(OpenLinkType.modal.title, "In Forumate")
+        XCTAssertEqual(OpenLinkType.safari.title, "Outside Forumate")
+    }
+
+    func testOnlyPaletteUsesShortPreferenceLabels() {
+        XCTAssertEqual(SplitViewStyleType.prominentDetail.displayTitle(for: .palette), "Details First")
+        XCTAssertEqual(PickerStyleType.navigationLink.displayTitle(for: .palette), "Page")
+        XCTAssertEqual(PickerStyleType.palette.displayTitle(for: .palette), "Row")
+        for style in PickerStyleType.allCases where style != .palette {
+            for option in PickerStyleType.allCases {
+                XCTAssertEqual(option.displayTitle(for: style), option.title)
+            }
+            for layout in SplitViewStyleType.allCases {
+                XCTAssertEqual(layout.displayTitle(for: style), layout.title)
+            }
+        }
+    }
+    #endif
+
+    func testBundledEnglishAndChineseCounts() throws {
+        for language in ["en", "zh-Hans"] {
+            let url = try XCTUnwrap(Bundle.main.url(forResource: language, withExtension: "lproj"))
+            let bundle = try XCTUnwrap(Bundle(url: url))
+            let locale = Locale(identifier: language)
+            func count(_ key: String, _ value: Int) -> String {
+                let format = bundle.localizedString(forKey: key, value: nil, table: nil)
+                return String(format: format, locale: locale, arguments: [Int64(value)])
+            }
+            let english = language == "en"
+            for n in 0...2 {
+                XCTAssertEqual(count("%lld Replies", n), english ? "\(n) \(n == 1 ? "Reply" : "Replies")" : "\(n) 条回复")
+                XCTAssertEqual(count("%lld Likes", n), english ? "\(n) \(n == 1 ? "Like" : "Likes")" : "\(n) 个赞")
+                XCTAssertEqual(count("%lld Subcategories", n), english ? "\(n) \(n == 1 ? "subcategory" : "subcategories")" : "\(n) 个子类别")
+            }
+        }
+    }
+
     // MARK: - Navigation
 
     func testChangingCommunityResetsDeeperLevels() {

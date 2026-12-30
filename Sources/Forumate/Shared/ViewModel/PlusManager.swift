@@ -123,7 +123,7 @@ enum PlusError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .plusOnlyFeature: 
-            String(localized: "You need an active Forumate+ membership to unlock this feature.", comment: "Plus only feature Description")
+            String(localized: "This feature requires Forumate+.", comment: "Plus only feature Description")
         }
     }
 }

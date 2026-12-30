@@ -21,9 +21,7 @@ struct PostActionCodeView: View {
                         .imageScale(.large)
                 }
                 AvatarView(url: state.avatarURL(for: post), size: 20)
-                text
-                    .textCase(.uppercase)
-                    .bold()
+                text.bold()
             }
             .foregroundStyle(.secondary)
             if !post.cooked.isEmpty {
@@ -46,11 +44,11 @@ struct PostActionCodeView: View {
 
     private var text: Text {
         if post.isPinned {
-            Text("Pinned \(post.createdAt.formattedText)")
+            Text("Topic pinned · \(post.createdAt.formattedText)")
         } else if post.isClosed {
-            Text("Closed \(post.createdAt.formattedText)")
+            Text("Topic closed · \(post.createdAt.formattedText)")
         } else if post.isSplit {
-            Text("Split this topic \(post.createdAt.formattedText)")
+            Text("Topic split · \(post.createdAt.formattedText)")
         } else {
             post.createdAt.formattedText
         }

@@ -12,11 +12,18 @@ struct RecommendCommunityLabel: View {
     let recommendCommunity: RecommendCommunity
 
     @Environment(\.modelContext) private var context
+    @Environment(\.locale) private var locale
+
+    private var retryMessage: String {
+        String(localized: "Couldn’t add this community. Try again.", locale: locale)
+    }
+
     #if os(iOS)
     @State private var addition = CommunityAddition()
 
     var body: some View {
         let domain = recommendCommunity.host.host(percentEncoded: false)
+        let error = addition.failure == nil ? nil : retryMessage
         Button {
             addition.add(recommendCommunity.host, to: context)
         } label: {
@@ -32,7 +39,7 @@ struct RecommendCommunityLabel: View {
                             .accessibilityHidden(true)
                     }
                 }
-                if let error = addition.errorMessage {
+                if let error {
                     CommunityErrorLabel(message: error)
                 }
             }
@@ -43,7 +50,7 @@ struct RecommendCommunityLabel: View {
             Text("Add \(recommendCommunity.title)")
             if let domain { Text(domain) }
             if addition.isAdding { Text("Loading") }
-            if let error = addition.errorMessage { Text(error) }
+            if let error { Text(error) }
         }
         .onDisappear(perform: addition.cancel)
     }
@@ -71,7 +78,12 @@ struct RecommendCommunityLabel: View {
         .buttonStyle(.plain)
         #endif
         .disabled(loading)
-        .accessibilityHint("Add Community")
+        .accessibilityLabel { _ in
+            Text(recommendCommunity.title)
+            if loading { Text("Loading") }
+            if loadingError { Text(retryMessage) }
+        }
+        .accessibilityHint("Add Community", isEnabled: !loading && !loadingError)
     }
 
     private func addCommunity() {

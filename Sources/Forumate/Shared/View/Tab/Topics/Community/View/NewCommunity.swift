@@ -22,6 +22,7 @@ struct NewCommunity: View {
     #if os(iOS)
     let onOpen: (Community) -> Void
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Query private var communities: [Community]
     @State private var addition = CommunityAddition()
@@ -137,7 +138,9 @@ struct NewCommunity: View {
     @ViewBuilder
     private func feedback(for saved: Community?) -> some View {
         if let saved {
-            let group = saved.pin ? String(localized: "Pinned Communities") : String(localized: "My Communities")
+            let group = saved.pin
+                ? String(localized: "Pinned Communities", locale: locale)
+                : String(localized: "My Communities", locale: locale)
             HStack(spacing: 12) {
                 Image(systemName: "checkmark.circle.fill")
                     .font(.title3)
@@ -154,13 +157,15 @@ struct NewCommunity: View {
             }
             .accessibilityElement(children: .combine)
         } else if url == nil, !urlInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            CommunityErrorLabel(message: String(localized: "Enter a valid HTTPS community URL."))
-        } else if let error = addition.errorMessage {
-            CommunityErrorLabel(message: error)
+            CommunityErrorLabel(message: String(localized: "Enter a valid HTTPS community URL.", locale: locale))
+        } else if let failure = addition.failure {
+            let message = (failure as? URLError)?.localizedDescription
+                ?? String(localized: "Couldn’t add this community. Check your connection and the URL, then try again.", locale: locale)
+            CommunityErrorLabel(message: message)
         } else if addition.isAdding {
-            ProgressView("Add Community")
+            ProgressView("Adding community…")
         } else {
-            Text("Forumate only supports communities built using the Discourse platform and running HTTPS. Please consult the support page for help regarding supported communities.")
+            Text("Forumate only supports Discourse communities that use HTTPS.")
         }
     }
 
@@ -202,7 +207,7 @@ struct NewCommunity: View {
                         .keyboardType(.URL)
                     #endif
                 } footer: {
-                    Text("Forumate only supports communities built using the Discourse platform and running HTTPS. Please consult the support page for help regarding supported communities.")
+                    Text("Forumate only supports Discourse communities that use HTTPS.")
                 }
             }
             .formStyle(.grouped)
@@ -231,8 +236,8 @@ struct NewCommunity: View {
                         }
                     }
                 }
-                .alert("Could not add community", isPresented: $loadingError) {} message: {
-                    Text("The community provided does not like a Discourse community.")
+                .alert("Couldn’t Add Community", isPresented: $loadingError) {} message: {
+                    Text("Check your connection and the community URL, then try again.")
                 }
         }
     }
@@ -259,12 +264,12 @@ struct NewCommunity: View {
 @Observable
 final class CommunityAddition {
     private var task: Task<Void, Never>?
-    private(set) var errorMessage: String?
+    private(set) var failure: Error?
     var isAdding: Bool { task != nil }
 
     func add(_ url: URL, to context: ModelContext, onSuccess: @escaping () -> Void = {}) {
         guard !isAdding else { return }
-        errorMessage = nil
+        failure = nil
         task = Task {
             do {
                 try await context.addCommunity(at: url)
@@ -274,8 +279,7 @@ final class CommunityAddition {
             } catch {
                 guard !Task.isCancelled else { return }
                 task = nil
-                errorMessage = (error as? URLError)?.localizedDescription
-                    ?? String(localized: "Could not verify this Discourse community. Check the URL and try again.")
+                failure = error
             }
         }
     }
@@ -283,7 +287,7 @@ final class CommunityAddition {
     func cancel() {
         task?.cancel()
         task = nil
-        errorMessage = nil
+        failure = nil
     }
 }
 
